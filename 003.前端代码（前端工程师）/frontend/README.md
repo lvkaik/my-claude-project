@@ -33,7 +33,10 @@ frontend/
 │   ├── home.html                 明细（首页）      PRD P1  /
 │   ├── reports.html              报表              PRD P4  /reports
 │   ├── budget.html               预算              PRD P6  /budget
-│   └── me.html                   我的与设置        PRD P8  /me
+│   ├── me.html                   我的与设置        PRD P8  /me
+│   ├── login.html                登录（本地应用锁）      PRD Q4 / FR-09.15
+│   ├── register.html             设置登录保护             PRD Q4 / FR-09.15
+│   └── forgot-password.html      找回密码                 PRD Q4 / FR-09.15
 │
 ├── assets/
 │   ├── css/
@@ -42,7 +45,9 @@ frontend/
 │   │   ├── components.css        跨页面复用的原子组件（按钮/卡片/列表/进度条…）
 │   │   ├── layout.css            AppShell：侧边栏 + 底部 Tab 栏 + 响应式
 │   │   ├── overlays.css          抽屉 / 模态框 / Toast / 数字键盘
-│   │   └── pages/                各页面独有样式（home / reports / budget / me）
+│   │   └── pages/                各页面独有样式
+│   │       ├── home.css  reports.css  budget.css  me.css
+│   │       └── auth.css          登录保护三页（无 AppShell 的居中卡片版式）
 │   │
 │   └── js/
 │       ├── tailwind-config.js    共享 Tailwind 配置，颜色全部映射到 tokens.css
@@ -50,6 +55,7 @@ frontend/
 │       │   ├── money.js          金额：元↔分、格式化、算式求值（32+18 → 50）
 │       │   ├── date.js           本地日期口径：剩余天数、已过天数、上月同期
 │       │   ├── stats.js          聚合：月度概览、分类占比、每日趋势、TOP N、预算进度
+│       │   ├── auth.js           登录保护：密码哈希、恢复码、页面守卫
 │       │   └── routes.js         路由表 —— 导航的唯一真源
 │       ├── data/
 │       │   ├── mock.js           唯一数据源（分类 / 支付方式 / 账单 / 预算 / 设置）
@@ -60,9 +66,12 @@ frontend/
 │       │   ├── overlay.js        模态框 / 抽屉 / Toast（Esc、焦点循环、返回键）
 │       │   ├── record-drawer.js  记一笔 + 编辑账单（全局抽屉）
 │       │   ├── budget-modal.js   预算编辑（总预算 / 分类预算 / 新增）
+│       │   ├── auth-form.js      登录保护三页共用的表单辅助
 │       │   ├── theme.js          主题：跟随系统 / 浅色 / 深色
 │       │   └── download.js       文件下载与 CSV 转义
-│       └── pages/                各页面脚本（home / reports / budget / me）
+│       └── pages/                各页面脚本
+│           ├── home.js  reports.js  budget.js  me.js
+│           └── login.js  register.js  forgot-password.js   ← 登录保护三页
 │
 └── legacy/                       归档，不参与导航，见 legacy/README.md
 ```
@@ -101,6 +110,56 @@ frontend/
       点击账单 → 编辑抽屉（可改可删，删除走撤销）
 ```
 
+### 登录保护（本地应用锁）
+
+```
+              登录保护未开启（默认）
+              四页直接可进，「我的」页有「登录保护」卡片
+                          │
+                          │ 用户在「我的」页开启
+                          ▼
+              ┌───────────────────────┐
+              │  设置登录保护            │──▶ 展示恢复码（只此一次）
+              │  register.html          │     必须勾选「我已保存」才能继续
+              └───────────┬───────────┘
+                          │
+                          ▼
+              ┌───────────────────────┐
+              │  登录                  │◀──┐  忘记密码
+              │  login.html            │   │
+              └───────────┬───────────┘   │
+                          │ 密码错         │
+                          ▼               │
+              ┌───────────────────────┐   │
+              │  找回密码              │───┘
+              │  forgot-password.html   │  恢复码 + 新密码
+              └───────────────────────┘  → 展示新恢复码
+
+     四个主页面在 <head> 里同步执行 JZ.auth.requireUnlock('login.html')
+     已开启且未解锁 → 跳 login.html?redirect=<原页面>
+```
+
+**它是访问锁，不是账号体系**：
+
+| 概念 | 账号体系的做法 | 本产品的做法 |
+| --- | --- | --- |
+| 账号 | 手机号 / 邮箱，注册到服务器 | **本机用户名**，只用于展示，不参与校验 |
+| 验证码 | 服务器发短信 / 邮件 | **恢复码**，注册时生成、用户自己保存 |
+| 忘记密码 | 服务器重置 | 用恢复码重置，旧码作废并重新生成 |
+| 密码存储 | 服务器加盐哈希 | 本地加盐哈希（SHA-256），不存明文 |
+
+默认**不强制登录**：未开启保护时所有页面照常可进，符合 PRD §3.3「不能引入登录墙」。开启后每次打开需要输入密码；勾选「记住我」则 30 天内免登录。
+
+**存储位置**：
+
+| 位置 | 键 | 含义 |
+| --- | --- | --- |
+| `localStorage` | `jz.auth.enabled` | 是否开启 |
+| | `jz.auth.username` | 本机用户名 |
+| | `jz.auth.salt` / `passwordHash` / `recoveryHash` | 加盐哈希 |
+| | `jz.auth.remember` | 「记住我」的到期时间戳 |
+| `sessionStorage` | `jz.auth.unlocked` | 本次打开是否已解锁，关掉标签页即失效 |
+
 **深链参数**（报表 / 预算跳回明细时使用）：
 
 | 页面 | 参数 |
@@ -124,8 +183,10 @@ pages/*.html          骨架 + 页面身份（data-page）
    │
    ├── assets/js/data/*.js      store（会话内状态）→ mock（静态数据源）
    │
-   └── assets/js/core/*.js      纯函数领域层：money / date / stats / routes
+   └── assets/js/core/*.js      领域层：money / date / stats / routes / auth
 ```
+
+> `core/auth.js` 是「纯函数领域层」的例外：它要读写 `localStorage` / `sessionStorage`，页面守卫还要改 `documentElement.style.visibility` 并跳转。新增模块不要拿它当先例。
 
 **为什么不用 ES Modules**：无构建的静态站点如果用 `<script type="module">`，在 `file://` 下会被 Chrome 的 CORS 策略拦掉，双击打开就白屏。因此全部使用经典脚本 + `window.JZ` 命名空间，依赖顺序即 `<script>` 顺序——牺牲一点模块语法，换来「双击就能看」。
 
@@ -201,6 +262,7 @@ for (const p of ["2026-10","2026-11","2026-12"]) {
 | 报表 §6.5 | FR-05.1 ~ FR-05.8、FR-05.10 ~ FR-05.13、FR-05.15、FR-05.17、FR-05.18、FR-05.20（概览、环比按上月同期、环形图与排行榜同色、每日趋势与日均参考线、数据不足 3 天不渲染趋势、TOP 5） |
 | 备份 §6.6 | FR-06.1 ~ FR-06.7、FR-06.18（JSON 完整备份、CSV 带 UTF-8 BOM 且金额可求和、CSV 范围选择、时间戳文件名、更新上次备份时间、显示数据量） |
 | 设置 §6.7 | FR-07.1 货币符号、FR-07.2 主题 |
+| 登录保护（PRD Q4 / §4.1 应用锁） | FR-09.15 的**部分**实现：进入应用时验证、密码加盐哈希、恢复码找回、5 分钟无操作验证与生物识别**未实现** |
 | 非功能 §8 | FR-09.16 对比度、FR-09.17 热区（见「已知限制」）、FR-09.18 状态不只靠颜色、FR-09.19 键盘可达、FR-09.20 aria-label、FR-09.21 深色非纯黑、FR-09.22 动效 200–300ms、FR-09.23 等宽数字、FR-09.24 尊重减弱动态效果 |
 
 ### 未实现（按你的选择，原型阶段不新增页面）
@@ -218,6 +280,15 @@ PRD §5.3 的 P3 账单详情独立页、P5 分类下钻独立页、P9 分类管
 - §8.3 PWA（manifest / Service Worker / 离线）、§8.4 IndexedDB、持久化存储权限、无痕模式检测
 - §9 埋点
 
+### 登录保护相关的未实现项
+
+| 项 | 说明 |
+| --- | --- |
+| FR-09.15 的「超过 5 分钟无操作后需验证」 | 当前只在打开页面时验证一次，没有闲置计时 |
+| 生物识别（PRD §4.1、Q4） | 未实现，也没有 WebAuthn 相关代码 |
+| 账本数据加密 | **明确不做**。密码只挡住直接拿到设备的人，数据仍以明文存在浏览器里 |
+| 弱哈希降级提示 | 非安全上下文（部分浏览器的 `file://`）没有 `crypto.subtle`，会降级成双路 FNV-1a——不是密码学哈希。`JZ.auth.isSecure()` 可判断当前是否已降级 |
+
 ---
 
 ## 已知限制
@@ -228,6 +299,8 @@ PRD §5.3 的 P3 账单详情独立页、P5 分类下钻独立页、P9 分类管
 4. **账单与预算不持久化**：刷新页面或跳转到别的页面后改动会丢失。货币符号与主题是例外，写在 `localStorage` 里，跨页面仍生效。
 5. **依赖 CDN**：Tailwind 与 Google Fonts 走 CDN，断网时样式与图标字体会失效。
 6. **记账抽屉在 375×667 小屏上可能需要滚动**，无法完全满足 FR-01.13「一屏内完成」。
+7. **登录保护不加密数据**。它挡的是「随手拿起来看」，挡不住会开 DevTools 的人。真要防后者得用 Web Crypto 把账本加密后存储、以密码派生密钥，代价是「忘记密码 = 数据永久丢失」。
+8. **登录保护下的账单仍不持久化**。账本数据在 `data/store.js` 里仍是内存态，刷新即丢——所以「锁定」保护的是一个还没落盘的账本。要让保护有意义，得先接 IndexedDB。
 
 ---
 

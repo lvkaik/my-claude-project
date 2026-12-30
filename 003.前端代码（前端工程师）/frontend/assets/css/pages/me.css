@@ -1,0 +1,167 @@
+/* ==========================================================================
+   我的与设置专属样式
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- 备份卡片 */
+.backup__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+.backup__intro {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  min-width: 0;
+  flex: 1;
+}
+.backup__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: var(--radius-lg);
+  background-color: rgb(var(--color-primary) / 0.12);
+  color: rgb(var(--color-primary));
+}
+.backup__title {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  color: rgb(var(--color-on-surface));
+}
+.backup__desc {
+  margin-top: 0.125rem;
+  font-size: 13px;
+  line-height: 18px;
+  color: rgb(var(--color-on-surface-variant));
+}
+.backup__meta {
+  display: flex;
+  gap: var(--space-lg);
+  padding: 0.75rem var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: rgb(var(--color-surface-container-low) / 0.6);
+  flex: none;
+}
+.backup__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+.backup__meta-item + .backup__meta-item {
+  padding-left: var(--space-lg);
+  border-left: 1px solid rgb(var(--color-outline-variant) / 0.3);
+}
+.backup__meta-label {
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(var(--color-on-surface-variant));
+}
+.backup__meta-value {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--color-on-surface));
+}
+.backup__actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+/* ---------------------------------------------------------------- 分组 */
+.me-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.me-group__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid rgb(var(--color-outline-variant) / 0.2);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  color: rgb(var(--color-on-surface));
+}
+.me-group__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.me-group__list--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+/* 货币符号选择 */
+.currency-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 56px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid rgb(var(--color-outline-variant) / 0.3);
+  background-color: rgb(var(--color-surface-container-lowest));
+  text-align: left;
+  transition: border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+.currency-option:hover {
+  background-color: rgb(var(--color-surface-container-low));
+}
+.currency-option.is-active {
+  border-color: rgb(var(--color-primary));
+  background-color: rgb(var(--color-primary) / 0.08);
+}
+.currency-option__symbol {
+  width: 40px;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  color: rgb(var(--color-on-surface));
+}
+.currency-option__name {
+  flex: 1;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgb(var(--color-on-surface));
+}
+
+@media (max-width: 1023.98px) {
+  .me-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .backup__actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .backup__meta {
+    width: 100%;
+  }
+  .me-group__list--grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .backup__meta-item + .backup__meta-item {
+    padding-left: var(--space-md);
+  }
+  .setting-row {
+    flex-wrap: wrap;
+  }
+}

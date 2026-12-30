@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>简账 · 明细</title>
+  <meta name="description" content="简账 —— 打开即记、记完即看、数据在自己手里的个人记账本。纯本地存储，不注册不登录。">
+  <meta name="theme-color" content="#f8f9ff">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/overlays.css">
+  <link rel="stylesheet" href="../assets/css/pages/home.css">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- 首帧之前应用主题，避免深色模式闪白 -->
+  <script src="../assets/js/ui/theme.js"></script>
+  <script>JZ.theme.bootstrap();</script>
+</head>
+
+<body data-page="home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 侧边栏由 assets/js/ui/app-shell.js 渲染，路由表见 core/routes.js -->
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="container">
+
+      <!-- 页头：月份切换 + 搜索 + 类型 + 分类筛选 -->
+      <header class="page-header">
+        <div class="month-switch">
+          <button class="icon-btn" type="button" data-month-nav="-1" aria-label="上个月">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </button>
+          <span class="month-switch__label" data-month-label>2026年12月</span>
+          <button class="icon-btn" type="button" data-month-nav="1" aria-label="下个月">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="home-toolbar">
+          <label class="field home-search">
+            <span class="material-symbols-outlined field__icon" aria-hidden="true">search</span>
+            <input type="search" data-search placeholder="搜索备注或分类…" aria-label="搜索备注或分类">
+          </label>
+
+          <div class="segmented" role="group" aria-label="收支类型筛选" data-type-filter>
+            <button class="segmented__item" type="button" data-type="all">全部</button>
+            <button class="segmented__item" type="button" data-type="expense">支出</button>
+            <button class="segmented__item" type="button" data-type="income">收入</button>
+          </div>
+
+          <button class="btn btn--secondary" type="button" data-open-filter aria-label="更多筛选">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px">tune</span>
+            <span>筛选</span>
+            <span class="badge badge--normal tabular-nums" data-filter-count hidden>0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 本月概览 + 预算进度（PRD §3.3：首屏核心信息不超过 3 组） -->
+      <section class="home-overview" aria-label="本月概览">
+        <article class="card" data-overview></article>
+        <a class="card card--interactive home-budget-card" data-budget-card href="budget.html"></a>
+      </section>
+
+      <!-- 账单列表 -->
+      <section class="home-list" aria-label="账单列表">
+        <div class="filter-summary" data-filter-summary hidden></div>
+        <div class="home-groups" data-groups></div>
+      </section>
+
+    </div>
+  </main>
+
+  <nav class="tabbar" id="app-tabbar" aria-label="底部导航"></nav>
+
+  <noscript>
+    <p style="padding:24px;text-align:center">本原型依赖 JavaScript 渲染数据，请开启 JavaScript 后刷新。</p>
+  </noscript>
+
+  <!-- 依赖顺序即加载顺序：无构建、无模块打包，因此全部使用经典脚本 + JZ 命名空间 -->
+  <script src="../assets/js/core/money.js"></script>
+  <script src="../assets/js/core/date.js"></script>
+  <script src="../assets/js/core/stats.js"></script>
+  <script src="../assets/js/core/routes.js"></script>
+  <script src="../assets/js/data/mock.js"></script>
+  <script src="../assets/js/data/store.js"></script>
+  <script src="../assets/js/ui/dom.js"></script>
+  <script src="../assets/js/ui/app-shell.js"></script>
+  <script src="../assets/js/ui/overlay.js"></script>
+  <script src="../assets/js/ui/record-drawer.js"></script>
+  <script src="../assets/js/ui/budget-modal.js"></script>
+  <script src="../assets/js/pages/home.js"></script>
+</body>
+</html>

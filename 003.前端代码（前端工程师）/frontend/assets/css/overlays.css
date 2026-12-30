@@ -1,0 +1,330 @@
+/* ==========================================================================
+   浮层：抽屉、模态框、Toast
+   --------------------------------------------------------------------------
+   PRD §6.1 / §6.4：记一笔、账单详情/编辑、预算编辑都是「全局覆盖层」，
+   不占用独立路由，因此在任何页面都能唤起。
+   动效控制在 200~300ms（FR-09.22），不做装饰性动画。
+   ========================================================================== */
+
+.overlay-root {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+.overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgb(var(--color-on-surface) / 0.35);
+  backdrop-filter: blur(3px);
+  animation: overlay-fade-in var(--duration-base) var(--ease-out);
+}
+
+.overlay-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100vh - 2 * var(--space-md));
+  border-radius: var(--radius-xl);
+  border: 1px solid rgb(var(--color-outline-variant) / 0.3);
+  background-color: rgb(var(--color-surface-container-lowest));
+  box-shadow: var(--shadow-overlay);
+  overflow: hidden;
+  animation: overlay-pop-in var(--duration-slow) var(--ease-out);
+}
+
+.overlay-panel--sm {
+  max-width: 460px;
+}
+.overlay-panel--md {
+  max-width: 540px;
+}
+
+.overlay-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-lg) var(--space-sm);
+  flex: none;
+}
+.overlay-panel__title {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  color: rgb(var(--color-on-surface));
+}
+.overlay-panel__subtitle {
+  font-size: 13px;
+  line-height: 18px;
+  color: rgb(var(--color-on-surface-variant));
+}
+.overlay-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: 0 var(--space-lg) var(--space-md);
+  overflow-y: auto;
+}
+.overlay-panel__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg) var(--space-lg);
+  flex: none;
+}
+
+/* ---------------------------------------------------------------- 分类宫格 */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+.category-grid__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 64px;
+  padding: 0.625rem 0.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgb(var(--color-outline-variant) / 0.3);
+  background-color: rgb(var(--color-surface-container-lowest));
+  color: rgb(var(--color-on-surface-variant));
+  font-size: 12px;
+  line-height: 16px;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+.category-grid__item:hover {
+  background-color: rgb(var(--color-surface-container-low));
+  color: rgb(var(--color-on-surface));
+}
+.category-grid__item.is-active {
+  border-color: rgb(var(--color-primary));
+  background-color: rgb(var(--color-primary) / 0.1);
+  color: rgb(var(--color-primary));
+  font-weight: 600;
+}
+.category-grid__emoji {
+  font-size: 22px;
+  line-height: 1;
+}
+/* PRD FR-01.7：最近使用过的分类排在最前并高亮 */
+.category-grid__item.is-recent::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: rgb(var(--color-budget-normal));
+}
+
+/* ---------------------------------------------------------------- 快捷备注 */
+.note-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* ---------------------------------------------------------------- Toast */
+/* PRD FR-02.18：删除采用撤销机制，5 秒内可撤销 */
+.toast-root {
+  position: fixed;
+  left: 50%;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  z-index: 80;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--space-sm);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 48px;
+  padding: 0.625rem var(--space-md);
+  border-radius: var(--radius);
+  background-color: rgb(var(--color-inverse-surface));
+  color: rgb(var(--color-inverse-on-surface));
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: var(--shadow-overlay);
+  pointer-events: auto;
+  animation: toast-slide-up var(--duration-slow) var(--ease-out);
+}
+.toast--leaving {
+  animation: toast-fade-out var(--duration-base) var(--ease-out) forwards;
+}
+.toast__action {
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  color: rgb(var(--color-inverse-primary));
+  font-weight: 600;
+}
+.toast__action:hover {
+  background-color: rgb(var(--color-inverse-on-surface) / 0.12);
+}
+
+/* ---------------------------------------------------------------- 动画 */
+@keyframes overlay-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes overlay-pop-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-fade-out {
+  to { opacity: 0; transform: translateY(8px); }
+}
+
+/* ---------------------------------------------------------------- 移动端：模态框变底部抽屉 */
+@media (max-width: 767.98px) {
+  .overlay-root {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .overlay-panel {
+    max-height: 92vh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    animation: sheet-slide-up var(--duration-slow) var(--ease-out);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @keyframes sheet-slide-up {
+    from { transform: translateY(100%); }
+    to { transform: none; }
+  }
+}
+
+/* 打开浮层时锁定页面滚动 */
+body.has-overlay {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   记一笔抽屉专属
+   ========================================================================== */
+
+.record-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
+  flex: none;
+}
+
+.record-amount-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: 0.375rem;
+  padding: 0 0.25rem;
+}
+.record-amount-preview {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: rgb(var(--color-on-surface-variant));
+}
+.record-amount-preview.is-valid {
+  color: rgb(var(--color-primary));
+}
+.record-amount-preview.is-error {
+  color: rgb(var(--color-budget-over));
+}
+.record-amount-preview.is-muted {
+  color: rgb(var(--color-on-surface-variant));
+}
+
+.record-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.record-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: var(--space-sm);
+}
+
+/* ---------------------------------------------------------------- 数字键盘 */
+/* PRD FR-01.1：移动端用自定义键盘，不调用系统键盘 */
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.375rem;
+  padding: var(--space-sm);
+  margin: 0 calc(-1 * var(--space-lg));
+  background-color: rgb(var(--color-surface-container-low) / 0.6);
+  border-top: 1px solid rgb(var(--color-outline-variant) / 0.2);
+  border-bottom: 1px solid rgb(var(--color-outline-variant) / 0.2);
+}
+.numpad__key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: var(--radius);
+  background-color: rgb(var(--color-surface-container-lowest));
+  border: 1px solid rgb(var(--color-outline-variant) / 0.3);
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--color-on-surface));
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.numpad__key:active {
+  background-color: rgb(var(--color-surface-container));
+}
+.numpad__key--action {
+  color: rgb(var(--color-on-surface-variant));
+  background-color: rgb(var(--color-surface-container-low));
+}
+
+/* 桌面端不显示数字键盘（FR-01.5：直接用实体键盘） */
+@media (pointer: fine) {
+  .numpad {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .record-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .amount-field__input {
+    font-size: 28px;
+    line-height: 36px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

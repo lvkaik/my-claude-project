@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>简账 - 我的与设置</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "budget-over": "#DC2626",
+            "on-tertiary-fixed": "#410004",
+            "inverse-on-surface": "#eaf1ff",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb3ae",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#005137",
+            "inverse-primary": "#68dba9",
+            "on-primary-fixed": "#002114",
+            "error": "#ba1a1a",
+            "budget-normal": "#059669",
+            "on-primary-container": "#f5fff7",
+            "secondary": "#515f74",
+            "surface-container-high": "#dce9ff",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "outline": "#6d7a72",
+            "budget-warning": "#D97706",
+            "surface-tint": "#006c4a",
+            "primary-fixed-dim": "#68dba9",
+            "surface-container-highest": "#d3e4fe",
+            "primary-container": "#00855d",
+            "surface-variant": "#d3e4fe",
+            "on-secondary-fixed": "#0d1c2e",
+            "on-surface-variant": "#3d4a42",
+            "category-coral": "#FF6B6B",
+            "inverse-surface": "#213145",
+            "surface": "#f8f9ff",
+            "primary-fixed": "#85f8c4",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#7f2928",
+            "surface-container-low": "#eff4ff",
+            "on-background": "#0b1c30",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "outline-variant": "#bccac0",
+            "on-secondary-container": "#57657a",
+            "surface-bright": "#f8f9ff",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#fffbff",
+            "tertiary": "#9b3e3b",
+            "tertiary-fixed": "#ffdad7",
+            "on-error-container": "#93000a",
+            "primary": "#006948",
+            "secondary-container": "#d5e3fc",
+            "on-secondary-fixed-variant": "#3a485b",
+            "tertiary-container": "#ba5551",
+            "secondary-fixed": "#d5e3fc",
+            "secondary-fixed-dim": "#b9c7df",
+            "background": "#f8f9ff",
+            "surface-container": "#e5eeff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "title-md": ["15px", { "lineHeight": "22px", "fontWeight": "500" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface dark:bg-on-background text-on-surface dark:text-inverse-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed transition-colors duration-200">
+<!-- Fixed SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 p-space-lg flex flex-col justify-between z-40 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant/20 dark:border-outline/20">
+<div class="flex flex-col gap-space-xl">
+<!-- Brand Header -->
+<div class="flex items-center gap-space-md px-space-xs">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed/40 flex items-center justify-center shrink-0 overflow-hidden border border-primary/15">
+<img alt="简账用户头像" class="w-full h-full object-cover" data-alt="A minimalist, clean geometric avatar icon for a personal finance app user, featuring a serene emerald green and crisp white palette, soft flat vector style, calm and trustworthy modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO0DVVl9_4VnnZwQz7ES3Q_6fgRQxMaMCaMOUURKcXuNiS4fvieGxTFta2nLSaJhZJRI9EXdTAEbucJGZrGjimwyuCMfoZScuCZKH3sKuwbnRT_MUyhxywkohUN5pxM9_eP7UDhFSd92Av4MYY6GqdfkKOAp0njWrqaleGgsDQNQCEz17LoFM-7F1eFK-m-GmCMJR9lfYKbf488VRFbKNc2c3TDEMs6jt_BAiThi0"/>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">简账</span>
+<span class="text-label-md font-label-md text-on-surface-variant dark:text-secondary-fixed-dim">个人日常记账</span>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full min-h-[44px] px-space-md py-space-sm rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-space-sm hover:bg-primary-container active:scale-[0.98] transition-all duration-200 shadow-sm" onclick="openModal('modal-quick-add')" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span>记一笔</span>
+</button>
+<!-- Navigation Links -->
+<nav aria-label="主导航" class="flex flex-col gap-space-xs">
+<a class="min-h-[44px] px-space-md rounded-xl flex items-center gap-space-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/40 transition-colors duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="receipt_long">receipt_long</span>
+<span>明细</span>
+</a>
+<a class="min-h-[44px] px-space-md rounded-xl flex items-center gap-space-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/40 transition-colors duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="pie_chart">pie_chart</span>
+<span>报表</span>
+</a>
+<a class="min-h-[44px] px-space-md rounded-xl flex items-center gap-space-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/40 transition-colors duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>预算</span>
+</a>
+<a aria-current="page" class="min-h-[44px] px-space-md rounded-xl flex items-center gap-space-md bg-primary-fixed/35 text-primary dark:text-inverse-primary font-semibold transition-colors duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="person" data-weight="fill" style="font-variation-settings: 'FILL' 1;">person</span>
+<span>我的</span>
+</a>
+</nav>
+</div>
+<!-- Footer Security Status -->
+<div class="pt-space-md border-t border-outline-variant/20 dark:border-outline/20">
+<div class="px-space-md py-space-sm rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 flex items-center gap-space-sm text-on-surface-variant dark:text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-[18px] text-primary dark:text-inverse-primary" data-icon="lock">lock</span>
+<span class="font-label-md text-label-md">本地数据已加密</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen bg-surface dark:bg-on-background transition-colors duration-200">
+<div class="max-w-[960px] mx-auto px-margin py-space-xl flex flex-col gap-space-lg">
+<!-- Page Header -->
+<header class="flex items-center justify-between">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface dark:text-inverse-on-surface">我的与设置</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim mt-space-xs">管理本地账本数据、偏好设置与隐私安全</p>
+</div>
+<div class="flex items-center gap-space-sm px-space-md py-space-xs rounded-full bg-primary-fixed/30 text-on-primary-fixed-variant dark:text-inverse-primary border border-primary/15">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified_user">verified_user</span>
+<span class="font-label-md text-label-md">纯本地离线模式</span>
+</div>
+</header>
+<!-- Hero Card: 数据备份与恢复 -->
+<section aria-labelledby="backup-title" class="bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant/30 dark:border-outline/30 p-space-lg flex flex-col gap-space-lg">
+<div class="flex flex-col md:flex-row md:items-start md:justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed/35 text-primary dark:text-inverse-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[26px]" data-icon="cloud_done">cloud_done</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface" id="backup-title">数据备份与恢复</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim">所有账单均存储于当前设备浏览器本地，建议定期导出备份以防数据丢失</p>
+</div>
+</div>
+<!-- Metrics Pill -->
+<div class="flex items-center gap-space-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 px-space-md py-space-sm rounded-lg border border-outline-variant/20 dark:border-outline/20 shrink-0">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-secondary-fixed-dim">上次备份时间</span>
+<span class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface tabular-nums" id="last-backup-time">2026-12-23 15:30</span>
+</div>
+<div class="w-px h-8 bg-outline-variant/30 dark:bg-outline/30"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-secondary-fixed-dim">当前本地账单</span>
+<span class="font-title-md text-title-md text-primary dark:text-inverse-primary tabular-nums" id="bill-count-display">148 笔 · 约 42 KB</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter">
+<button class="min-h-[44px] px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-space-sm hover:bg-primary-container active:scale-[0.98] transition-all duration-200" onclick="exportJSONBackup()" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+<span>导出 JSON 备份</span>
+</button>
+<button class="min-h-[44px] px-space-md py-space-sm rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/40 text-on-surface dark:text-inverse-on-surface border border-outline-variant/40 dark:border-outline/40 font-label-lg text-label-lg flex items-center justify-center gap-space-sm hover:bg-surface-container dark:hover:bg-on-secondary-fixed-variant/60 active:scale-[0.98] transition-all duration-200" onclick="openModal('modal-export-csv')" type="button">
+<span class="material-symbols-outlined text-[20px] text-primary dark:text-inverse-primary" data-icon="table_view">table_view</span>
+<span>导出 CSV 账单</span>
+</button>
+<button class="min-h-[44px] px-space-md py-space-sm rounded-lg bg-surface-container-lowest dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface border border-outline-variant/50 dark:border-outline/40 font-label-lg text-label-lg flex items-center justify-center gap-space-sm hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/30 active:scale-[0.98] transition-all duration-200" onclick="openModal('modal-restore-backup')" type="button">
+<span class="material-symbols-outlined text-[20px] text-secondary dark:text-secondary-fixed-dim" data-icon="upload_file">upload_file</span>
+<span>从备份恢复</span>
+</button>
+</div>
+<!-- Local Storage Security Notice -->
+<div class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg bg-surface-container-low/70 dark:bg-on-secondary-fixed-variant/20 text-on-surface-variant dark:text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-[18px] text-primary dark:text-inverse-primary shrink-0" data-icon="shield">shield</span>
+<span class="font-body-sm text-body-sm">本地存储安全提示：简账不会将您的任何财务数据上传至云端服务器。清理浏览器缓存或更换设备前，请务必先导出 JSON 备份。</span>
+</div>
+</section>
+<!-- Settings Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Group 1: 账本管理 -->
+<section aria-labelledby="group-ledger" class="bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant/30 dark:border-outline/30 p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm pb-space-sm border-b border-outline-variant/20 dark:border-outline/20">
+<span class="material-symbols-outlined text-[20px] text-primary dark:text-inverse-primary" data-icon="menu_book">menu_book</span>
+<h3 class="font-title-lg text-title-lg text-on-surface dark:text-inverse-on-surface" id="group-ledger">账本管理</h3>
+</div>
+<div class="flex flex-col gap-space-sm">
+<button class="w-full min-h-[52px] px-space-md py-space-sm rounded-lg hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/30 flex items-center justify-between gap-space-md transition-colors duration-200 text-left group" onclick="openCategoryModal()" type="button">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-category-coral/10 text-category-coral flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="category">category</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface">分类管理</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim" id="category-count-subtitle">11 个支出 / 5 个收入</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant dark:text-secondary-fixed-dim group-hover:translate-x-0.5 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full min-h-[52px] px-space-md py-space-sm rounded-lg hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/30 flex items-center justify-between gap-space-md transition-colors duration-200 text-left group" onclick="openPaymentModal()" type="button">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed/35 text-primary dark:text-inverse-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="credit_card">credit_card</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface">支付方式管理</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim" id="payment-subtitle">微信支付、支付宝、银行卡等</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant dark:text-secondary-fixed-dim group-hover:translate-x-0.5 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Group 2: 偏好设置 -->
+<section aria-labelledby="group-prefs" class="bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant/30 dark:border-outline/30 p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm pb-space-sm border-b border-outline-variant/20 dark:border-outline/20">
+<span class="material-symbols-outlined text-[20px] text-primary dark:text-inverse-primary" data-icon="tune">tune</span>
+<h3 class="font-title-lg text-title-lg text-on-surface dark:text-inverse-on-surface" id="group-prefs">偏好设置</h3>
+</div>
+<div class="flex flex-col gap-space-sm">
+<button class="w-full min-h-[52px] px-space-md py-space-sm rounded-lg hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/30 flex items-center justify-between gap-space-md transition-colors duration-200 text-left group" onclick="openModal('modal-currency')" type="button">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="currency_yen">currency_yen</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface">货币符号</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim" id="currency-subtitle">¥ 人民币</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant dark:text-secondary-fixed-dim group-hover:translate-x-0.5 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+<div class="w-full min-h-[52px] px-space-md py-space-sm rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container dark:bg-on-secondary-fixed-variant/40 text-secondary dark:text-secondary-fixed-dim flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="palette">palette</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface">主题外观</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim">跟随系统 / 浅色 / 深色</span>
+</div>
+</div>
+<!-- Segmented Theme Control -->
+<div aria-label="主题外观切换" class="inline-flex p-1 rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/40 border border-outline-variant/30 dark:border-outline/30 self-start sm:self-auto" role="group">
+<button class="theme-btn px-space-sm py-1 rounded text-label-md font-label-md text-on-surface-variant dark:text-secondary-fixed-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" onclick="setTheme('system', this)" type="button">跟随系统</button>
+<button class="theme-btn px-space-sm py-1 rounded text-label-md font-label-md bg-surface-container-lowest dark:bg-inverse-surface text-primary dark:text-inverse-primary font-semibold shadow-sm transition-colors" onclick="setTheme('light', this)" type="button">浅色</button>
+<button class="theme-btn px-space-sm py-1 rounded text-label-md font-label-md text-on-surface-variant dark:text-secondary-fixed-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors" onclick="setTheme('dark', this)" type="button">深色</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Group 3: 数据与隐私 (Full Width, 2x2 Grid) -->
+<section aria-labelledby="group-privacy" class="md:col-span-2 bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant/30 dark:border-outline/30 p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm pb-space-sm border-b border-outline-variant/20 dark:border-outline/20">
+<span class="material-symbols-outlined text-[20px] text-primary dark:text-inverse-primary" data-icon="security">security</span>
+<h3 class="font-title-lg text-title-lg text-on-surface dark:text-inverse-on-surface" id="group-privacy">数据与隐私</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- 使用统计 -->
+<button class="min-h-[64px] p-space-md rounded-lg bg-surface-container-low/60 dark:bg-on-secondary-fixed-variant/25 hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/40 border border-outline-variant/20 dark:border-outline/20 flex items-center justify-between gap-space-sm transition-colors duration-200 text-left group" onclick="openStatsModal()" type="button">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[22px] text-primary dark:text-inverse-primary" data-icon="bar_chart">bar_chart</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface">使用统计</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim">已连续记账 32 天</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant dark:text-secondary-fixed-dim group-hover:translate-x-0.5 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- 首次使用引导 -->
+<button class="min-h-[64px] p-space-md rounded-lg bg-surface-container-low/60 dark:bg-on-secondary-fixed-variant/25 hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/40 border border-outline-variant/20 dark:border-outline/20 flex items-center justify-between gap-space-sm transition-colors duration-200 text-left group" onclick="openOnboardingModal()" type="button">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[22px] text-primary dark:text-inverse-primary" data-icon="explore">explore</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface">首次使用引导</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim">查看隐私说明、预算设置与备份提醒</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant dark:text-secondary-fixed-dim group-hover:translate-x-0.5 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- 关于简账 -->
+<button class="min-h-[64px] p-space-md rounded-lg bg-surface-container-low/60 dark:bg-on-secondary-fixed-variant/25 hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/40 border border-outline-variant/20 dark:border-outline/20 flex items-center justify-between gap-space-sm transition-colors duration-200 text-left group" onclick="openModal('modal-about')" type="button">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[22px] text-secondary dark:text-secondary-fixed-dim" data-icon="info">info</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface">关于简账</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim">纯本地存储，零服务器上传声明</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant dark:text-secondary-fixed-dim group-hover:translate-x-0.5 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- 清空全部数据（危险操作） -->
+<button class="min-h-[64px] p-space-md rounded-lg bg-error-container/30 hover:bg-error-container/50 border border-error/20 flex items-center justify-between gap-space-sm transition-colors duration-200 text-left group" onclick="openClearModal()" type="button">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[22px] text-error" data-icon="delete_forever">delete_forever</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-error font-semibold">清空全部数据</span>
+<span class="font-body-sm text-body-sm text-on-error-container dark:text-tertiary-fixed">危险操作，不可恢复</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-error group-hover:translate-x-0.5 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- ==================== MODALS ==================== -->
+<!-- 1. 记一笔 Modal -->
+<div aria-modal="true" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-on-background/40 backdrop-blur-[2px] p-4" id="modal-quick-add" onclick="handleOverlayClick(event, 'modal-quick-add')" role="dialog">
+<div class="w-full max-w-[480px] bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant/30 dark:border-outline/30 shadow-xl overflow-hidden flex flex-col">
+<!-- Header -->
+<div class="px-space-lg py-space-md border-b border-outline-variant/20 dark:border-outline/20 flex items-center justify-between">
+<div class="inline-flex p-1 rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/40 border border-outline-variant/20">
+<button class="qa-type-btn px-4 py-1.5 rounded-md text-label-lg font-semibold bg-surface-container-lowest dark:bg-inverse-surface text-primary dark:text-inverse-primary shadow-sm transition-all" onclick="setQuickAddType('expense', this)" type="button">支出</button>
+<button class="qa-type-btn px-4 py-1.5 rounded-md text-label-lg text-on-surface-variant dark:text-secondary-fixed-dim hover:text-on-surface transition-all" onclick="setQuickAddType('income', this)" type="button">收入</button>
+</div>
+<button aria-label="关闭" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/40 transition-colors" onclick="closeModal('modal-quick-add')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Body -->
+<div class="p-space-lg flex flex-col gap-space-md max-h-[75vh] overflow-y-auto">
+<!-- Amount Input -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant dark:text-secondary-fixed-dim">金额（支持算式，如 25+13）</label>
+<div class="flex items-center gap-2 px-space-md py-2 rounded-xl bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 border border-outline-variant/30 focus-within:border-primary">
+<span class="text-headline-md font-bold text-primary dark:text-inverse-primary" id="qa-currency-symbol">¥</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-headline-lg font-bold text-on-surface dark:text-inverse-on-surface tabular-nums p-0" id="qa-amount-input" placeholder="0.00" type="text"/>
+</div>
+</div>
+<!-- 5-Column Category Grid -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant dark:text-secondary-fixed-dim">选择分类</label>
+<div class="grid grid-cols-5 gap-2" id="qa-category-grid"></div>
+</div>
+<!-- Date & Payment Method -->
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant dark:text-secondary-fixed-dim">日期</label>
+<input class="w-full rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 border-outline-variant/30 dark:border-outline/30 text-body-md text-on-surface dark:text-inverse-on-surface focus:border-primary focus:ring-primary" id="qa-date-input" type="date"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant dark:text-secondary-fixed-dim">支付方式</label>
+<select class="w-full rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 border-outline-variant/30 dark:border-outline/30 text-body-md text-on-surface dark:text-inverse-on-surface focus:border-primary focus:ring-primary" id="qa-payment-select"></select>
+</div>
+</div>
+<!-- Note & Quick Tags -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant dark:text-secondary-fixed-dim">备注</label>
+<input class="w-full rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 border-outline-variant/30 dark:border-outline/30 text-body-md text-on-surface dark:text-inverse-on-surface focus:border-primary focus:ring-primary" id="qa-note-input" placeholder="写点什么..." type="text"/>
+<div class="flex flex-wrap gap-1.5 mt-1">
+<button class="px-2.5 py-1 rounded-md bg-surface-container-low dark:bg-on-secondary-fixed-variant/40 text-label-md text-on-surface-variant dark:text-secondary-fixed-dim hover:text-primary transition-colors" onclick="appendQuickNote('早餐')" type="button">#早餐</button>
+<button class="px-2.5 py-1 rounded-md bg-surface-container-low dark:bg-on-secondary-fixed-variant/40 text-label-md text-on-surface-variant dark:text-secondary-fixed-dim hover:text-primary transition-colors" onclick="appendQuickNote('午餐')" type="button">#午餐</button>
+<button class="px-2.5 py-1 rounded-md bg-surface-container-low dark:bg-on-secondary-fixed-variant/40 text-label-md text-on-surface-variant dark:text-secondary-fixed-dim hover:text-primary transition-colors" onclick="appendQuickNote('交通')" type="button">#交通</button>
+<button class="px-2.5 py-1 rounded-md bg-surface-container-low dark:bg-on-secondary-fixed-variant/40 text-label-md text-on-surface-variant dark:text-secondary-fixed-dim hover:text-primary transition-colors" onclick="appendQuickNote('日常')" type="button">#日常</button>
+<button class="px-2.5 py-1 rounded-md bg-surface-container-low dark:bg-on-secondary-fixed-variant/40 text-label-md text-on-surface-variant dark:text-secondary-fixed-dim hover:text-primary transition-colors" onclick="appendQuickNote('聚餐')" type="button">#聚餐</button>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="px-space-lg py-space-md border-t border-outline-variant/20 dark:border-outline/20 flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/40 transition-colors" onclick="closeModal('modal-quick-add')" type="button">取消</button>
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary text-label-lg font-semibold hover:bg-primary-container transition-colors" onclick="saveQuickAdd()" type="button">保存</button>
+</div>
+</div>
+</div>
+<!-- 2. 导出 CSV 账单 Modal -->
+<div aria-modal="true" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-on-background/40 backdrop-blur-[2px] p-4" id="modal-export-csv" onclick="handleOverlayClick(event, 'modal-export-csv')" role="dialog">
+<div class="w-full max-w-[420px] bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant/30 dark:border-outline/30 shadow-xl overflow-hidden flex flex-col">
+<div class="px-space-lg py-space-md border-b border-outline-variant/20 dark:border-outline/20 flex items-center justify-between">
+<h3 class="font-title-lg text-title-lg text-on-surface dark:text-inverse-on-surface">导出 CSV 账单</h3>
+<button aria-label="关闭" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low" onclick="closeModal('modal-export-csv')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim">请选择需要导出的账单时间范围：</p>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant/30 cursor-pointer hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/30">
+<input checked="" class="text-primary focus:ring-primary" name="csv-range" onchange="toggleCsvCustomRange(false)" type="radio" value="all"/>
+<span class="font-title-md text-title-md">全部账单</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant/30 cursor-pointer hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/30">
+<input class="text-primary focus:ring-primary" name="csv-range" onchange="toggleCsvCustomRange(false)" type="radio" value="month"/>
+<span class="font-title-md text-title-md">本月账单</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant/30 cursor-pointer hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/30">
+<input class="text-primary focus:ring-primary" name="csv-range" onchange="toggleCsvCustomRange(true)" type="radio" value="custom"/>
+<span class="font-title-md text-title-md">自定义时间范围</span>
+</label>
+</div>
+<div class="hidden grid-cols-2 gap-3 pt-1" id="csv-custom-dates">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">开始日期</label>
+<input class="rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 border-outline-variant/30 text-body-sm" id="csv-start-date" type="date" value="2026-12-01"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">结束日期</label>
+<input class="rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 border-outline-variant/30 text-body-sm" id="csv-end-date" type="date" value="2026-12-23"/>
+</div>
+</div>
+</div>
+<div class="px-space-lg py-space-md border-t border-outline-variant/20 dark:border-outline/20 flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low" onclick="closeModal('modal-export-csv')" type="button">取消</button>
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary text-label-lg font-semibold hover:bg-primary-container" onclick="confirmExportCSV()" type="button">确认导出</button>
+</div>
+</div>
+</div>
+<!-- 3. 从备份恢复 Modal -->
+<div aria-modal="true" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-on-background/40 backdrop-blur-[2px] p-4" id="modal-restore-backup" onclick="handleOverlayClick(event, 'modal-restore-backup')" role="dialog">
+<div class="w-full max-w-[440px] bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant/30 dark:border-outline/30 shadow-xl overflow-hidden flex flex-col">
+<div class="px-space-lg py-space-md border-b border-outline-variant/20 dark:border-outline/20 flex items-center justify-between">
+<h3 class="font-title-lg text-title-lg text-on-surface dark:text-inverse-on-surface">从备份恢复</h3>
+<button aria-label="关闭" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low" onclick="closeModal('modal-restore-backup')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<label class="flex flex-col items-center justify-center gap-2 p-6 rounded-xl border-2 border-dashed border-outline-variant/50 hover:border-primary bg-surface-container-low/50 dark:bg-on-secondary-fixed-variant/20 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[32px] text-primary dark:text-inverse-primary">upload_file</span>
+<span class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface" id="restore-file-name">点击选择本地 JSON 备份文件</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim">或使用下方模拟备份预览进行恢复</span>
+<input accept=".json" class="hidden" id="restore-file-input" onchange="handleRestoreFileChange(this)" type="file"/>
+</label>
+<div class="p-3 rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 text-body-sm flex items-center justify-between">
+<span class="text-on-surface-variant dark:text-secondary-fixed-dim">预览：包含账单数据</span>
+<span class="font-semibold text-primary dark:text-inverse-primary tabular-nums" id="restore-preview-count">148 笔</span>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant dark:text-secondary-fixed-dim">恢复模式</label>
+<div class="grid grid-cols-2 gap-3">
+<label class="flex items-center gap-2 p-3 rounded-lg border border-outline-variant/30 cursor-pointer hover:bg-surface-container-low">
+<input checked="" class="text-primary focus:ring-primary" name="restore-mode" type="radio" value="overwrite"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md">覆盖模式</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">替换现有数据</span>
+</div>
+</label>
+<label class="flex items-center gap-2 p-3 rounded-lg border border-outline-variant/30 cursor-pointer hover:bg-surface-container-low">
+<input class="text-primary focus:ring-primary" name="restore-mode" type="radio" value="merge"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md">合并模式</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">保留并追加</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<div class="px-space-lg py-space-md border-t border-outline-variant/20 dark:border-outline/20 flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low" onclick="closeModal('modal-restore-backup')" type="button">取消</button>
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary text-label-lg font-semibold hover:bg-primary-container" onclick="confirmRestoreBackup()" type="button">确认恢复</button>
+</div>
+</div>
+</div>
+<!-- 4. 分类管理 Modal -->
+<div aria-modal="true" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-on-background/40 backdrop-blur-[2px] p-4" id="modal-categories" onclick="handleOverlayClick(event, 'modal-categories')" role="dialog">
+<div class="w-full max-w-[500px] bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant/30 dark:border-outline/30 shadow-xl overflow-hidden flex flex-col">
+<div class="px-space-lg py-space-md border-b border-outline-variant/20 dark:border-outline/20 flex items-center justify-between">
+<h3 class="font-title-lg text-title-lg text-on-surface dark:text-inverse-on-surface">分类管理</h3>
+<button aria-label="关闭" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low" onclick="closeModal('modal-categories')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md max-h-[70vh] overflow-y-auto">
+<!-- Tabs -->
+<div class="inline-flex p-1 rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/40 border border-outline-variant/20 self-start">
+<button class="cat-tab-btn px-4 py-1.5 rounded-md text-label-lg font-semibold bg-surface-container-lowest dark:bg-inverse-surface text-primary dark:text-inverse-primary shadow-sm" onclick="switchCategoryTab('expense', this)" type="button">支出分类</button>
+<button class="cat-tab-btn px-4 py-1.5 rounded-md text-label-lg text-on-surface-variant" onclick="switchCategoryTab('income', this)" type="button">收入分类</button>
+</div>
+<!-- Add New Category -->
+<div class="flex items-center gap-2">
+<input class="w-16 text-center rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 border-outline-variant/30 text-body-md" id="new-cat-emoji" maxlength="2" placeholder="😀" type="text" value="🏷️"/>
+<input class="flex-1 rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 border-outline-variant/30 text-body-md" id="new-cat-name" placeholder="输入新分类名称" type="text"/>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary text-label-lg font-medium hover:bg-primary-container shrink-0" onclick="addCustomCategory()" type="button">新增</button>
+</div>
+<!-- Category List -->
+<div class="flex flex-col gap-2" id="category-manage-list"></div>
+</div>
+<div class="px-space-lg py-space-md border-t border-outline-variant/20 dark:border-outline/20 flex items-center justify-end">
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary text-label-lg font-semibold hover:bg-primary-container" onclick="closeModal('modal-categories')" type="button">完成</button>
+</div>
+</div>
+</div>
+<!-- 5. 支付方式管理 Modal -->
+<div aria-modal="true" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-on-background/40 backdrop-blur-[2px] p-4" id="modal-payments" onclick="handleOverlayClick(event, 'modal-payments')" role="dialog">
+<div class="w-full max-w-[460px] bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant/30 dark:border-outline/30 shadow-xl overflow-hidden flex flex-col">
+<div class="px-space-lg py-space-md border-b border-outline-variant/20 dark:border-outline/20 flex items-center justify-between">
+<h3 class="font-title-lg text-title-lg text-on-surface dark:text-inverse-on-surface">支付方式管理</h3>
+<button aria-label="关闭" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low" onclick="closeModal('modal-payments')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md max-h-[70vh] overflow-y-auto">
+<div class="flex items-center gap-2">
+<input class="flex-1 rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 border-outline-variant/30 text-body-md" id="new-payment-name" placeholder="输入新支付方式（如：云闪付）" type="text"/>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary text-label-lg font-medium hover:bg-primary-container shrink-0" onclick="addPaymentMethod()" type="button">新增</button>
+</div>
+<div class="flex flex-col gap-2" id="payment-manage-list"></div>
+</div>
+<div class="px-space-lg py-space-md border-t border-outline-variant/20 dark:border-outline/20 flex items-center justify-end">
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary text-label-lg font-semibold hover:bg-primary-container" onclick="closeModal('modal-payments')" type="button">完成</button>
+</div>
+</div>
+</div>
+<!-- 6. 货币符号 Modal -->
+<div aria-modal="true" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-on-background/40 backdrop-blur-[2px] p-4" id="modal-currency" onclick="handleOverlayClick(event, 'modal-currency')" role="dialog">
+<div class="w-full max-w-[380px] bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant/30 dark:border-outline/30 shadow-xl overflow-hidden flex flex-col">
+<div class="px-space-lg py-space-md border-b border-outline-variant/20 dark:border-outline/20 flex items-center justify-between">
+<h3 class="font-title-lg text-title-lg text-on-surface dark:text-inverse-on-surface">选择货币符号</h3>
+<button aria-label="关闭" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low" onclick="closeModal('modal-currency')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-lg flex flex-col gap-2">
+<button class="currency-opt w-full px-4 py-3 rounded-lg border border-primary/40 bg-primary-fixed/20 flex items-center justify-between text-left" onclick="selectCurrency('¥', '人民币', this)" type="button">
+<span class="font-title-md text-title-md">¥ 人民币</span>
+<span class="material-symbols-outlined text-[18px] text-primary">check</span>
+</button>
+<button class="currency-opt w-full px-4 py-3 rounded-lg border border-outline-variant/30 hover:bg-surface-container-low flex items-center justify-between text-left" onclick="selectCurrency('$', '美元', this)" type="button">
+<span class="font-title-md text-title-md">$ 美元</span>
+<span class="material-symbols-outlined text-[18px] text-primary hidden">check</span>
+</button>
+<button class="currency-opt w-full px-4 py-3 rounded-lg border border-outline-variant/30 hover:bg-surface-container-low flex items-center justify-between text-left" onclick="selectCurrency('€', '欧元', this)" type="button">
+<span class="font-title-md text-title-md">€ 欧元</span>
+<span class="material-symbols-outlined text-[18px] text-primary hidden">check</span>
+</button>
+<button class="currency-opt w-full px-4 py-3 rounded-lg border border-outline-variant/30 hover:bg-surface-container-low flex items-center justify-between text-left" onclick="selectCurrency('£', '英镑', this)" type="button">
+<span class="font-title-md text-title-md">£ 英镑</span>
+<span class="material-symbols-outlined text-[18px] text-primary hidden">check</span>
+</button>
+<button class="currency-opt w-full px-4 py-3 rounded-lg border border-outline-variant/30 hover:bg-surface-container-low flex items-center justify-between text-left" onclick="selectCurrency('HK$', '港币', this)" type="button">
+<span class="font-title-md text-title-md">HK$ 港币</span>
+<span class="material-symbols-outlined text-[18px] text-primary hidden">check</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 7. 使用统计 Modal -->
+<div aria-modal="true" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-on-background/40 backdrop-blur-[2px] p-4" id="modal-stats" onclick="handleOverlayClick(event, 'modal-stats')" role="dialog">
+<div class="w-full max-w-[460px] bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant/30 dark:border-outline/30 shadow-xl overflow-hidden flex flex-col">
+<div class="px-space-lg py-space-md border-b border-outline-variant/20 dark:border-outline/20 flex items-center justify-between">
+<h3 class="font-title-lg text-title-lg text-on-surface dark:text-inverse-on-surface">使用统计</h3>
+<button aria-label="关闭" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low" onclick="closeModal('modal-stats')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-lg flex flex-col gap-space-lg">
+<div class="grid grid-cols-3 gap-3">
+<div class="p-3 rounded-xl bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 flex flex-col items-center">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary tabular-nums">32 天</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-secondary-fixed-dim mt-1">连续记账</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 flex flex-col items-center">
+<span class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface tabular-nums">5 天</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-secondary-fixed-dim mt-1">本周记账</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 flex flex-col items-center">
+<span class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface tabular-nums" id="stats-total-bills">148 笔</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-secondary-fixed-dim mt-1">累计账单</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface">近 30 天活跃打卡</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">浅绿=已记账 · 深绿=高频</span>
+</div>
+<div class="grid grid-cols-10 gap-2 p-3 rounded-xl bg-surface-container-low/60 dark:bg-on-secondary-fixed-variant/20" id="stats-heatmap"></div>
+</div>
+</div>
+<div class="px-space-lg py-space-md border-t border-outline-variant/20 dark:border-outline/20 flex items-center justify-end">
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary text-label-lg font-semibold hover:bg-primary-container" onclick="closeModal('modal-stats')" type="button">关闭</button>
+</div>
+</div>
+</div>
+<!-- 8. 关于简账 Modal -->
+<div aria-modal="true" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-on-background/40 backdrop-blur-[2px] p-4" id="modal-about" onclick="handleOverlayClick(event, 'modal-about')" role="dialog">
+<div class="w-full max-w-[420px] bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant/30 dark:border-outline/30 shadow-xl overflow-hidden flex flex-col">
+<div class="px-space-lg py-space-md border-b border-outline-variant/20 dark:border-outline/20 flex items-center justify-between">
+<h3 class="font-title-lg text-title-lg text-on-surface dark:text-inverse-on-surface">关于简账</h3>
+<button aria-label="关闭" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low" onclick="closeModal('modal-about')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-lg flex flex-col items-center text-center gap-space-md">
+<div class="w-16 h-16 rounded-2xl bg-primary-fixed/40 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-[32px] text-primary dark:text-inverse-primary">account_balance_wallet</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">简账</h4>
+<span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-primary-fixed/30 text-primary dark:text-inverse-primary font-label-md text-label-md">v1.0.0</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim leading-relaxed text-left bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 p-space-md rounded-xl">
+纯本地存储隐私声明：简账是一款极简主义个人日常记账工具。您的所有账单、分类、预算及偏好设置均仅保存在当前设备的浏览器本地存储中，绝不上传至任何云端服务器，真正做到零服务器上传与绝对隐私安全。
+</p>
+</div>
+<div class="px-space-lg py-space-md border-t border-outline-variant/20 dark:border-outline/20 flex items-center justify-end">
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary text-label-lg font-semibold hover:bg-primary-container" onclick="closeModal('modal-about')" type="button">我知道了</button>
+</div>
+</div>
+</div>
+<!-- 9. 清空全部数据 Modal -->
+<div aria-modal="true" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-on-background/40 backdrop-blur-[2px] p-4" id="modal-clear-data" onclick="handleOverlayClick(event, 'modal-clear-data')" role="dialog">
+<div class="w-full max-w-[420px] bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-error/30 shadow-xl overflow-hidden flex flex-col">
+<div class="px-space-lg py-space-md border-b border-outline-variant/20 dark:border-outline/20 flex items-center justify-between">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-[22px]">warning</span>
+<h3 class="font-title-lg text-title-lg font-semibold">清空全部数据</h3>
+</div>
+<button aria-label="关闭" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low" onclick="closeModal('modal-clear-data')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim">
+此操作将永久删除当前设备上的所有本地账单记录，且<strong class="text-error">无法恢复</strong>。建议您在清空前先导出 JSON 备份。
+</p>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface">请输入「<span class="text-error font-bold">清空</span>」二字以确认操作：</label>
+<input class="w-full rounded-lg bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 border-outline-variant/40 focus:border-error focus:ring-error text-body-md" id="clear-confirm-input" oninput="checkClearInput(this)" placeholder="请输入 清空" type="text"/>
+</div>
+</div>
+<div class="px-space-lg py-space-md border-t border-outline-variant/20 dark:border-outline/20 flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low" onclick="closeModal('modal-clear-data')" type="button">取消</button>
+<button class="px-5 py-2 rounded-lg bg-error text-on-error text-label-lg font-semibold opacity-40 cursor-not-allowed transition-opacity" disabled="" id="clear-confirm-btn" onclick="executeClearData()" type="button">确认清空</button>
+</div>
+</div>
+</div>
+<!-- 10. 首次使用引导 Modal -->
+<div aria-modal="true" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-on-background/40 backdrop-blur-[2px] p-4" id="modal-onboarding" onclick="handleOverlayClick(event, 'modal-onboarding')" role="dialog">
+<div class="w-full max-w-[460px] bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant/30 dark:border-outline/30 shadow-xl overflow-hidden flex flex-col">
+<div class="px-space-lg py-space-md border-b border-outline-variant/20 dark:border-outline/20 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg text-on-surface dark:text-inverse-on-surface">首次使用引导</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed/30 text-primary dark:text-inverse-primary font-label-sm text-label-sm tabular-nums" id="onboarding-step-badge">1 / 3</span>
+</div>
+<button aria-label="跳过引导" class="px-2.5 py-1 rounded-lg text-label-md text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/40 transition-colors" onclick="closeModal('modal-onboarding')" type="button">跳过</button>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md min-h-[260px] justify-center">
+<!-- Step 1: 欢迎使用简账 -->
+<div class="onboarding-step flex flex-col items-center text-center gap-space-md" id="onboarding-step-1">
+<div class="w-14 h-14 rounded-2xl bg-primary-fixed/35 text-primary dark:text-inverse-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[30px]">verified_user</span>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="font-headline-sm text-headline-sm font-semibold text-on-surface dark:text-inverse-on-surface">欢迎使用简账</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim">极简、纯粹、安全的个人日常记账体验</p>
+</div>
+<div class="w-full p-space-md rounded-xl bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 text-left flex flex-col gap-2">
+<div class="flex items-center gap-2 text-body-sm text-on-surface dark:text-inverse-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary dark:text-inverse-primary">check_circle</span>
+<span>纯本地存储：所有账单仅保存在当前设备</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm text-on-surface dark:text-inverse-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary dark:text-inverse-primary">check_circle</span>
+<span>零注册零登录：打开即可记账，无账号束缚</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm text-on-surface dark:text-inverse-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary dark:text-inverse-primary">check_circle</span>
+<span>隐私保护：绝不收集或上传您的消费信息</span>
+</div>
+</div>
+</div>
+<!-- Step 2: 设置月度预算 -->
+<div class="onboarding-step hidden flex-col items-center text-center gap-space-md" id="onboarding-step-2">
+<div class="w-14 h-14 rounded-2xl bg-primary-fixed/35 text-primary dark:text-inverse-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[30px]">account_balance_wallet</span>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="font-headline-sm text-headline-sm font-semibold text-on-surface dark:text-inverse-on-surface">设置月度预算</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim">合理规划每月支出，随时掌握消费进度（也可以后再说）</p>
+</div>
+<div class="w-full flex flex-col gap-1.5 text-left">
+<label class="font-label-md text-label-md text-on-surface-variant dark:text-secondary-fixed-dim">月度总预算金额（选填）</label>
+<div class="flex items-center gap-2 px-space-md py-2.5 rounded-xl bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 border border-outline-variant/30 focus-within:border-primary">
+<span class="text-headline-sm font-bold text-primary dark:text-inverse-primary" id="onboarding-currency-symbol">¥</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-headline-md font-bold text-on-surface dark:text-inverse-on-surface tabular-nums p-0" id="onboarding-budget-input" placeholder="例如：3000" type="number"/>
+</div>
+</div>
+</div>
+<!-- Step 3: 数据安全提醒 -->
+<div class="onboarding-step hidden flex-col items-center text-center gap-space-md" id="onboarding-step-3">
+<div class="w-14 h-14 rounded-2xl bg-primary-fixed/35 text-primary dark:text-inverse-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[30px]">cloud_done</span>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="font-headline-sm text-headline-sm font-semibold text-on-surface dark:text-inverse-on-surface">数据安全提醒</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim">为了您的财务数据万无一失，请注意以下事项</p>
+</div>
+<div class="w-full p-space-md rounded-xl bg-surface-container-low dark:bg-on-secondary-fixed-variant/30 text-left font-body-sm text-body-sm text-on-surface-variant dark:text-secondary-fixed-dim leading-relaxed">
+由于简账采用纯本地存储，清理浏览器缓存、卸载应用或更换设备可能会导致数据丢失。建议您定期在「<strong class="text-on-surface dark:text-inverse-on-surface">数据备份与恢复</strong>」中导出 JSON 备份文件妥善保存。
+</div>
+</div>
+</div>
+<!-- Stepper Dots & Footer -->
+<div class="px-space-lg py-space-md border-t border-outline-variant/20 dark:border-outline/20 flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="onboarding-dot w-5 h-1.5 rounded-full bg-primary transition-all"></span>
+<span class="onboarding-dot w-1.5 h-1.5 rounded-full bg-outline-variant/50 transition-all"></span>
+<span class="onboarding-dot w-1.5 h-1.5 rounded-full bg-outline-variant/50 transition-all"></span>
+</div>
+<div class="flex items-center gap-2">
+<button class="hidden px-4 py-2 rounded-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/40 transition-colors" id="onboarding-prev-btn" onclick="prevOnboardingStep()" type="button">上一步</button>
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary text-label-lg font-semibold hover:bg-primary-container transition-colors" id="onboarding-next-btn" onclick="nextOnboardingStep()" type="button">下一步</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Subtle Toast Notification -->
+<div aria-live="polite" class="fixed bottom-6 right-6 z-50 px-space-md py-space-sm rounded-xl bg-inverse-surface text-inverse-on-surface font-label-lg text-label-lg shadow-lg opacity-0 pointer-events-none translate-y-2 transition-all duration-200 flex items-center gap-space-sm" id="toast" role="status">
+<span class="material-symbols-outlined text-[18px] text-inverse-primary" data-icon="check_circle">check_circle</span>
+<span id="toast-text">操作已触发</span>
+</div>
+<script>
+    // ==================== STATE ====================
+    let billCount = 148;
+    let billSizeKB = 42;
+    let currencySymbol = '¥';
+    let currencyName = '人民币';
+    let qaType = 'expense';
+    let qaSelectedCategory = '餐饮';
+    let currentCatTab = 'expense';
+    let onboardingStep = 1;
+
+    const categories = {
+      expense: [
+        { name: '餐饮', emoji: '🍜', active: true },
+        { name: '交通', emoji: '🚇', active: true },
+        { name: '购物', emoji: '🛍️', active: true },
+        { name: '日用', emoji: '🧻', active: true },
+        { name: '娱乐', emoji: '🎮', active: true },
+        { name: '医疗', emoji: '💊', active: true },
+        { name: '住房', emoji: '🏠', active: true },
+        { name: '通讯', emoji: '📱', active: true },
+        { name: '学习', emoji: '📚', active: true },
+        { name: '人情', emoji: '🎁', active: true },
+        { name: '其他', emoji: '📝', active: true }
+      ],
+      income: [
+        { name: '工资', emoji: '💰', active: true },
+        { name: '奖金', emoji: '🧧', active: true },
+        { name: '兼职', emoji: '💻', active: true },
+        { name: '理财', emoji: '📈', active: true },
+        { name: '其他', emoji: '✨', active: true }
+      ]
+    };
+
+    const paymentMethods = [
+      { name: '微信支付', active: true },
+      { name: '支付宝', active: true },
+      { name: '银行卡', active: true },
+      { name: '现金', active: true }
+    ];
+
+    // ==================== TOAST ====================
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // ==================== MODAL HELPERS ====================
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      if (id === 'modal-quick-add') {
+        initQuickAddModal();
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleOverlayClick(e, id) {
+      if (e.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function updateBillDisplay() {
+      document.getElementById('bill-count-display').textContent = `${billCount} 笔 · 约 ${billSizeKB} KB`;
+      const statsBills = document.getElementById('stats-total-bills');
+      if (statsBills) statsBills.textContent = `${billCount} 笔`;
+    }
+
+    // ==================== 1. 记一笔 MODAL ====================
+    function initQuickAddModal() {
+      document.getElementById('qa-currency-symbol').textContent = currencySymbol;
+      document.getElementById('qa-amount-input').value = '';
+      document.getElementById('qa-note-input').value = '';
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('qa-date-input').value = today;
+
+      const paySelect = document.getElementById('qa-payment-select');
+      paySelect.innerHTML = paymentMethods
+        .filter(p => p.active)
+        .map(p => `<option value="${p.name}">${p.name}</option>`)
+        .join('');
+
+      renderQuickAddCategories();
+    }
+
+    function setQuickAddType(type, btn) {
+      qaType = type;
+      document.querySelectorAll('.qa-type-btn').forEach(el => {
+        el.classList.remove('bg-surface-container-lowest', 'dark:bg-inverse-surface', 'text-primary', 'dark:text-inverse-primary', 'font-semibold', 'shadow-sm');
+        el.classList.add('text-on-surface-variant', 'dark:text-secondary-fixed-dim');
+      });
+      btn.classList.remove('text-on-surface-variant', 'dark:text-secondary-fixed-dim');
+      btn.classList.add('bg-surface-container-lowest', 'dark:bg-inverse-surface', 'text-primary', 'dark:text-inverse-primary', 'font-semibold', 'shadow-sm');
+      const activeCats = categories[qaType].filter(c => c.active);
+      qaSelectedCategory = activeCats.length ? activeCats[0].name : '';
+      renderQuickAddCategories();
+    }
+
+    function renderQuickAddCategories() {
+      const grid = document.getElementById('qa-category-grid');
+      const list = categories[qaType].filter(c => c.active);
+      grid.innerHTML = list.map(c => {
+        const selected = c.name === qaSelectedCategory;
+        return `
+          <button type="button" onclick="selectQuickAddCategory('${c.name}')"
+            class="flex flex-col items-center justify-center gap-1 p-2 rounded-xl border transition-all ${selected ? 'border-primary bg-primary-fixed/30 text-primary dark:text-inverse-primary font-semibold' : 'border-outline-variant/20 hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant/30 text-on-surface dark:text-inverse-on-surface'}">
+            <span class="text-[20px]">${c.emoji}</span>
+            <span class="text-label-sm">${c.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectQuickAddCategory(name) {
+      qaSelectedCategory = name;
+      renderQuickAddCategories();
+    }
+
+    function appendQuickNote(tag) {
+      const input = document.getElementById('qa-note-input');
+      input.value = input.value ? `${input.value} ${tag}` : tag;
+    }
+
+    function saveQuickAdd() {
+      const raw = document.getElementById('qa-amount-input').value.trim();
+      if (!raw) {
+        showToast('请输入金额');
+        return;
+      }
+      let amount = 0;
+      try {
+        if (/^[0-9+\-*/.()\s]+$/.test(raw)) {
+          amount = Function('"use strict";return (' + raw + ')')();
+        }
+      } catch (e) {}
+      if (!amount || isNaN(amount) || amount <= 0) {
+        showToast('请输入有效的金额或算式');
+        return;
+      }
+      billCount += 1;
+      billSizeKB = Math.max(1, Math.round(billCount * 0.28));
+      updateBillDisplay();
+      closeModal('modal-quick-add');
+      showToast(`已记一笔：${qaSelectedCategory} ${currencySymbol}${Number(amount).toFixed(2)}`);
+    }
+
+    // ==================== 2. 数据备份与恢复 ====================
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJSONBackup() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const timeStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      const data = {
+        app: '简账',
+        version: '1.0.0',
+        exportedAt: timeStr,
+        billCount,
+        currency: { symbol: currencySymbol, name: currencyName },
+        categories,
+        paymentMethods
+      };
+      triggerDownload(`jianzhang-backup-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}.json`, JSON.stringify(data, null, 2), 'application/json');
+      document.getElementById('last-backup-time').textContent = timeStr;
+      showToast('JSON 备份文件已导出');
+    }
+
+    function toggleCsvCustomRange(show) {
+      const el = document.getElementById('csv-custom-dates');
+      if (show) {
+        el.classList.remove('hidden');
+        el.classList.add('grid');
+      } else {
+        el.classList.add('hidden');
+        el.classList.remove('grid');
+      }
+    }
+
+    function confirmExportCSV() {
+      const csvContent = '\uFEFF日期,类型,分类,金额,支付方式,备注\n2026-12-23,支出,餐饮,38.00,微信支付,午餐\n2026-12-22,支出,交通,6.00,支付宝,地铁\n';
+      triggerDownload('jianzhang-bills.csv', csvContent, 'text/csv;charset=utf-8;');
+      closeModal('modal-export-csv');
+      showToast('CSV 账单已导出');
+    }
+
+    function handleRestoreFileChange(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('restore-file-name').textContent = `已选择：${input.files[0].name}`;
+        document.getElementById('restore-preview-count').textContent = '156 笔';
+      }
+    }
+
+    function confirmRestoreBackup() {
+      const mode = document.querySelector('input[name="restore-mode"]:checked').value;
+      const previewNum = parseInt(document.getElementById('restore-preview-count').textContent) || 148;
+      if (mode === 'overwrite') {
+        billCount = previewNum;
+      } else {
+        billCount += previewNum;
+      }
+      billSizeKB = Math.max(1, Math.round(billCount * 0.28));
+      updateBillDisplay();
+      closeModal('modal-restore-backup');
+      showToast(mode === 'overwrite' ? '已按覆盖模式恢复备份数据' : '已按合并模式恢复备份数据');
+    }
+
+    // ==================== 3. 账本管理 ====================
+    function openCategoryModal() {
+      renderCategoryManageList();
+      openModal('modal-categories');
+    }
+
+    function switchCategoryTab(tab, btn) {
+      currentCatTab = tab;
+      document.querySelectorAll('.cat-tab-btn').forEach(el => {
+        el.classList.remove('bg-surface-container-lowest', 'dark:bg-inverse-surface', 'text-primary', 'dark:text-inverse-primary', 'font-semibold', 'shadow-sm');
+        el.classList.add('text-on-surface-variant');
+      });
+      btn.classList.remove('text-on-surface-variant');
+      btn.classList.add('bg-surface-container-lowest', 'dark:bg-inverse-surface', 'text-primary', 'dark:text-inverse-primary', 'font-semibold', 'shadow-sm');
+      renderCategoryManageList();
+    }
+
+    function renderCategoryManageList() {
+      const container = document.getElementById('category-manage-list');
+      const list = categories[currentCatTab];
+      container.innerHTML = list.map((c, idx) => `
+        <div class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-surface-container-low/60 dark:bg-on-secondary-fixed-variant/25 border border-outline-variant/20">
+          <div class="flex items-center gap-3 ${c.active ? '' : 'opacity-45 line-through'}">
+            <span class="text-[20px]">${c.emoji}</span>
+            <span class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface">${c.name}</span>
+          </div>
+          <button type="button" onclick="toggleCategoryActive('${currentCatTab}', ${idx})"
+            class="px-3 py-1 rounded-md text-label-md font-medium ${c.active ? 'bg-surface-container-lowest dark:bg-inverse-surface text-on-surface-variant border border-outline-variant/30 hover:text-error' : 'bg-primary/15 text-primary dark:text-inverse-primary'}">
+            ${c.active ? '停用' : '恢复'}
+          </button>
+        </div>
+      `).join('');
+      updateCategorySubtitle();
+    }
+
+    function toggleCategoryActive(type, idx) {
+      categories[type][idx].active = !categories[type][idx].active;
+      renderCategoryManageList();
+    }
+
+    function addCustomCategory() {
+      const emoji = document.getElementById('new-cat-emoji').value.trim() || '🏷️';
+      const name = document.getElementById('new-cat-name').value.trim();
+      if (!name) {
+        showToast('请输入分类名称');
+        return;
+      }
+      categories[currentCatTab].push({ name, emoji, active: true });
+      document.getElementById('new-cat-name').value = '';
+      renderCategoryManageList();
+      showToast(`已新增分类：${emoji} ${name}`);
+    }
+
+    function updateCategorySubtitle() {
+      const expCount = categories.expense.filter(c => c.active).length;
+      const incCount = categories.income.filter(c => c.active).length;
+      document.getElementById('category-count-subtitle').textContent = `${expCount} 个支出 / ${incCount} 个收入`;
+    }
+
+    function openPaymentModal() {
+      renderPaymentList();
+      openModal('modal-payments');
+    }
+
+    function renderPaymentList() {
+      const container = document.getElementById('payment-manage-list');
+      container.innerHTML = paymentMethods.map((p, idx) => `
+        <div class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-surface-container-low/60 dark:bg-on-secondary-fixed-variant/25 border border-outline-variant/20">
+          <span class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface ${p.active ? '' : 'opacity-45 line-through'}">${p.name}</span>
+          <button type="button" onclick="togglePaymentActive(${idx})"
+            class="px-3 py-1 rounded-md text-label-md font-medium ${p.active ? 'bg-surface-container-lowest dark:bg-inverse-surface text-on-surface-variant border border-outline-variant/30 hover:text-error' : 'bg-primary/15 text-primary dark:text-inverse-primary'}">
+            ${p.active ? '停用' : '恢复'}
+          </button>
+        </div>
+      `).join('');
+      const activeNames = paymentMethods.filter(p => p.active).slice(0, 3).map(p => p.name).join('、');
+      document.getElementById('payment-subtitle').textContent = activeNames ? `${activeNames}等` : '暂无启用支付方式';
+    }
+
+    function togglePaymentActive(idx) {
+      paymentMethods[idx].active = !paymentMethods[idx].active;
+      renderPaymentList();
+    }
+
+    function addPaymentMethod() {
+      const input = document.getElementById('new-payment-name');
+      const name = input.value.trim();
+      if (!name) {
+        showToast('请输入支付方式名称');
+        return;
+      }
+      paymentMethods.push({ name, active: true });
+      input.value = '';
+      renderPaymentList();
+      showToast(`已新增支付方式：${name}`);
+    }
+
+    // ==================== 4. 偏好设置 ====================
+    function selectCurrency(symbol, name, btn) {
+      currencySymbol = symbol;
+      currencyName = name;
+      document.getElementById('currency-subtitle').textContent = `${symbol} ${name}`;
+      document.querySelectorAll('.currency-opt').forEach(el => {
+        el.classList.remove('border-primary/40', 'bg-primary-fixed/20');
+        el.classList.add('border-outline-variant/30');
+        el.querySelector('.material-symbols-outlined').classList.add('hidden');
+      });
+      btn.classList.remove('border-outline-variant/30');
+      btn.classList.add('border-primary/40', 'bg-primary-fixed/20');
+      btn.querySelector('.material-symbols-outlined').classList.remove('hidden');
+      closeModal('modal-currency');
+      showToast(`货币符号已切换为：${symbol} ${name}`);
+    }
+
+    function setTheme(mode, btn) {
+      document.querySelectorAll('.theme-btn').forEach(el => {
+        el.classList.remove('bg-surface-container-lowest', 'dark:bg-inverse-surface', 'text-primary', 'dark:text-inverse-primary', 'font-semibold', 'shadow-sm');
+        el.classList.add('text-on-surface-variant', 'dark:text-secondary-fixed-dim');
+      });
+      btn.classList.remove('text-on-surface-variant', 'dark:text-secondary-fixed-dim');
+      btn.classList.add('bg-surface-container-lowest', 'dark:bg-inverse-surface', 'text-primary', 'dark:text-inverse-primary', 'font-semibold', 'shadow-sm');
+
+      if (mode === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else if (mode === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', prefersDark);
+      }
+
+      const labels = { system: '跟随系统', light: '浅色', dark: '深色' };
+      showToast(`主题外观已切换为：${labels[mode]}`);
+    }
+
+    // ==================== 5. 数据与隐私 ====================
+    function openStatsModal() {
+      document.getElementById('stats-total-bills').textContent = `${billCount} 笔`;
+      const heatmap = document.getElementById('stats-heatmap');
+      const levels = [2, 1, 2, 0, 1, 2, 1, 1, 2, 2, 1, 0, 1, 2, 1, 2, 2, 1, 1, 2, 0, 1, 2, 1, 2, 2, 1, 2, 2, 2];
+      heatmap.innerHTML = levels.map((lvl, i) => {
+        const cls = lvl === 2 ? 'bg-primary' : lvl === 1 ? 'bg-primary-fixed-dim' : 'bg-outline-variant/30';
+        return `<div title="第 ${i + 1} 天" class="h-5 rounded ${cls}"></div>`;
+      }).join('');
+      openModal('modal-stats');
+    }
+
+    function openClearModal() {
+      const input = document.getElementById('clear-confirm-input');
+      input.value = '';
+      checkClearInput(input);
+      openModal('modal-clear-data');
+    }
+
+    function checkClearInput(input) {
+      const btn = document.getElementById('clear-confirm-btn');
+      if (input.value.trim() === '清空') {
+        btn.disabled = false;
+        btn.classList.remove('opacity-40', 'cursor-not-allowed');
+      } else {
+        btn.disabled = true;
+        btn.classList.add('opacity-40', 'cursor-not-allowed');
+      }
+    }
+
+    function executeClearData() {
+      billCount = 0;
+      billSizeKB = 0;
+      updateBillDisplay();
+      closeModal('modal-clear-data');
+      showToast('已清空全部本地账单数据');
+    }
+
+    // ==================== 6. 首次使用引导 ====================
+    function openOnboardingModal() {
+      onboardingStep = 1;
+      document.getElementById('onboarding-currency-symbol').textContent = currencySymbol;
+      updateOnboardingUI();
+      openModal('modal-onboarding');
+    }
+
+    function updateOnboardingUI() {
+      document.getElementById('onboarding-step-badge').textContent = `${onboardingStep} / 3`;
+      document.querySelectorAll('.onboarding-step').forEach((el, idx) => {
+        if (idx + 1 === onboardingStep) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+
+      document.querySelectorAll('.onboarding-dot').forEach((dot, idx) => {
+        if (idx + 1 === onboardingStep) {
+          dot.classList.remove('w-1.5', 'bg-outline-variant/50');
+          dot.classList.add('w-5', 'bg-primary');
+        } else {
+          dot.classList.remove('w-5', 'bg-primary');
+          dot.classList.add('w-1.5', 'bg-outline-variant/50');
+        }
+      });
+
+      const prevBtn = document.getElementById('onboarding-prev-btn');
+      const nextBtn = document.getElementById('onboarding-next-btn');
+      if (onboardingStep === 1) {
+        prevBtn.classList.add('hidden');
+      } else {
+        prevBtn.classList.remove('hidden');
+      }
+      nextBtn.textContent = onboardingStep === 3 ? '我知道了' : '下一步';
+    }
+
+    function prevOnboardingStep() {
+      if (onboardingStep > 1) {
+        onboardingStep -= 1;
+        updateOnboardingUI();
+      }
+    }
+
+    function nextOnboardingStep() {
+      if (onboardingStep < 3) {
+        onboardingStep += 1;
+        updateOnboardingUI();
+      } else {
+        const budgetVal = document.getElementById('onboarding-budget-input').value.trim();
+        closeModal('modal-onboarding');
+        if (budgetVal && Number(budgetVal) > 0) {
+          showToast(`引导完成，已设置月度预算：${currencySymbol}${Number(budgetVal).toFixed(0)}`);
+        } else {
+          showToast('已完成首次使用引导');
+        }
+      }
+    }
+  </script>
+</body></html>

@@ -1,0 +1,162 @@
+/* ==========================================================================
+   明细（首页）专属样式
+   --------------------------------------------------------------------------
+   只放本页独有的布局；按钮、卡片、列表等复用 components.css。
+   ========================================================================== */
+
+.home-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.home-search {
+  width: 220px;
+}
+
+/* 概览 + 预算两张卡片，桌面端并排 */
+.home-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.home-overview > * {
+  min-width: 0;
+}
+
+.home-budget-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+  color: inherit;
+}
+
+/* 概览卡片内部 */
+.overview__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.overview__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.overview__grid > * {
+  min-width: 0;
+}
+
+/* 预算卡片内部 */
+.budget-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.budget-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.budget-card__percent {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--color-on-surface));
+}
+.budget-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgb(var(--color-outline-variant) / 0.15);
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(var(--color-on-surface-variant));
+}
+
+/* 筛选结果汇总条（PRD FR-02.14） */
+.filter-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0.75rem var(--space-lg);
+  border-radius: var(--radius-md);
+  border: 1px solid rgb(var(--color-primary) / 0.2);
+  background-color: rgb(var(--color-primary) / 0.05);
+  font-size: 14px;
+  line-height: 20px;
+  color: rgb(var(--color-on-surface));
+}
+
+.home-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* PRD FR-01.10：新保存的账单在列表顶部高亮 3 秒 */
+.row.is-highlight {
+  animation: row-highlight 3s var(--ease-out) forwards;
+}
+@keyframes row-highlight {
+  0%, 40% { background-color: rgb(var(--color-primary) / 0.14); }
+  100% { background-color: transparent; }
+}
+
+/* 筛选面板 */
+.filter-panel__group + .filter-panel__group {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid rgb(var(--color-outline-variant) / 0.2);
+}
+.filter-panel__title {
+  margin-bottom: var(--space-sm);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: rgb(var(--color-on-surface-variant));
+}
+.filter-panel__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.filter-panel__dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+@media (max-width: 1023.98px) {
+  .home-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 479.98px) {
+  /* 窄屏把两个金额竖排，避免 36px 大字号把卡片撑破 */
+  .overview__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .home-toolbar {
+    width: 100%;
+  }
+  .home-search {
+    width: 100%;
+  }
+}

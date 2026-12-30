@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>简账 · 我的与设置</title>
+  <meta name="description" content="简账设置 —— 数据备份与恢复、分类与支付方式管理、货币符号、主题外观与隐私说明。数据全部保存在你的设备本地。">
+  <meta name="theme-color" content="#f8f9ff">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/overlays.css">
+  <link rel="stylesheet" href="../assets/css/pages/me.css">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <script src="../assets/js/ui/theme.js"></script>
+  <script>JZ.theme.bootstrap();</script>
+</head>
+
+<body data-page="me">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="container">
+
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">我的与设置</h1>
+          <p class="page-subtitle">管理本地账本数据、偏好设置与隐私安全</p>
+        </div>
+        <span class="badge badge--normal">
+          <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px">verified_user</span>
+          纯本地离线模式
+        </span>
+      </header>
+
+      <!-- 数据备份与恢复（PRD §6.6，本地优先产品的生命线） -->
+      <section aria-label="数据备份与恢复" data-backup-card></section>
+
+      <section class="me-split" aria-label="账本与偏好">
+        <article class="card" data-ledger-card></article>
+        <article class="card" data-preference-card></article>
+      </section>
+
+      <section class="card" aria-label="数据与隐私" data-privacy-card></section>
+
+    </div>
+  </main>
+
+  <nav class="tabbar" id="app-tabbar" aria-label="底部导航"></nav>
+
+  <noscript>
+    <p style="padding:24px;text-align:center">本原型依赖 JavaScript 渲染数据，请开启 JavaScript 后刷新。</p>
+  </noscript>
+
+  <script src="../assets/js/core/money.js"></script>
+  <script src="../assets/js/core/date.js"></script>
+  <script src="../assets/js/core/stats.js"></script>
+  <script src="../assets/js/core/routes.js"></script>
+  <script src="../assets/js/data/mock.js"></script>
+  <script src="../assets/js/data/store.js"></script>
+  <script src="../assets/js/ui/dom.js"></script>
+  <script src="../assets/js/ui/app-shell.js"></script>
+  <script src="../assets/js/ui/overlay.js"></script>
+  <script src="../assets/js/ui/download.js"></script>
+  <script src="../assets/js/ui/record-drawer.js"></script>
+  <script src="../assets/js/pages/me.js"></script>
+</body>
+</html>

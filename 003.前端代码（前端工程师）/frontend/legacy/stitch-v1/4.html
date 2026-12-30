@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>简账 - 明细</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "budget-over": "#DC2626",
+            "on-tertiary-fixed": "#410004",
+            "inverse-on-surface": "#eaf1ff",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb3ae",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#005137",
+            "inverse-primary": "#68dba9",
+            "on-primary-fixed": "#002114",
+            "error": "#ba1a1a",
+            "budget-normal": "#059669",
+            "on-primary-container": "#f5fff7",
+            "secondary": "#515f74",
+            "surface-container-high": "#dce9ff",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "outline": "#6d7a72",
+            "budget-warning": "#D97706",
+            "surface-tint": "#006c4a",
+            "primary-fixed-dim": "#68dba9",
+            "surface-container-highest": "#d3e4fe",
+            "primary-container": "#00855d",
+            "surface-variant": "#d3e4fe",
+            "on-secondary-fixed": "#0d1c2e",
+            "on-surface-variant": "#3d4a42",
+            "category-coral": "#FF6B6B",
+            "inverse-surface": "#213145",
+            "surface": "#f8f9ff",
+            "primary-fixed": "#85f8c4",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#7f2928",
+            "surface-container-low": "#eff4ff",
+            "on-background": "#0b1c30",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "outline-variant": "#bccac0",
+            "on-secondary-container": "#57657a",
+            "surface-bright": "#f8f9ff",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#fffbff",
+            "tertiary": "#9b3e3b",
+            "tertiary-fixed": "#ffdad7",
+            "on-error-container": "#93000a",
+            "primary": "#006948",
+            "secondary-container": "#d5e3fc",
+            "on-secondary-fixed-variant": "#3a485b",
+            "tertiary-container": "#ba5551",
+            "secondary-fixed": "#d5e3fc",
+            "secondary-fixed-dim": "#b9c7df",
+            "background": "#f8f9ff",
+            "surface-container": "#e5eeff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "title-md": ["15px", { "lineHeight": "22px", "fontWeight": "500" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen">
+<!-- Fixed Left SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 p-space-lg flex flex-col justify-between z-40 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant/20 dark:border-outline/20">
+<div class="flex flex-col gap-space-xl">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary leading-tight">简账</h1>
+<p class="text-label-md font-label-md text-on-surface-variant">个人日常记账</p>
+</div>
+</div>
+<!-- Primary CTA Button -->
+<button class="w-full min-h-[44px] bg-budget-normal hover:bg-primary text-on-primary rounded-lg px-4 py-2.5 flex items-center justify-center gap-2 font-label-lg text-label-lg transition-all duration-200 active:scale-[0.98] shadow-sm" id="open-quick-add">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>记一笔</span>
+</button>
+<!-- Navigation Links -->
+<nav aria-label="主导航" class="flex flex-col gap-1">
+<a class="min-h-[44px] px-3 py-2.5 rounded-lg bg-primary/10 flex items-center gap-3 text-primary dark:text-inverse-primary font-semibold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="text-label-lg font-label-lg">明细</span>
+</a>
+<a class="min-h-[44px] px-3 py-2.5 rounded-lg hover:bg-surface-container-low flex items-center gap-3 text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+<span class="text-label-lg font-label-lg">报表</span>
+</a>
+<a class="min-h-[44px] px-3 py-2.5 rounded-lg hover:bg-surface-container-low flex items-center gap-3 text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="text-label-lg font-label-lg">预算</span>
+</a>
+<a class="min-h-[44px] px-3 py-2.5 rounded-lg hover:bg-surface-container-low flex items-center gap-3 text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span class="text-label-lg font-label-lg">我的</span>
+</a>
+</nav>
+</div>
+<!-- Footer Security Status -->
+<div class="pt-4 border-t border-outline-variant/20">
+<div class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-surface-container-low/60 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">lock</span>
+<span class="text-label-md font-label-md">本地数据已加密</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<div class="max-w-[960px] mx-auto px-margin py-space-xl flex flex-col gap-space-lg">
+<!-- Top Bar: Month Switcher, Search & Filters -->
+<header class="flex flex-wrap items-center justify-between gap-4">
+<!-- Month Switcher & Date Range Filter -->
+<div class="relative" id="date-range-container">
+<div class="flex items-center gap-1 bg-surface-container-lowest border border-outline-variant/30 rounded-lg px-1.5 py-1">
+<button aria-label="上个月" class="w-9 h-9 rounded-lg hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" id="prev-month" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button aria-expanded="false" aria-haspopup="true" class="h-9 px-2.5 rounded-lg hover:bg-surface-container-low flex items-center gap-1.5 text-title-lg font-title-lg text-on-surface tabular-nums select-none transition-colors" id="date-range-trigger" type="button">
+<span id="current-month-label">2026年12月</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+</button>
+<button aria-label="下个月" class="w-9 h-9 rounded-lg hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" id="next-month" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+<!-- Date Range Filter Popover -->
+<div class="hidden absolute left-0 top-full mt-2 w-80 bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-4 shadow-xl z-50" id="date-range-popover">
+<div class="flex items-center justify-between mb-3">
+<span class="text-label-lg font-label-lg font-semibold text-on-surface">日期范围筛选</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">快速选择或自定义</span>
+</div>
+<div class="grid grid-cols-3 gap-2 mb-3">
+<button class="date-preset-btn h-9 rounded-lg text-label-md font-label-md font-semibold bg-budget-normal text-on-primary transition-colors" data-range="this-month" type="button">本月</button>
+<button class="date-preset-btn h-9 rounded-lg text-label-md font-label-md font-medium bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-range="last-month" type="button">上月</button>
+<button class="date-preset-btn h-9 rounded-lg text-label-md font-label-md font-medium bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-range="custom" type="button">自定义</button>
+</div>
+<div class="hidden pt-3 border-t border-outline-variant/20 flex flex-col gap-3" id="custom-date-inputs">
+<div class="grid grid-cols-2 gap-2.5">
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1" for="custom-start-date">开始日期</label>
+<input class="w-full h-9 px-2.5 bg-surface-container-lowest border border-outline-variant/40 rounded-lg text-body-sm text-on-surface focus:outline-none focus:border-primary" id="custom-start-date" type="date" value="2026-12-01"/>
+</div>
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1" for="custom-end-date">结束日期</label>
+<input class="w-full h-9 px-2.5 bg-surface-container-lowest border border-outline-variant/40 rounded-lg text-body-sm text-on-surface focus:outline-none focus:border-primary" id="custom-end-date" type="date" value="2026-12-30"/>
+</div>
+</div>
+<button class="w-full h-9 rounded-lg bg-budget-normal hover:bg-primary text-on-primary text-label-md font-label-md font-medium transition-colors" id="apply-custom-date" type="button">确认筛选</button>
+</div>
+</div>
+</div>
+<!-- Search & Filter Controls -->
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- Search Box -->
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="h-[44px] w-56 pl-9 pr-3 bg-surface-container-lowest border border-outline-variant/30 rounded-lg text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" id="search-input" placeholder="搜索备注或分类..." type="text"/>
+</div>
+<!-- Type Filter Segmented Control -->
+<div class="flex items-center bg-surface-container-low border border-outline-variant/40 rounded-xl p-1 h-[44px] gap-1 shadow-sm">
+<button class="filter-btn active px-3.5 h-full rounded-lg text-label-md font-label-md font-semibold bg-primary text-on-primary shadow-sm flex items-center gap-1.5 transition-all duration-200" data-filter="all"><span class="material-symbols-outlined text-[16px]">format_list_bulleted</span><span>全部</span></button>
+<button class="filter-btn px-3.5 h-full rounded-lg text-label-md font-label-md font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest flex items-center gap-1.5 transition-all duration-200" data-filter="expense"><span class="material-symbols-outlined text-[16px]">arrow_upward</span><span>支出</span></button>
+<button class="filter-btn px-3.5 h-full rounded-lg text-label-md font-label-md font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest flex items-center gap-1.5 transition-all duration-200" data-filter="income"><span class="material-symbols-outlined text-[16px]">arrow_downward</span><span>收入</span></button>
+</div>
+<!-- Category Filter Button -->
+<button class="h-[44px] px-3.5 bg-surface-container-lowest border border-outline-variant/30 rounded-lg flex items-center gap-1.5 text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" id="open-category-filter" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>分类</span>
+<span class="hidden ml-0.5 px-1.5 py-0.5 text-[11px] leading-none font-semibold rounded-full bg-budget-normal text-white tabular-nums" id="category-filter-badge">0</span>
+</button>
+</div>
+</header>
+<!-- Core Bento Cards: Overview & Budget Progress -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Card 1: 本月收支概览卡片 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-space-lg flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="text-title-md font-title-md text-on-surface-variant">本月收支概览</span>
+<span class="text-label-md font-label-md text-on-surface-variant bg-surface-container-low px-2.5 py-1 rounded-full tabular-nums" id="overview-balance-badge">12月结余 +¥8,714.00</span>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-1">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant mb-1">本月支出</p>
+<p class="text-display-lg font-display-lg text-on-surface tabular-nums tracking-tight" id="overview-expense">¥3,286.00</p>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant mb-1">本月收入</p>
+<p class="text-display-lg font-display-lg text-budget-normal tabular-nums tracking-tight" id="overview-income">¥12,000.00</p>
+</div>
+</div>
+</div>
+<!-- Card 2: 本月预算进度卡片 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-space-lg flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="text-title-md font-title-md text-on-surface-variant">本月预算进度</span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">总预算 ¥5,000</span>
+</div>
+<div class="flex flex-col gap-2.5">
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-2">
+<span class="text-headline-lg font-headline-lg text-on-surface tabular-nums" id="budget-percent">65.7%</span>
+<span class="text-body-sm font-body-sm text-budget-normal font-medium" id="budget-status">进度正常</span>
+</div>
+<span class="text-body-sm font-body-sm text-on-surface-variant tabular-nums" id="budget-summary">已用 ¥3,286 · 剩余 ¥1,714</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-budget-normal rounded-full transition-all duration-300" id="budget-progress-bar" style="width: 65.7%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between text-label-md font-label-md text-on-surface-variant pt-1 border-t border-outline-variant/15">
+<span>本月剩余 6 天</span>
+<span class="tabular-nums">日均可用 <strong class="text-on-surface font-semibold" id="budget-daily-avg">¥286</strong></span>
+</div>
+</div>
+</section>
+<!-- Daily Grouped Transaction List -->
+<section class="flex flex-col gap-space-md" id="transaction-list">
+<!-- Filter Summary Banner (Shown when any filter is active) -->
+<div class="hidden bg-primary/5 border border-primary/20 rounded-xl px-space-lg py-3 flex flex-wrap items-center justify-between gap-3" id="filter-summary-banner">
+<div class="flex items-center gap-2 text-body-md font-body-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">filter_list</span>
+<span class="tabular-nums" id="filter-summary-text">共 0 笔 · 支出合计 ¥0.00 · 收入合计 ¥0.00</span>
+</div>
+<button class="h-8 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant/40 hover:bg-surface-container-low text-label-md font-label-md text-primary font-medium transition-colors" id="banner-clear-filters" type="button">清除筛选</button>
+</div>
+<!-- Day Group 1: 今天 12月30日 -->
+<div class="transaction-group bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden" data-date="2026-12-30">
+<div class="px-space-lg py-3 bg-surface-container-low/50 border-b border-outline-variant/20 flex items-center justify-between">
+<span class="text-label-lg font-label-lg text-on-surface">今天 12月30日 周三</span>
+<span class="day-subtotal text-label-md font-label-md text-on-surface-variant tabular-nums">支出 ¥68.00</span>
+</div>
+<div class="divide-y divide-outline-variant/15">
+<!-- Item 1 -->
+<div class="transaction-item cursor-pointer px-space-lg py-3.5 flex items-center justify-between hover:bg-surface-container-low/60 transition-colors" data-category="餐饮" data-search="餐饮 午餐 轻食沙拉 微信支付" data-type="expense">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-category-coral/10 flex items-center justify-center text-xl shrink-0">🥗</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-title-md font-title-md text-on-surface truncate">餐饮</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">微信支付</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">午餐 · 轻食沙拉</p>
+</div>
+</div>
+<span class="text-title-lg font-title-lg text-on-surface tabular-nums shrink-0">-¥32.00</span>
+</div>
+<!-- Item 2 -->
+<div class="transaction-item cursor-pointer px-space-lg py-3.5 flex items-center justify-between hover:bg-surface-container-low/60 transition-colors" data-category="交通" data-search="交通 地铁通勤 支付宝" data-type="expense">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-xl shrink-0">🚇</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-title-md font-title-md text-on-surface truncate">交通</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">支付宝</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">早晚地铁通勤</p>
+</div>
+</div>
+<span class="text-title-lg font-title-lg text-on-surface tabular-nums shrink-0">-¥12.00</span>
+</div>
+<!-- Item 3 -->
+<div class="transaction-item cursor-pointer px-space-lg py-3.5 flex items-center justify-between hover:bg-surface-container-low/60 transition-colors" data-category="饮品" data-search="饮品 瑞幸咖啡 微信支付" data-type="expense">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-budget-warning/10 flex items-center justify-center text-xl shrink-0">☕</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-title-md font-title-md text-on-surface truncate">饮品</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">微信支付</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">瑞幸生椰拿铁</p>
+</div>
+</div>
+<span class="text-title-lg font-title-lg text-on-surface tabular-nums shrink-0">-¥24.00</span>
+</div>
+</div>
+</div>
+<!-- Day Group 2: 昨天 12月29日 -->
+<div class="transaction-group bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden" data-date="2026-12-29">
+<div class="px-space-lg py-3 bg-surface-container-low/50 border-b border-outline-variant/20 flex items-center justify-between">
+<span class="text-label-lg font-label-lg text-on-surface">昨天 12月29日 周二</span>
+<span class="day-subtotal text-label-md font-label-md text-on-surface-variant tabular-nums">收入 ¥12,000.00 · 支出 ¥142.50</span>
+</div>
+<div class="divide-y divide-outline-variant/15">
+<!-- Income Item -->
+<div class="transaction-item cursor-pointer px-space-lg py-3.5 flex items-center justify-between hover:bg-surface-container-low/60 transition-colors" data-category="工资" data-search="工资 12月薪资 招商银行" data-type="income">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-budget-normal/10 flex items-center justify-center text-xl shrink-0">💰</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-title-md font-title-md text-on-surface truncate">工资</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">招商银行</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">12月薪资发放</p>
+</div>
+</div>
+<span class="text-title-lg font-title-lg text-budget-normal tabular-nums shrink-0">+¥12,000.00</span>
+</div>
+<!-- Expense Item -->
+<div class="transaction-item cursor-pointer px-space-lg py-3.5 flex items-center justify-between hover:bg-surface-container-low/60 transition-colors" data-category="购物" data-search="购物 日用品 盒马鲜生 支付宝" data-type="expense">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-xl shrink-0">🛒</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-title-md font-title-md text-on-surface truncate">购物</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">支付宝</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">盒马鲜生水果与日用品</p>
+</div>
+</div>
+<span class="text-title-lg font-title-lg text-on-surface tabular-nums shrink-0">-¥142.50</span>
+</div>
+</div>
+</div>
+<!-- Day Group 3: 12月28日 -->
+<div class="transaction-group bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden" data-date="2026-12-28">
+<div class="px-space-lg py-3 bg-surface-container-low/50 border-b border-outline-variant/20 flex items-center justify-between">
+<span class="text-label-lg font-label-lg text-on-surface">12月28日 周一</span>
+<span class="day-subtotal text-label-md font-label-md text-on-surface-variant tabular-nums">支出 ¥89.00</span>
+</div>
+<div class="divide-y divide-outline-variant/15">
+<div class="transaction-item cursor-pointer px-space-lg py-3.5 flex items-center justify-between hover:bg-surface-container-low/60 transition-colors" data-category="娱乐" data-search="娱乐 电影票 微信支付" data-type="expense">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center text-xl shrink-0">🎬</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-title-md font-title-md text-on-surface truncate">娱乐</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">微信支付</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">晚场电影票两张</p>
+</div>
+</div>
+<span class="text-title-lg font-title-lg text-on-surface tabular-nums shrink-0">-¥89.00</span>
+</div>
+</div>
+</div>
+<!-- Empty State -->
+<div class="hidden bg-surface-container-lowest border border-outline-variant/30 rounded-xl py-12 px-6 flex flex-col items-center justify-center text-center gap-2" id="empty-state">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+</div>
+<p class="text-title-md font-title-md text-on-surface">没有符合条件的账单</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">尝试切换筛选类型或清空搜索关键词</p>
+<button class="mt-2 h-[38px] px-4 rounded-lg border border-outline-variant/40 bg-surface-container-lowest hover:bg-surface-container-low text-label-lg font-label-lg text-primary transition-colors" id="clear-filters-btn" type="button">清除筛选</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Category Filter Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/30 backdrop-blur-[2px]" id="category-filter-modal">
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl w-full max-w-md p-space-lg shadow-xl mx-4">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">按分类筛选</h2>
+<button class="w-9 h-9 rounded-lg hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant" id="close-category-filter" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex items-center justify-between mb-4 pb-3 border-b border-outline-variant/20">
+<span class="text-body-sm font-body-sm text-on-surface-variant">选择要显示的账单分类（可多选）</span>
+<div class="flex items-center gap-2">
+<button class="text-label-md font-label-md text-primary hover:underline px-1.5 py-1" id="select-all-categories" type="button">全选</button>
+<span class="text-outline-variant">|</span>
+<button class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface hover:underline px-1.5 py-1" id="clear-all-categories" type="button">清空</button>
+</div>
+</div>
+<div class="flex flex-col gap-4 mb-6">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant mb-2">支出分类</p>
+<div class="flex flex-wrap gap-2">
+<button class="cat-option-btn h-[38px] px-3 rounded-lg border border-outline-variant/30 bg-surface-container-lowest text-body-md font-body-md text-on-surface hover:bg-surface-container-low flex items-center gap-1.5 transition-colors" data-cat="餐饮" type="button"><span>🥗</span><span>餐饮</span></button>
+<button class="cat-option-btn h-[38px] px-3 rounded-lg border border-outline-variant/30 bg-surface-container-lowest text-body-md font-body-md text-on-surface hover:bg-surface-container-low flex items-center gap-1.5 transition-colors" data-cat="交通" type="button"><span>🚇</span><span>交通</span></button>
+<button class="cat-option-btn h-[38px] px-3 rounded-lg border border-outline-variant/30 bg-surface-container-lowest text-body-md font-body-md text-on-surface hover:bg-surface-container-low flex items-center gap-1.5 transition-colors" data-cat="饮品" type="button"><span>☕</span><span>饮品</span></button>
+<button class="cat-option-btn h-[38px] px-3 rounded-lg border border-outline-variant/30 bg-surface-container-lowest text-body-md font-body-md text-on-surface hover:bg-surface-container-low flex items-center gap-1.5 transition-colors" data-cat="购物" type="button"><span>🛒</span><span>购物</span></button>
+<button class="cat-option-btn h-[38px] px-3 rounded-lg border border-outline-variant/30 bg-surface-container-lowest text-body-md font-body-md text-on-surface hover:bg-surface-container-low flex items-center gap-1.5 transition-colors" data-cat="娱乐" type="button"><span>🎬</span><span>娱乐</span></button>
+</div>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant mb-2">收入分类</p>
+<div class="flex flex-wrap gap-2">
+<button class="cat-option-btn h-[38px] px-3 rounded-lg border border-outline-variant/30 bg-surface-container-lowest text-body-md font-body-md text-on-surface hover:bg-surface-container-low flex items-center gap-1.5 transition-colors" data-cat="工资" type="button"><span>💰</span><span>工资</span></button>
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-2 pt-2 border-t border-outline-variant/20">
+<button class="h-[44px] px-4 rounded-lg border border-outline-variant/40 text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container-low" id="cancel-category-filter" type="button">取消</button>
+<button class="h-[44px] px-5 rounded-lg bg-budget-normal hover:bg-primary text-on-primary text-label-lg font-label-lg transition-colors" id="apply-category-filter" type="button">应用筛选</button>
+</div>
+</div>
+</div>
+<!-- Quick Add Modal (Triggered by 记一笔) -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/30 backdrop-blur-[2px]" id="quick-add-modal">
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl w-full max-w-md p-space-lg shadow-xl mx-4">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">记一笔</h2>
+<button class="w-9 h-9 rounded-lg hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant" id="close-quick-add" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-4" id="quick-add-form" novalidate="">
+<!-- Type Segmented Control -->
+<div class="flex items-center bg-surface-container-low border border-outline-variant/40 rounded-xl p-1 h-[42px] gap-1">
+<button class="quick-add-type-btn flex-1 h-full rounded-lg text-label-md font-label-md font-semibold bg-budget-normal text-on-primary shadow-sm transition-all" data-type="expense" type="button">支出</button>
+<button class="quick-add-type-btn flex-1 h-full rounded-lg text-label-md font-label-md font-medium text-on-surface-variant hover:text-on-surface transition-all" data-type="income" type="button">收入</button>
+</div>
+<!-- Amount -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="quick-add-amount">金额 (¥)</label>
+<input class="w-full h-[48px] px-3 bg-surface-container-low/50 border border-outline-variant/40 rounded-lg text-headline-lg font-headline-lg text-right tabular-nums text-on-surface focus:outline-none focus:border-primary" id="quick-add-amount" min="0.01" placeholder="0.00" required="" step="0.01" type="number"/>
+<p class="hidden text-label-sm font-label-sm text-budget-over mt-1" id="quick-add-amount-error">请输入大于 0 的有效金额</p>
+</div>
+<!-- Category & Date -->
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="quick-add-category">分类</label>
+<select class="w-full h-[44px] px-3 bg-surface-container-lowest border border-outline-variant/40 rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary" id="quick-add-category"></select>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="quick-add-date">日期</label>
+<input class="w-full h-[44px] px-3 bg-surface-container-lowest border border-outline-variant/40 rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary" id="quick-add-date" required="" type="date" value="2026-12-30"/>
+</div>
+</div>
+<!-- Payment Method -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="quick-add-payment">支付方式</label>
+<select class="w-full h-[44px] px-3 bg-surface-container-lowest border border-outline-variant/40 rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary" id="quick-add-payment">
+<option value="微信支付">微信支付</option>
+<option value="支付宝">支付宝</option>
+<option value="招商银行">招商银行</option>
+<option value="现金">现金</option>
+<option value="信用卡">信用卡</option>
+</select>
+</div>
+<!-- Note -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="quick-add-note">备注</label>
+<input class="w-full h-[44px] px-3 bg-surface-container-lowest border border-outline-variant/40 rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary" id="quick-add-note" maxlength="100" placeholder="添加备注（可选）..." type="text"/>
+</div>
+<div class="flex justify-end gap-2 pt-2 border-t border-outline-variant/20">
+<button class="h-[44px] px-4 rounded-lg border border-outline-variant/40 text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container-low" id="cancel-quick-add" type="button">取消</button>
+<button class="h-[44px] px-5 rounded-lg bg-budget-normal hover:bg-primary disabled:opacity-50 disabled:cursor-not-allowed text-on-primary text-label-lg font-label-lg transition-colors" disabled="" id="quick-add-submit" type="submit">保存</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Transaction Detail / Edit Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/30 backdrop-blur-[2px]" id="edit-transaction-modal">
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl w-full max-w-md p-space-lg shadow-xl mx-4">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">账单详情</h2>
+<button class="w-9 h-9 rounded-lg hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant" id="close-edit-modal" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-4" id="edit-transaction-form">
+<!-- Type Segmented Control -->
+<div class="flex items-center bg-surface-container-low border border-outline-variant/40 rounded-xl p-1 h-[42px] gap-1">
+<button class="edit-type-btn flex-1 h-full rounded-lg text-label-md font-label-md font-semibold bg-budget-normal text-on-primary shadow-sm transition-all" data-type="expense" type="button">支出</button>
+<button class="edit-type-btn flex-1 h-full rounded-lg text-label-md font-label-md font-medium text-on-surface-variant hover:text-on-surface transition-all" data-type="income" type="button">收入</button>
+</div>
+<!-- Amount -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="edit-amount">金额 (¥)</label>
+<input class="w-full h-[48px] px-3 bg-surface-container-low/50 border border-outline-variant/40 rounded-lg text-headline-lg font-headline-lg text-right tabular-nums text-on-surface focus:outline-none focus:border-primary" id="edit-amount" min="0.01" placeholder="0.00" required="" step="0.01" type="number"/>
+<p class="hidden text-label-sm font-label-sm text-budget-over mt-1" id="edit-amount-error">请输入大于 0 的有效金额</p>
+</div>
+<!-- Category & Date -->
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="edit-category">分类</label>
+<select class="w-full h-[44px] px-3 bg-surface-container-lowest border border-outline-variant/40 rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary" id="edit-category"></select>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="edit-date">日期</label>
+<input class="w-full h-[44px] px-3 bg-surface-container-lowest border border-outline-variant/40 rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary" id="edit-date" required="" type="date"/>
+</div>
+</div>
+<!-- Payment Method -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="edit-payment">支付方式</label>
+<select class="w-full h-[44px] px-3 bg-surface-container-lowest border border-outline-variant/40 rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary" id="edit-payment">
+<option value="微信支付">微信支付</option>
+<option value="支付宝">支付宝</option>
+<option value="招商银行">招商银行</option>
+<option value="现金">现金</option>
+<option value="银行卡">银行卡</option>
+<option value="信用卡">信用卡</option>
+</select>
+</div>
+<!-- Note -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="edit-note">备注</label>
+<input class="w-full h-[44px] px-3 bg-surface-container-lowest border border-outline-variant/40 rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary" id="edit-note" maxlength="100" placeholder="添加备注（最多100字）..." type="text"/>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+<button class="h-[44px] px-4 rounded-lg text-label-lg font-label-lg text-budget-over hover:bg-budget-over/10 transition-colors" id="delete-transaction-btn" type="button">删除</button>
+<div class="flex items-center gap-2">
+<button class="h-[44px] px-4 rounded-lg border border-outline-variant/40 text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container-low" id="cancel-edit-modal" type="button">取消</button>
+<button class="h-[44px] px-5 rounded-lg bg-budget-normal hover:bg-primary text-on-primary text-label-lg font-label-lg transition-colors" type="submit">保存修改</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+<script>
+    // Global Transactions Store
+    let transactions = [
+      { id: 'tx-1', date: '2026-12-30', type: 'expense', category: '餐饮', payment: '微信支付', note: '午餐 · 轻食沙拉', amount: 32.00 },
+      { id: 'tx-2', date: '2026-12-30', type: 'expense', category: '交通', payment: '支付宝', note: '早晚地铁通勤', amount: 12.00 },
+      { id: 'tx-3', date: '2026-12-30', type: 'expense', category: '饮品', payment: '微信支付', note: '瑞幸生椰拿铁', amount: 24.00 },
+      { id: 'tx-4', date: '2026-12-29', type: 'income', category: '工资', payment: '招商银行', note: '12月薪资发放', amount: 12000.00 },
+      { id: 'tx-5', date: '2026-12-29', type: 'expense', category: '购物', payment: '支付宝', note: '盒马鲜生水果与日用品', amount: 142.50 },
+      { id: 'tx-6', date: '2026-12-28', type: 'expense', category: '娱乐', payment: '微信支付', note: '晚场电影票两张', amount: 89.00 }
+    ];
+
+    // Shared Category Configuration
+    const CATEGORY_CONFIG = {
+      expense: [
+        { name: '餐饮', icon: '🥗', bgClass: 'bg-category-coral/10' },
+        { name: '交通', icon: '🚇', bgClass: 'bg-primary/10' },
+        { name: '饮品', icon: '☕', bgClass: 'bg-budget-warning/10' },
+        { name: '购物', icon: '🛒', bgClass: 'bg-secondary/10' },
+        { name: '娱乐', icon: '🎬', bgClass: 'bg-tertiary/10' },
+        { name: '居住', icon: '🏠', bgClass: 'bg-primary/10' },
+        { name: '医疗', icon: '🏥', bgClass: 'bg-tertiary/10' },
+        { name: '教育', icon: '📚', bgClass: 'bg-secondary/10' },
+        { name: '其他', icon: '🧾', bgClass: 'bg-surface-container-low' }
+      ],
+      income: [
+        { name: '工资', icon: '💰', bgClass: 'bg-budget-normal/10' },
+        { name: '奖金', icon: '🧧', bgClass: 'bg-budget-normal/10' },
+        { name: '兼职', icon: '💼', bgClass: 'bg-budget-normal/10' },
+        { name: '投资', icon: '📈', bgClass: 'bg-budget-normal/10' },
+        { name: '其他', icon: '💵', bgClass: 'bg-budget-normal/10' }
+      ]
+    };
+
+    // Filter by type (all / expense / income), category, date range & search query
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('search-input');
+    const transactionList = document.getElementById('transaction-list');
+    const emptyState = document.getElementById('empty-state');
+    const clearFiltersBtn = document.getElementById('clear-filters-btn');
+    const filterSummaryBanner = document.getElementById('filter-summary-banner');
+    const filterSummaryText = document.getElementById('filter-summary-text');
+    const bannerClearFiltersBtn = document.getElementById('banner-clear-filters');
+    let currentFilter = 'all';
+    const selectedCategories = new Set();
+    let tempSelectedCategories = new Set();
+
+    // Date Range Filter State
+    const dateRangeContainer = document.getElementById('date-range-container');
+    const dateRangeTrigger = document.getElementById('date-range-trigger');
+    const dateRangePopover = document.getElementById('date-range-popover');
+    const currentMonthLabel = document.getElementById('current-month-label');
+    const datePresetBtns = document.querySelectorAll('.date-preset-btn');
+    const customDateInputs = document.getElementById('custom-date-inputs');
+    const customStartDate = document.getElementById('custom-start-date');
+    const customEndDate = document.getElementById('custom-end-date');
+    const applyCustomDateBtn = document.getElementById('apply-custom-date');
+    const prevMonthBtn = document.getElementById('prev-month');
+    const nextMonthBtn = document.getElementById('next-month');
+
+    let activeDateRange = {
+      mode: 'this-month',
+      start: '2026-12-01',
+      end: '2026-12-31'
+    };
+
+    function formatShortDate(dateStr) {
+      if (!dateStr) return '';
+      const parts = dateStr.split('-');
+      return `${parts[1]}/${parts[2]}`;
+    }
+
+    function formatCurrency(num) {
+      return '¥' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatDateLabel(dateStr) {
+      if (dateStr === '2026-12-30') return '今天 12月30日 周三';
+      if (dateStr === '2026-12-29') return '昨天 12月29日 周二';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      return `${m}月${d}日 ${weekdays[dateObj.getDay()]}`;
+    }
+
+    function getCategoryMeta(type, category) {
+      return (CATEGORY_CONFIG[type] || []).find(c => c.name === category) || { icon: '🧾', bgClass: 'bg-surface-container-low' };
+    }
+
+    function renderTransactions(highlightId = null) {
+      document.querySelectorAll('.transaction-group').forEach(el => el.remove());
+
+      const grouped = {};
+      transactions.forEach(tx => {
+        if (!grouped[tx.date]) grouped[tx.date] = [];
+        grouped[tx.date].push(tx);
+      });
+
+      const sortedDates = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
+
+      sortedDates.forEach(dateStr => {
+        const dayItems = grouped[dateStr];
+        let dayExp = 0;
+        let dayInc = 0;
+        dayItems.forEach(tx => {
+          if (tx.type === 'expense') dayExp += tx.amount;
+          else dayInc += tx.amount;
+        });
+        const subtotalParts = [];
+        if (dayInc > 0) subtotalParts.push(`收入 ${formatCurrency(dayInc)}`);
+        if (dayExp > 0) subtotalParts.push(`支出 ${formatCurrency(dayExp)}`);
+
+        const groupEl = document.createElement('div');
+        groupEl.className = 'transaction-group bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden';
+        groupEl.setAttribute('data-date', dateStr);
+
+        const itemsHtml = dayItems.map(tx => {
+          const catMeta = getCategoryMeta(tx.type, tx.category);
+          const isHighlight = highlightId && tx.id === highlightId;
+          return `
+            <div class="transaction-item cursor-pointer px-space-lg py-3.5 flex items-center justify-between hover:bg-surface-container-low/60 transition-colors ${isHighlight ? 'bg-budget-normal/10' : ''}" data-id="${tx.id}" data-category="${tx.category}" data-search="${tx.category} ${tx.note} ${tx.payment}" data-type="${tx.type}">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-lg ${catMeta.bgClass} flex items-center justify-center text-xl shrink-0">${catMeta.icon}</div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-title-md font-title-md text-on-surface truncate">${tx.category}</span>
+                    <span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">${tx.payment}</span>
+                  </div>
+                  <p class="text-body-sm font-body-sm text-on-surface-variant truncate">${tx.note}</p>
+                </div>
+              </div>
+              <span class="text-title-lg font-title-lg ${tx.type === 'income' ? 'text-budget-normal' : 'text-on-surface'} tabular-nums shrink-0">${tx.type === 'expense' ? '-' : '+'}${formatCurrency(tx.amount)}</span>
+            </div>
+          `;
+        }).join('');
+
+        groupEl.innerHTML = `
+          <div class="px-space-lg py-3 bg-surface-container-low/50 border-b border-outline-variant/20 flex items-center justify-between">
+            <span class="text-label-lg font-label-lg text-on-surface">${formatDateLabel(dateStr)}</span>
+            <span class="day-subtotal text-label-md font-label-md text-on-surface-variant tabular-nums">${subtotalParts.join(' · ') || '支出 ¥0.00'}</span>
+          </div>
+          <div class="divide-y divide-outline-variant/15">${itemsHtml}</div>
+        `;
+
+        transactionList.insertBefore(groupEl, emptyState);
+      });
+
+      if (highlightId) {
+        setTimeout(() => {
+          const highlighted = transactionList.querySelector(`.transaction-item[data-id="${highlightId}"]`);
+          if (highlighted) highlighted.classList.remove('bg-budget-normal/10');
+        }, 1500);
+      }
+    }
+
+    function updateDatePresetStyles(mode) {
+      datePresetBtns.forEach(btn => {
+        const isTarget = btn.getAttribute('data-range') === mode;
+        btn.classList.toggle('bg-budget-normal', isTarget);
+        btn.classList.toggle('text-on-primary', isTarget);
+        btn.classList.toggle('font-semibold', isTarget);
+        btn.classList.toggle('bg-surface-container-low', !isTarget);
+        btn.classList.toggle('text-on-surface-variant', !isTarget);
+        btn.classList.toggle('font-medium', !isTarget);
+      });
+      customDateInputs.classList.toggle('hidden', mode !== 'custom');
+    }
+
+    function setDateRange(mode, start, end) {
+      activeDateRange = { mode, start, end };
+      if (mode === 'this-month') {
+        currentMonthLabel.textContent = '2026年12月';
+      } else if (mode === 'last-month') {
+        currentMonthLabel.textContent = '上月 2026年11月';
+      } else if (mode === 'custom') {
+        currentMonthLabel.textContent = `${formatShortDate(start)} - ${formatShortDate(end)}`;
+      }
+      updateDatePresetStyles(mode);
+      applyFilters();
+    }
+
+    function toggleDatePopover(show) {
+      const isHidden = dateRangePopover.classList.contains('hidden');
+      const shouldShow = typeof show === 'boolean' ? show : isHidden;
+      dateRangePopover.classList.toggle('hidden', !shouldShow);
+      dateRangeTrigger.setAttribute('aria-expanded', String(shouldShow));
+    }
+
+    dateRangeTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleDatePopover();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dateRangeContainer.contains(e.target)) {
+        toggleDatePopover(false);
+      }
+    });
+
+    datePresetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-range');
+        if (mode === 'this-month') {
+          setDateRange('this-month', '2026-12-01', '2026-12-31');
+          toggleDatePopover(false);
+        } else if (mode === 'last-month') {
+          setDateRange('last-month', '2026-11-01', '2026-11-30');
+          toggleDatePopover(false);
+        } else if (mode === 'custom') {
+          updateDatePresetStyles('custom');
+        }
+      });
+    });
+
+    applyCustomDateBtn.addEventListener('click', () => {
+      const start = customStartDate.value;
+      const end = customEndDate.value;
+      if (start && end && start <= end) {
+        setDateRange('custom', start, end);
+        toggleDatePopover(false);
+      } else if (start && end && start > end) {
+        setDateRange('custom', end, start);
+        customStartDate.value = end;
+        customEndDate.value = start;
+        toggleDatePopover(false);
+      }
+    });
+
+    prevMonthBtn.addEventListener('click', () => {
+      setDateRange('last-month', '2026-11-01', '2026-11-30');
+    });
+
+    nextMonthBtn.addEventListener('click', () => {
+      setDateRange('this-month', '2026-12-01', '2026-12-31');
+    });
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      const groups = document.querySelectorAll('.transaction-group');
+      let totalVisible = 0;
+      let totalExpense = 0;
+      let totalIncome = 0;
+
+      groups.forEach(group => {
+        const groupDate = group.getAttribute('data-date');
+        const matchesDate = !groupDate || (groupDate >= activeDateRange.start && groupDate <= activeDateRange.end);
+        const items = group.querySelectorAll('.transaction-item');
+        let visibleCount = 0;
+
+        items.forEach(item => {
+          const type = item.getAttribute('data-type');
+          const category = item.getAttribute('data-category');
+          const searchText = item.getAttribute('data-search').toLowerCase();
+          const matchesType = currentFilter === 'all' || type === currentFilter;
+          const matchesCategory = selectedCategories.size === 0 || selectedCategories.has(category);
+          const matchesSearch = !query || searchText.includes(query);
+          if (matchesDate && matchesType && matchesCategory && matchesSearch) {
+            item.classList.remove('hidden');
+            visibleCount++;
+            totalVisible++;
+
+            const amountEl = item.querySelector('.tabular-nums');
+            const amount = amountEl ? (parseFloat(amountEl.textContent.replace(/[^0-9.]/g, '')) || 0) : 0;
+            if (type === 'expense') {
+              totalExpense += amount;
+            } else if (type === 'income') {
+              totalIncome += amount;
+            }
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+        group.classList.toggle('hidden', visibleCount === 0);
+      });
+
+      const isFilterActive = currentFilter !== 'all' || query.length > 0 || selectedCategories.size > 0 || activeDateRange.mode !== 'this-month';
+      if (filterSummaryBanner && filterSummaryText) {
+        filterSummaryBanner.classList.toggle('hidden', !isFilterActive);
+        if (isFilterActive) {
+          filterSummaryText.textContent = `共 ${totalVisible} 笔 · 支出合计 ${formatCurrency(totalExpense)} · 收入合计 ${formatCurrency(totalIncome)}`;
+        }
+      }
+
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', totalVisible > 0);
+      }
+    }
+
+    function setActiveFilter(filterValue) {
+      filterBtns.forEach(b => {
+        const isTarget = b.getAttribute('data-filter') === filterValue;
+        b.classList.toggle('active', isTarget);
+        b.classList.toggle('bg-primary', isTarget);
+        b.classList.toggle('text-on-primary', isTarget);
+        b.classList.toggle('font-semibold', isTarget);
+        b.classList.toggle('shadow-sm', isTarget);
+        b.classList.toggle('text-on-surface-variant', !isTarget);
+        b.classList.toggle('font-medium', !isTarget);
+        b.classList.toggle('hover:text-on-surface', !isTarget);
+        b.classList.toggle('hover:bg-surface-container-lowest', !isTarget);
+      });
+      currentFilter = filterValue;
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveFilter(btn.getAttribute('data-filter'));
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+
+    // Category Filter Modal Logic
+    const catModal = document.getElementById('category-filter-modal');
+    const openCatBtn = document.getElementById('open-category-filter');
+    const closeCatBtn = document.getElementById('close-category-filter');
+    const cancelCatBtn = document.getElementById('cancel-category-filter');
+    const applyCatBtn = document.getElementById('apply-category-filter');
+    const selectAllCatBtn = document.getElementById('select-all-categories');
+    const clearAllCatBtn = document.getElementById('clear-all-categories');
+    const catOptionBtns = document.querySelectorAll('.cat-option-btn');
+    const catBadge = document.getElementById('category-filter-badge');
+
+    function updateCatOptionStyles() {
+      catOptionBtns.forEach(btn => {
+        const cat = btn.getAttribute('data-cat');
+        const isSelected = tempSelectedCategories.has(cat);
+        btn.classList.toggle('border-[#059669]', isSelected);
+        btn.classList.toggle('bg-[#059669]/10', isSelected);
+        btn.classList.toggle('text-[#059669]', isSelected);
+        btn.classList.toggle('font-medium', isSelected);
+        btn.classList.toggle('border-outline-variant/30', !isSelected);
+        btn.classList.toggle('bg-surface-container-lowest', !isSelected);
+        btn.classList.toggle('text-on-surface', !isSelected);
+      });
+    }
+
+    function updateCatButtonFeedback() {
+      const count = selectedCategories.size;
+      if (count > 0) {
+        catBadge.textContent = count;
+        catBadge.classList.remove('hidden');
+        openCatBtn.classList.add('border-[#059669]', 'bg-[#059669]/10', 'text-[#059669]');
+        openCatBtn.classList.remove('border-outline-variant/30', 'bg-surface-container-lowest', 'text-on-surface-variant');
+      } else {
+        catBadge.classList.add('hidden');
+        openCatBtn.classList.remove('border-[#059669]', 'bg-[#059669]/10', 'text-[#059669]');
+        openCatBtn.classList.add('border-outline-variant/30', 'bg-surface-container-lowest', 'text-on-surface-variant');
+      }
+    }
+
+    function toggleCatModal(show) {
+      if (show) {
+        tempSelectedCategories = new Set(selectedCategories);
+        updateCatOptionStyles();
+      }
+      catModal.classList.toggle('hidden', !show);
+      catModal.classList.toggle('flex', show);
+    }
+
+    openCatBtn.addEventListener('click', () => toggleCatModal(true));
+    closeCatBtn.addEventListener('click', () => toggleCatModal(false));
+    cancelCatBtn.addEventListener('click', () => toggleCatModal(false));
+    catModal.addEventListener('click', (e) => {
+      if (e.target === catModal) toggleCatModal(false);
+    });
+
+    catOptionBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-cat');
+        if (tempSelectedCategories.has(cat)) {
+          tempSelectedCategories.delete(cat);
+        } else {
+          tempSelectedCategories.add(cat);
+        }
+        updateCatOptionStyles();
+      });
+    });
+
+    selectAllCatBtn.addEventListener('click', () => {
+      catOptionBtns.forEach(btn => tempSelectedCategories.add(btn.getAttribute('data-cat')));
+      updateCatOptionStyles();
+    });
+
+    clearAllCatBtn.addEventListener('click', () => {
+      tempSelectedCategories.clear();
+      updateCatOptionStyles();
+    });
+
+    applyCatBtn.addEventListener('click', () => {
+      selectedCategories.clear();
+      tempSelectedCategories.forEach(cat => selectedCategories.add(cat));
+      updateCatButtonFeedback();
+      toggleCatModal(false);
+      applyFilters();
+    });
+
+    function resetAllFilters() {
+      searchInput.value = '';
+      setActiveFilter('all');
+      selectedCategories.clear();
+      updateCatButtonFeedback();
+      setDateRange('this-month', '2026-12-01', '2026-12-31');
+    }
+
+    if (clearFiltersBtn) {
+      clearFiltersBtn.addEventListener('click', resetAllFilters);
+    }
+    if (bannerClearFiltersBtn) {
+      bannerClearFiltersBtn.addEventListener('click', resetAllFilters);
+    }
+
+    // Quick Add Modal Logic
+    const modal = document.getElementById('quick-add-modal');
+    const openBtn = document.getElementById('open-quick-add');
+    const closeBtn = document.getElementById('close-quick-add');
+    const cancelBtn = document.getElementById('cancel-quick-add');
+    const form = document.getElementById('quick-add-form');
+    const quickAddTypeBtns = document.querySelectorAll('.quick-add-type-btn');
+    const quickAddAmountInput = document.getElementById('quick-add-amount');
+    const quickAddAmountError = document.getElementById('quick-add-amount-error');
+    const quickAddCategorySelect = document.getElementById('quick-add-category');
+    const quickAddDateInput = document.getElementById('quick-add-date');
+    const quickAddPaymentSelect = document.getElementById('quick-add-payment');
+    const quickAddNoteInput = document.getElementById('quick-add-note');
+    const quickAddSubmitBtn = document.getElementById('quick-add-submit');
+
+    let quickAddType = 'expense';
+    let lastQuickAddCategory = '餐饮';
+    let lastQuickAddPayment = '微信支付';
+
+    function populateQuickAddCategories(type, preferredCategory) {
+      const options = CATEGORY_CONFIG[type] || [];
+      quickAddCategorySelect.innerHTML = options.map(opt => `<option value="${opt.name}">${opt.icon} ${opt.name}</option>`).join('');
+      if (preferredCategory && options.some(o => o.name === preferredCategory)) {
+        quickAddCategorySelect.value = preferredCategory;
+      } else if (options.length > 0) {
+        quickAddCategorySelect.value = options[0].name;
+      }
+    }
+
+    function setQuickAddType(type, preferredCategory) {
+      quickAddType = type;
+      quickAddTypeBtns.forEach(btn => {
+        const isTarget = btn.getAttribute('data-type') === type;
+        btn.classList.toggle('bg-budget-normal', isTarget);
+        btn.classList.toggle('text-on-primary', isTarget);
+        btn.classList.toggle('font-semibold', isTarget);
+        btn.classList.toggle('shadow-sm', isTarget);
+        btn.classList.toggle('text-on-surface-variant', !isTarget);
+        btn.classList.toggle('font-medium', !isTarget);
+      });
+      populateQuickAddCategories(type, preferredCategory);
+    }
+
+    function validateQuickAddAmount(showError = false) {
+      const val = parseFloat(quickAddAmountInput.value);
+      const isValid = !isNaN(val) && val > 0;
+      quickAddSubmitBtn.disabled = !isValid;
+      if (showError) {
+        quickAddAmountError.classList.toggle('hidden', isValid);
+      } else if (isValid) {
+        quickAddAmountError.classList.add('hidden');
+      }
+      return isValid;
+    }
+
+    function toggleModal(show) {
+      if (show) {
+        quickAddAmountInput.value = '';
+        quickAddNoteInput.value = '';
+        setQuickAddType(quickAddType, lastQuickAddCategory);
+        if (!quickAddDateInput.value) {
+          quickAddDateInput.value = '2026-12-30';
+        }
+        quickAddPaymentSelect.value = lastQuickAddPayment;
+        quickAddAmountError.classList.add('hidden');
+        quickAddSubmitBtn.disabled = true;
+      }
+      modal.classList.toggle('hidden', !show);
+      modal.classList.toggle('flex', show);
+      modal.style.display = show ? 'flex' : 'none';
+      if (show) {
+        setTimeout(() => quickAddAmountInput.focus(), 50);
+      }
+    }
+
+    quickAddTypeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setQuickAddType(btn.getAttribute('data-type'));
+      });
+    });
+
+    quickAddAmountInput.addEventListener('input', () => validateQuickAddAmount(false));
+    quickAddAmountInput.addEventListener('change', () => validateQuickAddAmount(false));
+    quickAddAmountInput.addEventListener('keyup', () => validateQuickAddAmount(false));
+    openBtn.addEventListener('click', () => toggleModal(true));
+    closeBtn.addEventListener('click', () => toggleModal(false));
+    cancelBtn.addEventListener('click', () => toggleModal(false));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) toggleModal(false);
+    });
+
+    function handleQuickAddSubmit(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      if (!validateQuickAddAmount(true)) {
+        quickAddAmountInput.focus();
+        return;
+      }
+
+      const amountVal = parseFloat(quickAddAmountInput.value);
+      const category = quickAddCategorySelect.value;
+      const dateStr = quickAddDateInput.value || '2026-12-30';
+      const payment = quickAddPaymentSelect.value;
+      const note = quickAddNoteInput.value.trim() || category;
+      const recordId = `tx-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+
+      lastQuickAddCategory = category;
+      lastQuickAddPayment = payment;
+
+      quickAddAmountInput.value = '';
+      quickAddNoteInput.value = '';
+      toggleModal(false);
+
+      transactions.unshift({
+        id: recordId,
+        date: dateStr,
+        type: quickAddType,
+        category,
+        payment,
+        note,
+        amount: amountVal
+      });
+
+      renderTransactions(recordId);
+      recalculateOverviewAndBudget();
+      applyFilters();
+    }
+
+    form.addEventListener('submit', handleQuickAddSubmit);
+    quickAddSubmitBtn.addEventListener('click', (e) => {
+      if (!quickAddSubmitBtn.disabled) {
+        handleQuickAddSubmit(e);
+      }
+    });
+
+    // Transaction Detail / Edit Modal Logic
+    const BASE_OTHER_EXPENSE = 2986.50; // Preserves initial ¥3,286.00 monthly expense
+    const BASE_OTHER_INCOME = 0;
+    const MONTHLY_BUDGET = 5000;
+    const REMAINING_DAYS = 6;
+
+    const editModal = document.getElementById('edit-transaction-modal');
+    const closeEditBtn = document.getElementById('close-edit-modal');
+    const cancelEditBtn = document.getElementById('cancel-edit-modal');
+    const editForm = document.getElementById('edit-transaction-form');
+    const editTypeBtns = document.querySelectorAll('.edit-type-btn');
+    const editAmountInput = document.getElementById('edit-amount');
+    const editAmountError = document.getElementById('edit-amount-error');
+    const editCategorySelect = document.getElementById('edit-category');
+    const editDateInput = document.getElementById('edit-date');
+    const editPaymentSelect = document.getElementById('edit-payment');
+    const editNoteInput = document.getElementById('edit-note');
+    const deleteTransactionBtn = document.getElementById('delete-transaction-btn');
+
+    let editingTxId = null;
+    let editType = 'expense';
+
+    function populateEditCategories(type, selectedCat) {
+      const options = CATEGORY_CONFIG[type] || [];
+      editCategorySelect.innerHTML = options.map(opt => `<option value="${opt.name}">${opt.icon} ${opt.name}</option>`).join('');
+      if (selectedCat && options.some(o => o.name === selectedCat)) {
+        editCategorySelect.value = selectedCat;
+      }
+    }
+
+    function setEditType(type, selectedCat) {
+      editType = type;
+      editTypeBtns.forEach(btn => {
+        const isTarget = btn.getAttribute('data-type') === type;
+        btn.classList.toggle('bg-budget-normal', isTarget);
+        btn.classList.toggle('text-on-primary', isTarget);
+        btn.classList.toggle('font-semibold', isTarget);
+        btn.classList.toggle('shadow-sm', isTarget);
+        btn.classList.toggle('text-on-surface-variant', !isTarget);
+        btn.classList.toggle('font-medium', !isTarget);
+      });
+      populateEditCategories(type, selectedCat);
+    }
+
+    function toggleEditModal(show) {
+      editModal.classList.toggle('hidden', !show);
+      editModal.classList.toggle('flex', show);
+      if (!show) {
+        editAmountError.classList.add('hidden');
+        editingTxId = null;
+      }
+    }
+
+    function recalculateOverviewAndBudget() {
+      let visibleExpense = 0;
+      let visibleIncome = 0;
+      transactions.forEach(tx => {
+        if (tx.type === 'expense') visibleExpense += tx.amount;
+        else visibleIncome += tx.amount;
+      });
+
+      const totalExpense = BASE_OTHER_EXPENSE + visibleExpense;
+      const totalIncome = BASE_OTHER_INCOME + visibleIncome;
+      const balance = totalIncome - totalExpense;
+
+      document.getElementById('overview-expense').textContent = formatCurrency(totalExpense);
+      document.getElementById('overview-income').textContent = formatCurrency(totalIncome);
+      document.getElementById('overview-balance-badge').textContent = `12月结余 ${balance >= 0 ? '+' : '-'}${formatCurrency(Math.abs(balance))}`;
+
+      const pct = (totalExpense / MONTHLY_BUDGET) * 100;
+      const remaining = MONTHLY_BUDGET - totalExpense;
+      const dailyAvg = Math.max(0, Math.round(remaining / REMAINING_DAYS));
+
+      document.getElementById('budget-percent').textContent = `${pct.toFixed(1)}%`;
+      document.getElementById('budget-summary').textContent = `已用 ¥${Math.round(totalExpense).toLocaleString('en-US')} · ${remaining >= 0 ? '剩余' : '超支'} ¥${Math.abs(Math.round(remaining)).toLocaleString('en-US')}`;
+      document.getElementById('budget-daily-avg').textContent = `¥${dailyAvg.toLocaleString('en-US')}`;
+
+      const bar = document.getElementById('budget-progress-bar');
+      const statusEl = document.getElementById('budget-status');
+      bar.style.width = `${Math.min(100, pct).toFixed(1)}%`;
+
+      bar.classList.remove('bg-budget-normal', 'bg-budget-warning', 'bg-budget-over');
+      statusEl.classList.remove('text-budget-normal', 'text-budget-warning', 'text-budget-over');
+
+      if (pct >= 100) {
+        bar.classList.add('bg-budget-over');
+        statusEl.classList.add('text-budget-over');
+        statusEl.textContent = '已超支';
+      } else if (pct >= 80) {
+        bar.classList.add('bg-budget-warning');
+        statusEl.classList.add('text-budget-warning');
+        statusEl.textContent = '接近上限';
+      } else {
+        bar.classList.add('bg-budget-normal');
+        statusEl.classList.add('text-budget-normal');
+        statusEl.textContent = '进度正常';
+      }
+    }
+
+    function openEditModalForItem(item) {
+      const txId = item.getAttribute('data-id');
+      const tx = transactions.find(t => t.id === txId);
+      if (!tx) return;
+
+      editingTxId = tx.id;
+      setEditType(tx.type, tx.category);
+      editAmountInput.value = tx.amount.toFixed(2);
+      editDateInput.value = tx.date;
+      editPaymentSelect.value = tx.payment;
+      editNoteInput.value = tx.note;
+      editAmountError.classList.add('hidden');
+      toggleEditModal(true);
+    }
+
+    transactionList.addEventListener('click', (e) => {
+      const item = e.target.closest('.transaction-item');
+      if (item) {
+        openEditModalForItem(item);
+      }
+    });
+
+    editTypeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setEditType(btn.getAttribute('data-type'));
+      });
+    });
+
+    closeEditBtn.addEventListener('click', () => toggleEditModal(false));
+    cancelEditBtn.addEventListener('click', () => toggleEditModal(false));
+    editModal.addEventListener('click', (e) => {
+      if (e.target === editModal) toggleEditModal(false);
+    });
+
+    editForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!editingTxId) return;
+
+      const amountVal = parseFloat(editAmountInput.value);
+      if (isNaN(amountVal) || amountVal <= 0) {
+        editAmountError.classList.remove('hidden');
+        editAmountInput.focus();
+        return;
+      }
+
+      const tx = transactions.find(t => t.id === editingTxId);
+      if (!tx) return;
+
+      tx.type = editType;
+      tx.category = editCategorySelect.value;
+      tx.date = editDateInput.value || '2026-12-30';
+      tx.payment = editPaymentSelect.value;
+      tx.note = editNoteInput.value.trim() || tx.category;
+      tx.amount = amountVal;
+
+      toggleEditModal(false);
+      renderTransactions();
+      recalculateOverviewAndBudget();
+      applyFilters();
+    });
+
+    deleteTransactionBtn.addEventListener('click', () => {
+      if (!editingTxId) return;
+      transactions = transactions.filter(t => t.id !== editingTxId);
+      toggleEditModal(false);
+      renderTransactions();
+      recalculateOverviewAndBudget();
+      applyFilters();
+    });
+
+    // Initialize list & overview on load
+    renderTransactions();
+    recalculateOverviewAndBudget();
+    applyFilters();
+  </script>
+</body></html>

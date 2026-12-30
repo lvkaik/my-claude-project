@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>简账 - 编辑月度总预算</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#3a485b",
+            "inverse-primary": "#68dba9",
+            "tertiary-fixed": "#ffdad7",
+            "budget-normal": "#059669",
+            "tertiary": "#9b3e3b",
+            "primary-fixed-dim": "#68dba9",
+            "outline": "#6d7a72",
+            "error": "#ba1a1a",
+            "inverse-on-surface": "#eaf1ff",
+            "on-tertiary-container": "#fffbff",
+            "tertiary-fixed-dim": "#ffb3ae",
+            "tertiary-container": "#ba5551",
+            "surface-dim": "#cbdbf5",
+            "budget-over": "#DC2626",
+            "primary-container": "#00855d",
+            "on-primary-container": "#f5fff7",
+            "on-tertiary-fixed": "#410004",
+            "on-secondary-fixed": "#0d1c2e",
+            "secondary-fixed-dim": "#b9c7df",
+            "surface-container-highest": "#d3e4fe",
+            "on-background": "#0b1c30",
+            "on-tertiary-fixed-variant": "#7f2928",
+            "surface-container-high": "#dce9ff",
+            "on-tertiary": "#ffffff",
+            "surface-container": "#e5eeff",
+            "surface-variant": "#d3e4fe",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#3d4a42",
+            "on-primary-fixed-variant": "#005137",
+            "error-container": "#ffdad6",
+            "on-secondary": "#ffffff",
+            "budget-warning": "#D97706",
+            "on-error-container": "#93000a",
+            "background": "#f8f9ff",
+            "on-secondary-container": "#57657a",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#0b1c30",
+            "inverse-surface": "#213145",
+            "outline-variant": "#bccac0",
+            "surface-bright": "#f8f9ff",
+            "surface-container-low": "#eff4ff",
+            "surface": "#f8f9ff",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#85f8c4",
+            "surface-tint": "#006c4a",
+            "secondary-container": "#d5e3fc",
+            "secondary-fixed": "#d5e3fc",
+            "category-coral": "#FF6B6B",
+            "secondary": "#515f74",
+            "primary": "#006948",
+            "on-primary-fixed": "#002114"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "display-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["15px", { "lineHeight": "22px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased selection:bg-primary/15 selection:text-primary overflow-hidden">
+<!-- Background Layer: Blurred & Dimmed Budget Page -->
+<div class="relative min-h-screen w-full flex select-none pointer-events-none filter blur-[3px] opacity-65">
+<!-- Shared Component: SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 p-space-lg flex flex-col justify-between z-40 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant/20 dark:border-outline/20">
+<div class="flex flex-col gap-space-xl">
+<!-- Brand Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-budget-normal/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary leading-none">简账</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">个人日常记账</p>
+</div>
+</div>
+<img alt="简账用户头像" class="w-8 h-8 rounded-full object-cover border border-outline-variant/40" data-alt="A minimalist, clean circular user avatar illustration for a modern personal finance app named Jianzhang, featuring soft sage green and slate blue tones on a crisp white background, flat vector aesthetic with subtle geometric warmth and calm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDybbzgfTkFZsWAMUJ8bhN_xTR3kcyN1T0lwT0q38BBLmpQIrgARsNaZFuVl4wHorYwBcjYMCf7Ux6dy8pvo0kuCoGLRtWRaieJx2AS8NNhQtx9lNzaavKZJpZEkw2oyYGBzYZ4fMzLXMIqj6S59pfjyex6UlXO1486zIcAtQJFKU8woZb6GWcAjX0-EM3zP3pxtNhne8DpL2E2oD5VzOevFu9Uj4-zjKfijAY7P-0"/>
+</div>
+<!-- Primary CTA -->
+<button class="w-full h-11 rounded-xl bg-budget-normal text-on-primary font-label-lg text-label-lg font-medium flex items-center justify-center gap-space-sm" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>记一笔</span>
+</button>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="receipt_long">receipt_long</span>
+<span>明细</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="pie_chart">pie_chart</span>
+<span>报表</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary dark:text-inverse-primary font-semibold font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span>预算</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="person">person</span>
+<span>我的</span>
+</a>
+</nav>
+</div>
+<!-- Footer -->
+<div class="pt-space-md border-t border-outline-variant/20 flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]" data-icon="lock">lock</span>
+<span>本地数据已加密</span>
+</div>
+</aside>
+<!-- Main Content Area (December 2026 Budget Page) -->
+<main class="flex-1 ml-64 p-space-xl">
+<div class="max-w-[960px] mx-auto flex flex-col gap-space-lg">
+<!-- Page Header -->
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">2026年12月 预算</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">距离本月结束还有 13 天 · 合理规划日常开支</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="px-4 h-11 rounded-xl bg-surface-container-lowest border border-outline-variant/40 flex items-center gap-2 font-label-lg text-label-lg text-on-surface">
+<span>2026年12月</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Monthly Total Budget Overview Card -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg border border-outline-variant/30 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-title-lg text-on-surface">月度总预算</span>
+<span class="font-label-md text-label-md text-primary bg-primary/10 px-2.5 py-1 rounded-full">正常范围内</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">本月剩余可用</p>
+<p class="font-display-lg text-display-lg text-on-surface tabular-nums mt-1">¥1,714.00</p>
+</div>
+<div class="text-right">
+<p class="font-body-sm text-body-sm text-on-surface-variant">总预算 ¥5,000.00</p>
+<p class="font-body-md text-body-md text-on-surface tabular-nums mt-1">已用 ¥3,286.00 (65.7%)</p>
+</div>
+</div>
+<div class="w-full h-3 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-budget-normal rounded-full" style="width: 65.7%;"></div>
+</div>
+</section>
+<!-- Category Budgets Bento Grid -->
+<section class="grid grid-cols-3 gap-gutter">
+<div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/30 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-category-coral/10 text-on-surface font-label-md text-label-md">🍜 餐饮美食</span>
+<span class="font-label-md text-label-md text-budget-warning tabular-nums">84%</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface tabular-nums">¥1,680 / ¥2,000</div>
+<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-budget-warning rounded-full" style="width: 84%;"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/30 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-primary/10 text-on-surface font-label-md text-label-md">🚇 交通出行</span>
+<span class="font-label-md text-label-md text-budget-normal tabular-nums">45%</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface tabular-nums">¥360 / ¥800</div>
+<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-budget-normal rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/30 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-secondary/10 text-on-surface font-label-md text-label-md">🛍️ 日用百货</span>
+<span class="font-label-md text-label-md text-budget-normal tabular-nums">52%</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface tabular-nums">¥624 / ¥1,200</div>
+<div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-budget-normal rounded-full" style="width: 52%;"></div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Modal Backdrop -->
+<div class="fixed inset-0 z-50 bg-on-surface/35 backdrop-blur-[2px] flex items-center justify-center p-space-md">
+<!-- Foreground Centered Modal -->
+<div aria-labelledby="modal-title" aria-modal="true" class="w-[460px] max-w-full bg-surface-container-lowest rounded-xl shadow-[0_12px_32px_-4px_rgba(15,23,42,0.08)] border border-outline-variant/30 p-space-lg flex flex-col gap-space-lg" role="dialog">
+<!-- 1. Modal Header -->
+<div class="flex items-start justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface" id="modal-title">编辑月度总预算</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">2026年12月</p>
+</div>
+<button aria-label="关闭弹窗" class="w-11 h-11 -mr-2 -mt-2 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- 2. Amount Input Area -->
+<div class="flex flex-col gap-space-sm">
+<label class="sr-only" for="budget-amount-input">月度总预算金额</label>
+<div class="relative flex items-center h-16 px-4 rounded-xl border-2 border-budget-normal bg-surface-container-lowest focus-within:ring-4 focus-within:ring-budget-normal/10 transition-all duration-200">
+<span class="font-headline-lg text-headline-lg text-on-surface-variant select-none mr-2">¥</span>
+<input class="w-full bg-transparent border-0 p-0 text-right font-display-lg text-display-lg text-on-surface tabular-nums focus:ring-0 focus:outline-none placeholder:text-outline-variant" id="budget-amount-input" inputmode="decimal" placeholder="0.00" type="text" value="5,000.00"/>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">
+          当前本月已用 <span class="font-medium text-on-surface">¥3,286.00</span> · 调整后日均可用将实时重算
+        </p>
+</div>
+<!-- 3. Quick Budget Amount Chips -->
+<div class="flex flex-wrap items-center gap-2" id="quick-amount-chips">
+<button class="quick-chip min-h-[36px] px-3 py-1.5 rounded-lg border border-outline-variant/50 bg-surface-container-lowest text-on-surface-variant hover:border-budget-normal hover:text-primary font-label-md text-label-md tabular-nums transition-colors duration-150" data-amount="3,000.00" type="button">
+          ¥3,000
+        </button>
+<button class="quick-chip min-h-[36px] px-3 py-1.5 rounded-lg border border-budget-normal bg-budget-normal/10 text-primary font-label-md text-label-md font-semibold tabular-nums transition-colors duration-150" data-amount="5,000.00" type="button">
+          ¥5,000（当前）
+        </button>
+<button class="quick-chip min-h-[36px] px-3 py-1.5 rounded-lg border border-outline-variant/50 bg-surface-container-lowest text-on-surface-variant hover:border-budget-normal hover:text-primary font-label-md text-label-md tabular-nums transition-colors duration-150" data-amount="8,000.00" type="button">
+          ¥8,000
+        </button>
+<button class="quick-chip min-h-[36px] px-3 py-1.5 rounded-lg border border-outline-variant/50 bg-surface-container-lowest text-on-surface-variant hover:border-budget-normal hover:text-primary font-label-md text-label-md tabular-nums transition-colors duration-150" data-amount="10,000.00" type="button">
+          ¥10,000
+        </button>
+</div>
+<!-- 4. Budget Cycle Info Card -->
+<div class="bg-surface-container-low rounded-xl px-4 py-3 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-secondary-container">
+          修改仅影响 2026年12月 预算，下月将自动沿用此金额
+        </p>
+</div>
+<!-- 5. Bottom Action Area -->
+<div class="flex items-center justify-end gap-3 pt-1">
+<button class="flex-1 h-11 rounded-xl border border-outline-variant/60 bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-lg text-label-lg transition-colors duration-200" type="button">
+          取消
+        </button>
+<button class="flex-1 h-11 rounded-xl bg-budget-normal hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-medium transition-colors duration-200" type="button">
+          保存预算
+        </button>
+</div>
+</div>
+</div>
+<script>
+    (function () {
+      const input = document.getElementById('budget-amount-input');
+      const chips = document.querySelectorAll('.quick-chip');
+
+      const activeClasses = ['border-budget-normal', 'bg-budget-normal/10', 'text-primary', 'font-semibold'];
+      const inactiveClasses = ['border-outline-variant/50', 'bg-surface-container-lowest', 'text-on-surface-variant'];
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const val = chip.getAttribute('data-amount');
+          if (val) {
+            input.value = val;
+          }
+          chips.forEach((c) => {
+            c.classList.remove(...activeClasses);
+            c.classList.add(...inactiveClasses);
+          });
+          chip.classList.remove(...inactiveClasses);
+          chip.classList.add(...activeClasses);
+          input.focus();
+        });
+      });
+    })();
+  </script>
+</body></html>

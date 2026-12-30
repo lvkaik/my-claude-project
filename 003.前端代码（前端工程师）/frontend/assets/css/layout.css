@@ -1,0 +1,272 @@
+/* ==========================================================================
+   布局层：AppShell
+   --------------------------------------------------------------------------
+   PRD §5.2 导航设计：
+   - 桌面端（≥ 1024px）左侧固定侧边栏 + 右侧居中内容区（最大 960px）
+   - 移动端（< 768px）底部固定标签栏，4 个 Tab + 1 个凸起的「记一笔」
+   - 「记一笔」是全局入口，任意页面均可一键唤起，不需要先回首页
+   - 全站最多 2 层深度，不使用汉堡菜单
+
+   侧边栏与标签栏的 DOM 由 assets/js/ui/app-shell.js 渲染，
+   路由表在 assets/js/core/routes.js，是导航的唯一真源。
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- 跳转链接 */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-md);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.625rem var(--space-md);
+  border-radius: var(--radius);
+  background-color: rgb(var(--color-primary));
+  color: rgb(var(--color-on-primary));
+  font-size: 14px;
+  font-weight: 500;
+}
+.skip-link:focus {
+  top: var(--space-md);
+}
+
+/* ---------------------------------------------------------------- 侧边栏 */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: var(--sidebar-width);
+  padding: var(--space-lg);
+  background-color: rgb(var(--color-surface-container-lowest));
+  border-right: 1px solid rgb(var(--color-outline-variant) / 0.2);
+}
+
+.sidebar__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 var(--space-sm);
+}
+.sidebar__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: var(--radius);
+  background-color: rgb(var(--color-primary) / 0.1);
+  color: rgb(var(--color-primary));
+  font-size: 22px;
+}
+.sidebar__brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sidebar__name {
+  display: block;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: rgb(var(--color-primary));
+}
+.sidebar__tagline {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(var(--color-on-surface-variant));
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: rgb(var(--color-on-surface-variant));
+  transition: background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+.nav-item:hover {
+  background-color: rgb(var(--color-surface-container-low));
+  color: rgb(var(--color-on-surface));
+}
+.nav-item.is-active {
+  background-color: var(--nav-active-bg);
+  color: rgb(var(--color-primary));
+  font-weight: 600;
+}
+.nav-item .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.sidebar__footer {
+  padding-top: var(--space-md);
+  border-top: 1px solid rgb(var(--color-outline-variant) / 0.2);
+}
+.sidebar__status {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: var(--space-sm) 0.75rem;
+  border-radius: var(--radius);
+  background-color: rgb(var(--color-surface-container-low) / 0.6);
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(var(--color-on-surface-variant));
+}
+.sidebar__status .material-symbols-outlined {
+  font-size: 18px;
+  color: rgb(var(--color-primary));
+}
+
+/* ---------------------------------------------------------------- 内容区 */
+.main {
+  min-height: 100vh;
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+}
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--margin) var(--space-xl);
+}
+
+/* 报表页图表较宽，允许内容区放宽到 1120px */
+.container--wide {
+  max-width: 1120px;
+}
+
+/* ---------------------------------------------------------------- 底部标签栏 */
+.tabbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 40;
+  display: grid;
+  /* minmax(0, 1fr)：允许列收缩到内容宽度以下，否则窄屏会被 min-content 撑出横向滚动 */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  padding: 0.375rem var(--space-sm)
+    calc(0.375rem + env(safe-area-inset-bottom, 0px));
+  background-color: rgb(var(--color-surface-container-lowest));
+  border-top: 1px solid rgb(var(--color-outline-variant) / 0.2);
+}
+
+.tabbar__item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  min-height: 48px;
+  border-radius: var(--radius);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgb(var(--color-on-surface-variant));
+}
+.tabbar__item .material-symbols-outlined {
+  font-size: 22px;
+}
+.tabbar__item.is-active {
+  color: rgb(var(--color-primary));
+  font-weight: 600;
+}
+
+/* 凸起的「记一笔」主操作按钮 */
+.tabbar__fab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto;
+  transform: translateY(-12px);
+  border-radius: var(--radius-full);
+  background-color: rgb(var(--color-budget-normal));
+  color: rgb(var(--color-on-primary));
+  box-shadow: 0 6px 16px -4px rgb(var(--color-budget-normal) / 0.55);
+  transition: transform var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+.tabbar__fab:hover {
+  background-color: rgb(var(--color-primary));
+}
+.tabbar__fab:active {
+  transform: translateY(-12px) scale(0.96);
+}
+.tabbar__fab .material-symbols-outlined {
+  font-size: 26px;
+}
+
+/* ---------------------------------------------------------------- 响应式 */
+/* 断点取自 PRD §5.2：桌面端 ≥ 1024px 侧边栏，移动端 < 768px 底部标签栏。
+   平板（768~1023px）沿用侧边栏——原型阶段暂未做「可收起」形态。 */
+@media (min-width: 768px) {
+  .tabbar {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sidebar {
+    display: none;
+  }
+  .main {
+    margin-left: 0;
+    /* 给底部标签栏 + FAB 让出空间 */
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+  .container {
+    padding: var(--space-lg) var(--space-md) var(--space-lg);
+  }
+}
+
+/* PRD FR-08.4：375×667 小屏内容不可溢出 */
+@media (max-width: 375px) {
+  .container {
+    gap: var(--space-md);
+  }
+  .card {
+    padding: var(--space-md);
+  }
+}
+
+/* 打印时隐藏导航，只留内容 */
+@media print {
+  .sidebar,
+  .tabbar {
+    display: none;
+  }
+  .main {
+    margin-left: 0;
+  }
+}

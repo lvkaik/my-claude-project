@@ -1,0 +1,153 @@
+/*
+ * 分类 / 支付方式管理（PRD §6.3、§6.7）
+ */
+
+.manage-hint {
+  padding: 0 2px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.manage-list {
+  overflow: visible;
+}
+
+.manage-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 60px;
+  padding: 6px 4px 6px 12px;
+  transition: transform 180ms var(--ease);
+}
+
+.manage-row + .manage-row {
+  border-top: 1px solid var(--line);
+}
+
+.manage-row.is-dragging {
+  position: relative;
+  z-index: 2;
+  transition: none;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.3);
+}
+
+.manage-row__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  text-align: left;
+  border-radius: var(--radius-sm);
+}
+
+.manage-row__main:hover {
+  background: var(--surface-2);
+}
+
+.manage-row__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.manage-row__handle {
+  color: var(--ink-3);
+  cursor: grab;
+  touch-action: none;
+}
+
+.manage-row__handle:active {
+  cursor: grabbing;
+}
+
+.color-picker {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 44px));
+  gap: 10px;
+}
+
+.color-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--swatch);
+  transition: transform 120ms var(--ease);
+}
+
+.color-swatch[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 5px var(--accent);
+}
+
+.color-swatch:active {
+  transform: scale(0.94);
+}
+
+/* ── 图标选择器 ───────────────────────────────────── */
+
+.icon-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.icon-picker__current {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-picker__custom {
+  flex: 1;
+  min-width: 0;
+}
+
+.icon-picker__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 42vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 4px 2px 0;
+}
+
+.icon-picker__label {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.icon-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.icon-picker__item {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  border-radius: var(--radius-xs);
+  font-size: 20px;
+  line-height: 1;
+  transition: background-color 120ms linear;
+}
+
+.icon-picker__item:hover {
+  background: var(--paper-2);
+}
+
+.icon-picker__item[aria-pressed='true'] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}

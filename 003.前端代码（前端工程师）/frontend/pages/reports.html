@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>简账 · 报表</title>
+  <meta name="description" content="简账报表 —— 月度收支概览、分类占比、每日趋势与 TOP 支出，一眼看清钱主要花在哪。">
+  <meta name="theme-color" content="#f8f9ff">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/overlays.css">
+  <link rel="stylesheet" href="../assets/css/pages/reports.css">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <script src="../assets/js/ui/theme.js"></script>
+  <script>JZ.theme.bootstrap();</script>
+</head>
+
+<body data-page="reports">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="container container--wide">
+
+      <header class="page-header">
+        <div class="flex items-center gap-3">
+          <h1 class="page-title">收支报表</h1>
+          <div class="month-switch">
+            <button class="icon-btn" type="button" data-month-nav="-1" aria-label="上个月">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+            </button>
+            <span class="month-switch__label" data-month-label>2026年12月</span>
+            <button class="icon-btn" type="button" data-month-nav="1" aria-label="下个月">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="segmented" role="group" aria-label="报表口径" data-report-type>
+          <button class="segmented__item" type="button" data-type="expense">支出</button>
+          <button class="segmented__item" type="button" data-type="income">收入</button>
+        </div>
+      </header>
+
+      <!-- 月度概览四宫格（FR-05.1 ~ FR-05.4） -->
+      <section class="report-stats" data-report-stats aria-label="月度概览"></section>
+
+      <!-- 分类占比 + 排行榜（FR-05.6 ~ FR-05.12） -->
+      <section class="report-split" aria-label="分类占比">
+        <article class="card" data-donut-card></article>
+        <article class="card" data-ranking-card></article>
+      </section>
+
+      <!-- 每日趋势（FR-05.13 ~ FR-05.17） -->
+      <section class="card" data-trend-card aria-label="每日趋势"></section>
+
+      <!-- TOP 5 支出（FR-05.18） -->
+      <section class="card" data-top-card aria-label="TOP 支出"></section>
+
+    </div>
+  </main>
+
+  <nav class="tabbar" id="app-tabbar" aria-label="底部导航"></nav>
+
+  <noscript>
+    <p style="padding:24px;text-align:center">本原型依赖 JavaScript 渲染数据，请开启 JavaScript 后刷新。</p>
+  </noscript>
+
+  <script src="../assets/js/core/money.js"></script>
+  <script src="../assets/js/core/date.js"></script>
+  <script src="../assets/js/core/stats.js"></script>
+  <script src="../assets/js/core/routes.js"></script>
+  <script src="../assets/js/data/mock.js"></script>
+  <script src="../assets/js/data/store.js"></script>
+  <script src="../assets/js/ui/dom.js"></script>
+  <script src="../assets/js/ui/app-shell.js"></script>
+  <script src="../assets/js/ui/overlay.js"></script>
+  <script src="../assets/js/ui/record-drawer.js"></script>
+  <script src="../assets/js/pages/reports.js"></script>
+</body>
+</html>

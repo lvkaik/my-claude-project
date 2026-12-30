@@ -1,0 +1,131 @@
+/*
+ * 设计令牌 —— 「纸张账本」主题
+ *
+ * 方向：账本纸 + 墨 + 一枚靛蓝印记。
+ * - 底色是暖白纸张，带极轻的纸纹；卡片是更白的一张纸，用发丝线而不是重阴影分层。
+ * - 文字只用三档墨色，金额一律等宽数字（票据感 + 列表对齐）。
+ * - 强调色只有一个（靛蓝），语义色（收入绿 / 超支红 / 预警琥珀）单独成组，绝不混用。
+ * - 深色模式是「重新选过的一套」，不是把浅色反相：底色是墨蓝灰而非纯黑（PRD FR-09.21）。
+ *
+ * 所有色值都跑过对比度检查：正文 ≥ 4.5:1，大字号与图形 ≥ 3:1（PRD FR-09.16）。
+ */
+
+:root {
+  color-scheme: light;
+
+  /* 纸与墨 */
+  --paper: #f5f0e6;
+  --paper-2: #eee7d8;
+  --surface: #fffdf7;
+  --surface-2: #faf5ea;
+  --ink: #1c1a17;
+  --ink-2: #5a554c;
+  --ink-3: #6b665b;
+  --line: #e3dccd;
+  --line-strong: #cfc6b3;
+
+  /* 品牌强调色 */
+  --accent: #3f47b3;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8e9fb;
+  --accent-soft-ink: #2c338a;
+
+  /* 语义色：收入 / 支出系列 */
+  --income: #006300;
+  --expense: #1c1a17;
+
+  /* 状态色（保留语义，永不当作分类色使用；始终配合图标与文字） */
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-critical: #d03b3b;
+  --status-warning-text: #8a5a00;
+  --status-critical-text: #b02a2a;
+  --status-warning-soft: #fdf3d9;
+  --status-critical-soft: #fbe9e7;
+  --status-good-soft: #e6f4e6;
+
+  /* 图表家具 */
+  --chart-grid: #e6dfd0;
+  --chart-axis: #cfc6b3;
+  --chart-muted: #6b665b;
+  --chart-expense: #2a78d6;
+  --chart-income: #008300;
+  --chart-neutral: #898781;
+
+  /* 字体 */
+  --font-display: 'Fraunces Variable', 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC',
+    'STSong', 'SimSun', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Noto Sans SC',
+    'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* 尺寸 */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --tap: 44px;
+  --nav-h: 62px;
+  --sidebar-w: 248px;
+  --content-max: 960px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+
+  /* 阴影：克制，主要靠线分层 */
+  --shadow-card: 0 1px 2px rgba(28, 26, 23, 0.04), 0 10px 28px -18px rgba(28, 26, 23, 0.18);
+  --shadow-sheet: 0 -10px 44px rgba(28, 26, 23, 0.2);
+  --shadow-fab: 0 6px 18px -4px rgba(63, 71, 179, 0.45), 0 2px 4px rgba(28, 26, 23, 0.16);
+
+  /* 动效 */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 220ms;
+
+  /* 纸纹：一小块可平铺的噪声，零网络请求 */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .09 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #14161a;
+  --paper-2: #1a1d22;
+  --surface: #1c1f24;
+  --surface-2: #23272e;
+  --ink: #f2efe8;
+  --ink-2: #b9b4a8;
+  --ink-3: #9a9488;
+  --line: #2c2f36;
+  --line-strong: #3b4049;
+
+  --accent: #8b90f5;
+  --accent-ink: #14161a;
+  --accent-soft: #262a45;
+  --accent-soft-ink: #c5c8fb;
+
+  --income: #0ca30c;
+  --expense: #f2efe8;
+
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-critical: #d03b3b;
+  --status-warning-text: #fab219;
+  --status-critical-text: #f0857d;
+  --status-warning-soft: #332912;
+  --status-critical-soft: #361e1e;
+  --status-good-soft: #152a17;
+
+  --chart-grid: #2c2f36;
+  --chart-axis: #3b4049;
+  --chart-muted: #9a9488;
+  --chart-expense: #3987e5;
+  --chart-income: #008300;
+  --chart-neutral: #898781;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -20px rgba(0, 0, 0, 0.6);
+  --shadow-sheet: 0 -10px 44px rgba(0, 0, 0, 0.55);
+  --shadow-fab: 0 6px 20px -4px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.4);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .9 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}

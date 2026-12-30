@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>简账 · 预算</title>
+  <meta name="description" content="简账预算 —— 月度总预算与分类预算，实时看到还能花多少、日均可用多少。">
+  <meta name="theme-color" content="#f8f9ff">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/overlays.css">
+  <link rel="stylesheet" href="../assets/css/pages/budget.css">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <script src="../assets/js/ui/theme.js"></script>
+  <script>JZ.theme.bootstrap();</script>
+</head>
+
+<body data-page="budget">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="container">
+
+      <header class="page-header">
+        <div class="flex items-center gap-2">
+          <button class="icon-btn" type="button" data-month-nav="-1" aria-label="上个月">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </button>
+          <h1 class="page-title tabular-nums" data-month-label>2026年12月 预算</h1>
+          <button class="icon-btn" type="button" data-month-nav="1" aria-label="下个月">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <span class="budget-period">
+          <span class="budget-period__dot"></span>
+          <span data-period-range>预算周期：12月1日 - 12月31日</span>
+        </span>
+      </header>
+
+      <!-- 月度总预算（FR-04.1 ~ FR-04.5） -->
+      <section aria-label="月度总预算" data-total-budget></section>
+
+      <!-- 分类预算（FR-04.6 ~ FR-04.8） -->
+      <section aria-label="分类预算">
+        <div class="budget-section-head">
+          <div class="flex items-baseline gap-2">
+            <h2 class="card__heading">分类预算</h2>
+            <span class="stat__label tabular-nums" data-category-count></span>
+          </div>
+          <button class="btn btn--primary" type="button" data-add-category-budget>
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px">add</span>
+            <span>新增分类预算</span>
+          </button>
+        </div>
+        <div class="budget-grid" data-category-grid></div>
+      </section>
+
+    </div>
+  </main>
+
+  <nav class="tabbar" id="app-tabbar" aria-label="底部导航"></nav>
+
+  <noscript>
+    <p style="padding:24px;text-align:center">本原型依赖 JavaScript 渲染数据，请开启 JavaScript 后刷新。</p>
+  </noscript>
+
+  <script src="../assets/js/core/money.js"></script>
+  <script src="../assets/js/core/date.js"></script>
+  <script src="../assets/js/core/stats.js"></script>
+  <script src="../assets/js/core/routes.js"></script>
+  <script src="../assets/js/data/mock.js"></script>
+  <script src="../assets/js/data/store.js"></script>
+  <script src="../assets/js/ui/dom.js"></script>
+  <script src="../assets/js/ui/app-shell.js"></script>
+  <script src="../assets/js/ui/overlay.js"></script>
+  <script src="../assets/js/ui/record-drawer.js"></script>
+  <script src="../assets/js/ui/budget-modal.js"></script>
+  <script src="../assets/js/pages/budget.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+/* ==========================================================================
+   登录保护三页（登录 / 设置 / 找回密码）专属样式
+   --------------------------------------------------------------------------
+   这三页不带 AppShell（无侧边栏、无底部 Tab），是独立的居中卡片版式。
+   视觉对齐 002 原型：居中窄卡片 + 品牌头 + 页脚说明。
+   ========================================================================== */
+
+.auth {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  padding: var(--space-lg);
+  background-color: rgb(var(--color-surface));
+}
+
+.auth__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: var(--space-xl) 0;
+}
+
+/* ---------------------------------------------------------------- 品牌头 */
+.auth__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  text-align: center;
+}
+.auth__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  background-color: rgb(var(--color-budget-normal));
+  color: rgb(var(--color-on-primary));
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+.auth__name {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgb(var(--color-on-surface));
+}
+.auth__tagline {
+  font-size: 13px;
+  line-height: 18px;
+  color: rgb(var(--color-on-surface-variant));
+}
+
+/* ---------------------------------------------------------------- 卡片 */
+.auth__card {
+  width: 100%;
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgb(var(--color-outline-variant) / 0.4);
+  background-color: rgb(var(--color-surface-container-lowest));
+  box-shadow: var(--shadow-card);
+}
+.auth__title {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgb(var(--color-on-surface));
+}
+.auth__subtitle {
+  margin-top: var(--space-xs);
+  font-size: 14px;
+  line-height: 20px;
+  color: rgb(var(--color-on-surface-variant));
+}
+.auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+/* ---------------------------------------------------------------- 字段 */
+.auth__label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: rgb(var(--color-on-surface));
+}
+.auth__password {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.auth__password > .field {
+  padding-right: 52px;
+}
+.auth__toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  color: rgb(var(--color-on-surface-variant));
+  transition: background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+.auth__toggle:hover {
+  background-color: rgb(var(--color-surface-container-low));
+  color: rgb(var(--color-on-surface));
+}
+
+.auth__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.auth__checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgb(var(--color-on-surface-variant));
+  cursor: pointer;
+}
+.auth__checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: rgb(var(--color-budget-normal));
+  cursor: pointer;
+}
+
+.auth__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: rgb(var(--color-primary));
+  transition: color var(--duration-base) var(--ease-out);
+}
+.auth__link:hover {
+  color: rgb(var(--color-primary-container));
+}
+
+.auth__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius);
+  background-color: rgb(var(--color-budget-over) / 0.08);
+  color: rgb(var(--color-budget-over));
+  font-size: 13px;
+  line-height: 18px;
+}
+.auth__error .material-symbols-outlined {
+  font-size: 18px;
+  flex: none;
+}
+
+.auth__divider {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgb(var(--color-outline-variant) / 0.3);
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgb(var(--color-on-surface-variant));
+}
+
+/* ---------------------------------------------------------------- 恢复码 */
+.recovery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid rgb(var(--color-budget-warning) / 0.4);
+  background-color: rgb(var(--color-budget-warning) / 0.08);
+}
+.recovery__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: rgb(var(--color-on-surface));
+}
+.recovery__title .material-symbols-outlined {
+  font-size: 18px;
+  color: rgb(var(--color-budget-warning));
+}
+.recovery__code {
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius);
+  background-color: rgb(var(--color-surface-container-lowest));
+  border: 1px dashed rgb(var(--color-outline-variant));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  word-break: break-all;
+  text-align: center;
+  color: rgb(var(--color-on-surface));
+  user-select: all;
+}
+.recovery__hint {
+  font-size: 13px;
+  line-height: 18px;
+  color: rgb(var(--color-on-surface-variant));
+}
+
+/* ---------------------------------------------------------------- 页脚 */
+.auth__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: var(--space-md) 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(var(--color-on-surface-variant));
+}
+.auth__footer .material-symbols-outlined {
+  font-size: 16px;
+  color: rgb(var(--color-primary));
+}
+
+@media (max-width: 479.98px) {
+  .auth {
+    padding: var(--space-md);
+  }
+  .auth__card {
+    padding: var(--space-lg);
+  }
+  .auth__title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}

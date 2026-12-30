@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>简账 - 报表</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "budget-over": "#DC2626",
+            "on-tertiary-fixed": "#410004",
+            "inverse-on-surface": "#eaf1ff",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb3ae",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#005137",
+            "inverse-primary": "#68dba9",
+            "on-primary-fixed": "#002114",
+            "error": "#ba1a1a",
+            "budget-normal": "#059669",
+            "on-primary-container": "#f5fff7",
+            "secondary": "#515f74",
+            "surface-container-high": "#dce9ff",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "outline": "#6d7a72",
+            "budget-warning": "#D97706",
+            "surface-tint": "#006c4a",
+            "primary-fixed-dim": "#68dba9",
+            "surface-container-highest": "#d3e4fe",
+            "primary-container": "#00855d",
+            "surface-variant": "#d3e4fe",
+            "on-secondary-fixed": "#0d1c2e",
+            "on-surface-variant": "#3d4a42",
+            "category-coral": "#FF6B6B",
+            "inverse-surface": "#213145",
+            "surface": "#f8f9ff",
+            "primary-fixed": "#85f8c4",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#7f2928",
+            "surface-container-low": "#eff4ff",
+            "on-background": "#0b1c30",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "outline-variant": "#bccac0",
+            "on-secondary-container": "#57657a",
+            "surface-bright": "#f8f9ff",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#fffbff",
+            "tertiary": "#9b3e3b",
+            "tertiary-fixed": "#ffdad7",
+            "on-error-container": "#93000a",
+            "primary": "#006948",
+            "secondary-container": "#d5e3fc",
+            "on-secondary-fixed-variant": "#3a485b",
+            "tertiary-container": "#ba5551",
+            "secondary-fixed": "#d5e3fc",
+            "secondary-fixed-dim": "#b9c7df",
+            "background": "#f8f9ff",
+            "surface-container": "#e5eeff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter", "sans-serif"],
+            "display-lg": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "headline-lg": ["Inter", "sans-serif"],
+            "headline-sm": ["Inter", "sans-serif"],
+            "title-lg": ["Inter", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "label-lg": ["Inter", "sans-serif"],
+            "title-md": ["Inter", "sans-serif"],
+            "display-lg-mobile": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-md": ["Inter", "sans-serif"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "title-md": ["15px", { "lineHeight": "22px", "fontWeight": "500" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .modal-shadow {
+      box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.08);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen">
+<!-- Left Fixed Sidebar (SideNavBar) -->
+<aside class="fixed left-0 top-0 h-screen w-64 p-space-lg flex flex-col justify-between z-40 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant/20 dark:border-outline/20">
+<div class="flex flex-col gap-space-xl">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed/40 flex items-center justify-center shrink-0 overflow-hidden">
+<img alt="简账用户头像" class="w-full h-full object-cover" data-alt="A minimalist, clean flat vector avatar icon for a personal finance app user, featuring a serene emerald green and soft white geometric silhouette on a light mint background, modern corporate aesthetic, high-key lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDljympiqT0m2pNwem2n9rcSxXNDClI4iyWnFq7Su3hZwStvBg-YWUDDgWOg0Odp-KwoUfeTkLEfv9yIvaosHWy0jeUny4BohpuPvzSIi8eo5nRSyptvZMH26Rfx5mcq0GdweXFmmwDb5IQld2ANWINWCPxkkWGbEKaC458s2YcOOhMidXuyo3R-Im6j9zfIlBi5m5YgPael59YT2vgaFxV6t9-ZCT3YdlxChiXT6U"/>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">简账</span>
+<span class="text-label-md font-label-md text-on-surface-variant">个人日常记账</span>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full h-11 rounded-xl bg-budget-normal hover:bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-98" id="addTransactionBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>记一笔</span>
+</button>
+<!-- Navigation Links -->
+<nav aria-label="主导航" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 h-11 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+<span>明细</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 h-11 rounded-lg text-label-lg font-label-lg text-primary dark:text-inverse-primary font-semibold bg-primary-fixed/30 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">pie_chart</span>
+<span>报表</span>
+</a>
+<a class="flex items-center gap-3 px-3 h-11 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+<span>预算</span>
+</a>
+<a class="flex items-center gap-3 px-3 h-11 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">person</span>
+<span>我的</span>
+</a>
+</nav>
+</div>
+<!-- Footer Security Badge -->
+<div class="pt-space-md border-t border-outline-variant/20">
+<div class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-budget-normal">lock</span>
+<span class="text-label-md font-label-md">本地数据已加密</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="pl-64 min-h-screen">
+<div class="max-w-[960px] mx-auto px-margin py-space-xl flex flex-col gap-space-lg">
+<!-- Top Header: Month Switcher & Expense/Income Toggle -->
+<header class="flex flex-wrap items-center justify-between gap-gutter">
+<div class="flex items-center gap-3">
+<h1 class="text-headline-lg font-headline-lg text-on-surface">收支报表</h1>
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-0.5">
+<button aria-label="上个月" class="w-9 h-9 flex items-center justify-center rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" id="prevMonthBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<span class="px-3 text-title-md font-title-md text-on-surface tabular-nums select-none" id="currentMonthLabel">2026年12月</span>
+<button aria-label="下个月" class="w-9 h-9 flex items-center justify-center rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" id="nextMonthBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Expense / Income Segmented Toggle -->
+<div aria-label="收支类型切换" class="inline-flex bg-surface-container-low p-1 rounded-xl border border-outline-variant/20" role="tablist">
+<button aria-selected="false" class="px-5 h-9 rounded-lg text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200" id="tabExpense" role="tab" type="button">
+            支出
+          </button>
+<button aria-selected="true" class="px-5 h-9 rounded-lg text-label-lg font-label-lg bg-surface-container-lowest text-on-surface font-semibold transition-all duration-200" id="tabIncome" role="tab" type="button">
+            收入
+          </button>
+</div>
+</header>
+<!-- Report Content Wrapper (Hidden when empty state is active) -->
+<div class="flex flex-col gap-space-lg" id="reportContent">
+<!-- Row 1: Monthly Overview Cards -->
+<section aria-label="月度概览" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter" id="overviewCards">
+<!-- Card 1: Expense -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/20 flex flex-col justify-between gap-2">
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">本月支出</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-label-sm font-label-sm tabular-nums bg-budget-normal/10 text-budget-normal" id="cardExpenseBadge">↓12%</span>
+</div>
+<div class="text-headline-lg font-headline-lg text-on-surface tabular-nums" id="cardExpenseVal">¥3,286.00</div>
+<span class="text-label-md font-label-md text-on-surface-variant" id="cardExpenseSub">较上月同期 ↓12%</span>
+</div>
+<!-- Card 2: Income -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/20 flex flex-col justify-between gap-2">
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">本月收入</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant text-label-sm font-label-sm tabular-nums" id="cardIncomeBadge">↑0%</span>
+</div>
+<div class="text-headline-lg font-headline-lg text-budget-normal tabular-nums" id="cardIncomeVal">¥12,000.00</div>
+<span class="text-label-md font-label-md text-on-surface-variant" id="cardIncomeSub">较上月同期 ↑0%</span>
+</div>
+<!-- Card 3: Balance -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/20 flex flex-col justify-between gap-2">
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">本月结余</span>
+</div>
+<div class="text-headline-lg font-headline-lg text-on-surface tabular-nums" id="cardBalanceVal">¥8,714.00</div>
+<span class="text-label-md font-label-md text-on-surface-variant" id="cardBalanceSub">储蓄率 72.6%</span>
+</div>
+<!-- Card 4: Daily Average -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/20 flex flex-col justify-between gap-2">
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant" id="cardDailyLabel">日均收入</span>
+</div>
+<div class="text-headline-lg font-headline-lg text-on-surface tabular-nums" id="cardDailyVal">¥387.10</div>
+<span class="text-label-md font-label-md text-on-surface-variant" id="cardDailySub">按本月 31 天计算</span>
+</div>
+</section>
+<!-- Row 2: Two-Column Layout (Donut Chart + Category Ranking) -->
+<section aria-label="分类占比与排行" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left: Category Donut Chart -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/20 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-title-lg font-title-lg text-on-surface">分类占比</h2>
+<span class="text-label-md font-label-md text-on-surface-variant" id="donutCategoryCount">3 个分类</span>
+</div>
+<div class="relative flex items-center justify-center my-auto py-4" id="donutContainer">
+<svg aria-label="分类占比环形图" class="w-52 h-52 -rotate-90" id="donutSvg" viewbox="0 0 200 200"><circle cx="100" cy="100" fill="none" r="76" stroke="#eff4ff" stroke-width="22"></circle><circle class="donut-segment cursor-pointer transition-all duration-150" cx="100" cy="100" data-cat-idx="0" fill="none" r="76" stroke="#059669" stroke-dasharray="420.22 477.52" stroke-dashoffset="-0.00" stroke-width="22"></circle><circle class="donut-segment cursor-pointer transition-all duration-150" cx="100" cy="100" data-cat-idx="1" fill="none" r="76" stroke="#515f74" stroke-dasharray="42.98 477.52" stroke-dashoffset="-420.22" stroke-width="22"></circle><circle class="donut-segment cursor-pointer transition-all duration-150" cx="100" cy="100" data-cat-idx="2" fill="none" r="76" stroke="#D97706" stroke-dasharray="14.33 477.52" stroke-dashoffset="-463.20" stroke-width="22"></circle></svg>
+<!-- Center Total -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+<span class="text-label-md font-label-md text-on-surface-variant" id="donutCenterLabel">收入合计</span>
+<span class="text-headline-md font-headline-md text-on-surface tabular-nums mt-0.5" id="donutCenterTotal">¥12,000.00</span>
+</div>
+<!-- Hover Tooltip -->
+<div class="pointer-events-none transition-opacity duration-150 absolute z-30 bg-inverse-surface text-inverse-on-surface rounded-lg px-3 py-2 shadow-lg text-label-md font-label-md whitespace-nowrap flex items-center gap-2 opacity-0" id="donutTooltip" style="left: 73px; top: 112px; transform: translate(-50%, -100%);">
+<span>💼 工资薪金</span>
+<span class="font-semibold tabular-nums">¥10,500.00</span>
+<span class="text-inverse-on-surface/80 tabular-nums">88%</span>
+</div>
+</div>
+</div>
+<!-- Right: Category Ranking -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/20 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-title-lg font-title-lg text-on-surface">分类排行榜</h2>
+<span class="text-label-md font-label-md text-on-surface-variant">点击分类查看明细</span>
+</div>
+<div class="flex flex-col gap-4" id="categoryRankingList"><button class="w-full text-left flex flex-col gap-1.5 p-2 -mx-2 rounded-lg hover:bg-surface-container-low/60 transition-colors cursor-pointer" type="button">
+<div class="flex items-center justify-between text-body-md font-body-md w-full">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-budget-normal shrink-0"></span>
+<span class="text-on-surface font-medium">💼 工资薪金</span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">88%</span>
+</div>
+<span class="text-on-surface font-semibold tabular-nums">¥10,500.00</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-budget-normal transition-all duration-300" style="width: 88%;"></div>
+</div>
+</button><button class="w-full text-left flex flex-col gap-1.5 p-2 -mx-2 rounded-lg hover:bg-surface-container-low/60 transition-colors cursor-pointer" type="button">
+<div class="flex items-center justify-between text-body-md font-body-md w-full">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+<span class="text-on-surface font-medium">💻 兼职副业</span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">9%</span>
+</div>
+<span class="text-on-surface font-semibold tabular-nums">¥1,100.00</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-secondary transition-all duration-300" style="width: 9%;"></div>
+</div>
+</button><button class="w-full text-left flex flex-col gap-1.5 p-2 -mx-2 rounded-lg hover:bg-surface-container-low/60 transition-colors cursor-pointer" type="button">
+<div class="flex items-center justify-between text-body-md font-body-md w-full">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-budget-warning shrink-0"></span>
+<span class="text-on-surface font-medium">📈 理财收益</span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">3%</span>
+</div>
+<span class="text-on-surface font-semibold tabular-nums">¥400.00</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-budget-warning transition-all duration-300" style="width: 3%;"></div>
+</div>
+</button></div>
+</div>
+</section>
+<!-- Row 3: Daily Expense Trend Bar Chart (1~31日) -->
+<section aria-label="每日支出趋势" class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/20">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+<div>
+<h2 class="text-title-lg font-title-lg text-on-surface" id="trendTitle">每日收入趋势</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5" id="trendDateRange">2026年12月1日 - 31日</p>
+</div>
+<div class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant">
+<span class="w-5 border-t-2 border-dashed border-budget-warning inline-block"></span>
+<span id="trendAvgLegend">日均收入 ¥387.10</span>
+</div>
+</div>
+<div class="relative h-52 pt-4 pb-6">
+<!-- Dashed Reference Line for Daily Average -->
+<div class="absolute left-0 right-0 border-t-2 border-dashed border-budget-warning/70 pointer-events-none z-30" id="trendAvgLine" style="bottom: 8%;">
+<span class="absolute right-0 -top-5 text-label-sm font-label-sm text-budget-warning bg-surface-container-lowest px-1.5 rounded tabular-nums py-0.5 shadow-sm" id="trendAvgBadge">日均 ¥387.10</span>
+</div>
+<!-- Bars Container -->
+<div class="h-full flex items-end justify-between gap-1 relative z-20" id="dailyBarsContainer"><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/01 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/02 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/03 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/04 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/05 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/06 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/07 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/08 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/09 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/10 ¥10,500.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-budget-normal hover:bg-primary" style="height: 100%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/11 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/12 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/13 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/14 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/15 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/16 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/17 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/18 ¥1,100.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-budget-normal hover:bg-primary" style="height: 10%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/19 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/20 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/21 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/22 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/23 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/24 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/25 ¥400.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-budget-normal hover:bg-primary" style="height: 8%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/26 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/27 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/28 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/29 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/30 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div><div class="group relative flex-1 h-full flex items-end justify-center cursor-pointer"><div class="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30">12/31 ¥0.00</div><div class="w-full max-w-[14px] rounded-t-sm transition-colors duration-200 bg-surface-container-low" style="height: 3%;"></div></div></div>
+</div>
+<!-- X-axis labels -->
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant tabular-nums pt-1 border-t border-outline-variant/20" id="trendXAxis">
+<span>1日</span>
+<span>5日</span>
+<span>10日</span>
+<span>15日</span>
+<span>20日</span>
+<span>25日</span>
+<span>31日</span>
+</div>
+</section>
+<!-- Row 4: TOP 5 Expense List -->
+<section aria-label="TOP 5 支出列表" class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/20">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-title-lg font-title-lg text-on-surface" id="top5Title">TOP 5 收入</h2>
+<span class="text-label-md font-label-md text-on-surface-variant">单笔最高 · 点击查看详情</span>
+</div>
+<div class="divide-y divide-outline-variant/20" id="top5List"><button class="w-full text-left flex items-center justify-between py-3.5 hover:bg-surface-container-low/50 px-2 -mx-2 rounded-lg transition-colors cursor-pointer" type="button">
+<div class="flex items-center gap-3.5">
+<span class="w-6 text-label-lg font-label-lg font-semibold text-on-surface-variant tabular-nums">1.</span>
+<div class="w-9 h-9 rounded-lg bg-budget-normal/10 flex items-center justify-center text-lg">💼</div>
+<div class="flex flex-col">
+<span class="text-body-md font-body-md font-medium text-on-surface">12月税后工资</span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">12/10 · 工资薪金</span>
+</div>
+</div>
+<span class="text-title-md font-title-md font-semibold text-budget-normal tabular-nums">+¥10,500.00</span>
+</button><button class="w-full text-left flex items-center justify-between py-3.5 hover:bg-surface-container-low/50 px-2 -mx-2 rounded-lg transition-colors cursor-pointer" type="button">
+<div class="flex items-center gap-3.5">
+<span class="w-6 text-label-lg font-label-lg font-semibold text-on-surface-variant tabular-nums">2.</span>
+<div class="w-9 h-9 rounded-lg bg-secondary/10 flex items-center justify-center text-lg">💻</div>
+<div class="flex flex-col">
+<span class="text-body-md font-body-md font-medium text-on-surface">UI设计外包尾款</span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">12/18 · 兼职副业</span>
+</div>
+</div>
+<span class="text-title-md font-title-md font-semibold text-budget-normal tabular-nums">+¥1,100.00</span>
+</button><button class="w-full text-left flex items-center justify-between py-3.5 hover:bg-surface-container-low/50 px-2 -mx-2 rounded-lg transition-colors cursor-pointer" type="button">
+<div class="flex items-center gap-3.5">
+<span class="w-6 text-label-lg font-label-lg font-semibold text-on-surface-variant tabular-nums">3.</span>
+<div class="w-9 h-9 rounded-lg bg-budget-warning/10 flex items-center justify-center text-lg">📈</div>
+<div class="flex flex-col">
+<span class="text-body-md font-body-md font-medium text-on-surface">货币基金分红</span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">12/25 · 理财收益</span>
+</div>
+</div>
+<span class="text-title-md font-title-md font-semibold text-budget-normal tabular-nums">+¥400.00</span>
+</button></div>
+</section>
+</div>
+<!-- Empty State (Shown when switching to a month with no data) -->
+<div class="hidden bg-surface-container-lowest rounded-xl p-12 border border-outline-variant/20 flex flex-col items-center justify-center text-center gap-3 my-4" id="emptyState">
+<div class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[32px]">analytics</span>
+</div>
+<h2 class="text-title-lg font-title-lg text-on-surface" id="emptyStateTitle">2027年1月 暂无收支数据</h2>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-sm">该月份尚未记录任何账单，您可以点击左侧「记一笔」添加记录，或切换至 2026年10月 - 12月 查看示例报表。</p>
+<button class="mt-2 px-5 h-10 rounded-xl bg-budget-normal hover:bg-primary text-on-primary text-label-lg font-label-lg transition-colors" id="backToDecBtn" type="button">
+          返回 2026年12月
+        </button>
+</div>
+</div>
+</main>
+<!-- Interactive Modal (Category Drilldown / Day Detail / Bill Detail) -->
+<div aria-hidden="true" class="fixed inset-0 z-50 items-center justify-center p-4 bg-on-surface/40 backdrop-blur-[2px] hidden" id="detailModal" role="dialog">
+<div class="bg-surface-container-lowest w-full max-w-md rounded-xl border border-outline-variant/30 shadow-xl overflow-hidden flex flex-col max-h-[85vh]" id="modalPanel">
+<div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant/20">
+<div class="flex items-center gap-2.5">
+<span class="text-xl" id="modalIcon">🚇</span>
+<div>
+<h3 class="text-title-lg font-title-lg text-on-surface" id="modalTitle">交通 · 分类明细</h3>
+<p class="text-label-md font-label-md text-on-surface-variant" id="modalSubtitle">2026年12月 · 占比 12%</p>
+</div>
+</div>
+<button aria-label="关闭弹窗" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" id="closeModalBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-6 overflow-y-auto flex-1" id="modalBody">
+<div class="bg-surface-container-low rounded-xl p-4 mb-4 flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">该分类合计</span>
+<span class="text-headline-md font-headline-md text-on-surface tabular-nums">¥394.00</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center justify-between py-3 border-b border-outline-variant/20 last:border-b-0">
+<div class="flex flex-col">
+<span class="text-body-md font-body-md font-medium text-on-surface">通勤月卡充值</span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">12/02 · 地铁公交月卡</span>
+</div>
+<span class="text-title-md font-title-md font-semibold text-on-surface tabular-nums">-¥180.00</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-outline-variant/20 last:border-b-0">
+<div class="flex flex-col">
+<span class="text-body-md font-body-md font-medium text-on-surface">周末打车出行</span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">12/19 · 网约车汇总</span>
+</div>
+<span class="text-title-md font-title-md font-semibold text-on-surface tabular-nums">-¥214.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Add Transaction Modal (记一笔) -->
+<div aria-hidden="true" aria-labelledby="addModalTitle" aria-modal="true" class="fixed inset-0 bg-on-background/35 backdrop-blur-[3px] z-50 hidden items-center justify-center p-4" id="addTransactionModal" role="dialog">
+<div class="w-full max-w-[540px] bg-surface-container-lowest rounded-xl border border-outline-variant/30 modal-shadow flex flex-col overflow-hidden max-h-[92vh]">
+<form class="flex flex-col overflow-y-auto" id="addTransactionForm" novalidate="">
+<!-- Top Header: Title, Segmented Control (支出 / 收入), Close Button -->
+<div class="px-6 pt-5 pb-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="addModalTitle">记一笔</h2>
+</div>
+<!-- Segmented Control -->
+<div class="inline-flex p-1 rounded-lg bg-surface-container-low border border-outline-variant/20" role="tablist">
+<button aria-selected="true" class="px-5 py-1.5 rounded-md font-label-lg text-label-lg bg-surface-container-lowest text-on-surface shadow-sm transition-all duration-200" id="addTypeExpense" role="tab" type="button">
+              支出
+            </button>
+<button aria-selected="false" class="px-5 py-1.5 rounded-md font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200" id="addTypeIncome" role="tab" type="button">
+              收入
+            </button>
+</div>
+<!-- Close Button -->
+<button aria-label="关闭记一笔弹窗" class="w-11 h-11 -mr-2 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-200" id="closeAddModalBtn" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- Amount Input Section -->
+<div class="px-6 py-3">
+<div class="relative flex items-center justify-between bg-surface-container-low/60 border-2 border-primary rounded-xl px-4 py-3 transition-colors duration-200">
+<span class="font-headline-lg text-headline-lg text-on-surface-variant select-none">¥</span>
+<input aria-label="金额输入，支持加减运算" class="w-full bg-transparent border-none p-0 text-right font-display-lg text-display-lg text-on-surface tabular-nums focus:ring-0 focus:outline-none placeholder:text-outline-variant" id="addAmountInput" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+<div class="mt-1.5 flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">支持键盘数字与 + / - 运算</span>
+<span class="font-label-md text-label-md text-primary tabular-nums font-semibold" id="addCalcPreview">= ¥ 0.00</span>
+</div>
+<p class="text-label-sm font-label-sm text-budget-over hidden px-1 mt-1" id="addAmountError">请输入大于 0 的有效金额</p>
+</div>
+<!-- Category Grid (5x2) -->
+<div class="px-6 py-2">
+<div class="grid grid-cols-5 gap-2.5" id="addCategoryGrid"></div>
+</div>
+<!-- Compact Metadata Row: Date & Payment Method -->
+<div class="px-6 pt-3 pb-2 grid grid-cols-2 gap-3">
+<!-- Date Picker -->
+<div class="relative h-11 px-3.5 rounded-lg border border-outline-variant/40 bg-surface-container-lowest hover:bg-surface-container-low flex items-center justify-between text-on-surface transition-colors duration-150">
+<div class="flex items-center gap-2 pointer-events-none">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">calendar_today</span>
+<span class="font-body-md text-body-md tabular-nums" id="addDateDisplay">12月30日 周三</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant pointer-events-none">expand_more</span>
+<input aria-label="选择日期" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" id="addDateInput" required="" type="date"/>
+</div>
+<!-- Payment Method -->
+<div class="relative h-11 px-3.5 rounded-lg border border-outline-variant/40 bg-surface-container-lowest hover:bg-surface-container-low flex items-center justify-between text-on-surface transition-colors duration-150">
+<div class="flex items-center gap-2 pointer-events-none">
+<span class="material-symbols-outlined text-[18px] text-budget-normal">payments</span>
+<span class="font-body-md text-body-md" id="addPaymentDisplay">微信支付</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant pointer-events-none">expand_more</span>
+<select aria-label="选择支付方式" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" id="addPaymentSelect">
+<option value="微信支付">微信支付</option>
+<option value="支付宝">支付宝</option>
+<option value="银行卡">银行卡</option>
+<option value="现金">现金</option>
+</select>
+</div>
+</div>
+<!-- Note Input & Quick Tags -->
+<div class="px-6 py-2 flex flex-col gap-2">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none">edit_note</span>
+<input class="w-full h-11 pl-10 pr-3.5 rounded-lg border border-outline-variant/40 bg-surface-container-lowest font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-150" id="addNoteInput" maxlength="40" placeholder="添加备注（如：午饭、咖啡...）" type="text"/>
+</div>
+<!-- Quick Note Chips -->
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm text-on-surface-variant">常用：</span>
+<button class="note-chip px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors duration-150" type="button">
+              午饭
+            </button>
+<button class="note-chip px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors duration-150" type="button">
+              咖啡
+            </button>
+<button class="note-chip px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors duration-150" type="button">
+              外卖
+            </button>
+</div>
+</div>
+<!-- Primary Save Action -->
+<div class="px-6 pt-3 pb-6">
+<button class="w-full h-12 rounded-xl bg-budget-normal hover:bg-primary text-on-primary font-title-md text-title-md flex items-center justify-center gap-2 transition-colors duration-200 active:scale-[0.99]" id="saveAddModalBtn" type="button">
+<span>保存</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    // =========================================================================
+    // 1. Mock Data for 2026-10, 2026-11, 2026-12
+    // =========================================================================
+    const REPORT_DATA = {
+      "2026-12": {
+        days: 31,
+        overview: {
+          expense: 3286.00,
+          expenseChange: "↓12%",
+          expenseBadgeType: "good",
+          income: 12000.00,
+          incomeChange: "↑0%",
+          incomeBadgeType: "neutral",
+          balance: 8714.00,
+          savingsRate: "72.6%"
+        },
+        expense: {
+          categories: [
+            { id: "food", name: "餐饮", icon: "🍜", color: "#FF6B6B", bgClass: "bg-category-coral", badgeBg: "bg-category-coral/10", amount: 1249, percent: 38,
+              bills: [
+                { title: "朋友年末聚餐", date: "12/20", amount: 468.00, note: "火锅聚会AA" },
+                { title: "精品咖啡豆礼盒", date: "12/14", amount: 248.00, note: "手冲咖啡豆" },
+                { title: "日常午餐与外卖", date: "12/03 - 12/28", amount: 533.00, note: "工作日简餐汇总" }
+              ]
+            },
+            { id: "shopping", name: "购物", icon: "🛒", color: "#D97706", bgClass: "bg-budget-warning", badgeBg: "bg-budget-warning/10", amount: 723, percent: 22,
+              bills: [
+                { title: "显示器", date: "12/08", amount: 1299.00, note: "27寸4K办公显示器（含补贴抵扣）" },
+                { title: "冬季保暖袜与日用品", date: "12/15", amount: 124.00, note: "超市采购" }
+              ]
+            },
+            { id: "other", name: "其他", icon: "📦", color: "#9b3e3b", bgClass: "bg-tertiary", badgeBg: "bg-tertiary/10", amount: 591, percent: 18,
+              bills: [
+                { title: "理发与个人护理", date: "12/11", amount: 120.00, note: "常规剪发" },
+                { title: "话费与云存储会员", date: "12/05", amount: 118.00, note: "月度固定订阅" },
+                { title: "快递寄件与杂项", date: "12/25", amount: 353.00, note: "年终杂费" }
+              ]
+            },
+            { id: "transport", name: "交通", icon: "🚇", color: "#515f74", bgClass: "bg-secondary", badgeBg: "bg-secondary/10", amount: 394, percent: 12,
+              bills: [
+                { title: "通勤月卡充值", date: "12/02", amount: 180.00, note: "地铁公交月卡" },
+                { title: "周末打车出行", date: "12/19", amount: 214.00, note: "网约车汇总" }
+              ]
+            },
+            { id: "housing", name: "居住", icon: "🏠", color: "#059669", bgClass: "bg-budget-normal", badgeBg: "bg-budget-normal/10", amount: 329, percent: 10,
+              bills: [
+                { title: "房租", date: "12/01", amount: 2000.00, note: "12月合租房租（分摊后）" },
+                { title: "水电燃气费", date: "12/10", amount: 329.00, note: "冬季取暖电费" }
+              ]
+            }
+          ],
+          daily: [
+            320, 180, 68, 95, 112, 45, 78, 390, 56, 84,
+            120, 64, 92, 248, 55, 72, 105, 88, 60, 468,
+            90, 74, 118, 65, 134, 82, 48, 96, 110, 75, 142
+          ],
+          top5: [
+            { title: "房租", date: "12/01", category: "居住", icon: "🏠", badgeBg: "bg-budget-normal/10", amount: 2000.00, note: "12月月度房租，银行卡自动扣款" },
+            { title: "显示器", date: "12/08", category: "购物", icon: "🛒", badgeBg: "bg-budget-warning/10", amount: 1299.00, note: "27寸4K办公显示器，京东自营" },
+            { title: "聚餐", date: "12/20", category: "餐饮", icon: "🍜", badgeBg: "bg-category-coral/10", amount: 468.00, note: "年末朋友火锅聚餐" },
+            { title: "精品咖啡豆礼盒", date: "12/14", category: "餐饮", icon: "☕", badgeBg: "bg-category-coral/10", amount: 248.00, note: "耶加雪菲手冲咖啡豆" },
+            { title: "通勤月卡充值", date: "12/02", category: "交通", icon: "🚇", badgeBg: "bg-secondary/10", amount: 180.00, note: "地铁公交电子月卡" }
+          ]
+        },
+        income: {
+          categories: [
+            { id: "salary", name: "工资薪金", icon: "💼", color: "#059669", bgClass: "bg-budget-normal", badgeBg: "bg-budget-normal/10", amount: 10500, percent: 88,
+              bills: [
+                { title: "12月税后工资", date: "12/10", amount: 10500.00, note: "基本工资 + 绩效奖金" }
+              ]
+            },
+            { id: "freelance", name: "兼职副业", icon: "💻", color: "#515f74", bgClass: "bg-secondary", badgeBg: "bg-secondary/10", amount: 1100, percent: 9,
+              bills: [
+                { title: "UI设计外包尾款", date: "12/18", amount: 1100.00, note: "小程序页面设计" }
+              ]
+            },
+            { id: "invest", name: "理财收益", icon: "📈", color: "#D97706", bgClass: "bg-budget-warning", badgeBg: "bg-budget-warning/10", amount: 400, percent: 3,
+              bills: [
+                { title: "货币基金分红", date: "12/25", amount: 400.00, note: "稳健理财月度收益" }
+              ]
+            }
+          ],
+          daily: [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 10500,
+            0, 0, 0, 0, 0, 0, 0, 1100, 0, 0,
+            0, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0
+          ],
+          top5: [
+            { title: "12月税后工资", date: "12/10", category: "工资薪金", icon: "💼", badgeBg: "bg-budget-normal/10", amount: 10500.00, note: "每月10日准时发放" },
+            { title: "UI设计外包尾款", date: "12/18", category: "兼职副业", icon: "💻", badgeBg: "bg-secondary/10", amount: 1100.00, note: "客户验收通过结算" },
+            { title: "货币基金分红", date: "12/25", category: "理财收益", icon: "📈", badgeBg: "bg-budget-warning/10", amount: 400.00, note: "自动转入余额" }
+          ]
+        }
+      },
+
+      "2026-11": {
+        days: 30,
+        overview: {
+          expense: 3734.00,
+          expenseChange: "↑8%",
+          expenseBadgeType: "warn",
+          income: 12000.00,
+          incomeChange: "↑0%",
+          incomeBadgeType: "neutral",
+          balance: 8266.00,
+          savingsRate: "68.9%"
+        },
+        expense: {
+          categories: [
+            { id: "shopping", name: "购物", icon: "🛒", color: "#D97706", bgClass: "bg-budget-warning", badgeBg: "bg-budget-warning/10", amount: 1420, percent: 38,
+              bills: [
+                { title: "双十一囤货", date: "11/11", amount: 980.00, note: "日用品与护肤品囤货" },
+                { title: "冬季羽绒服", date: "11/20", amount: 440.00, note: "换季添置" }
+              ]
+            },
+            { id: "food", name: "餐饮", icon: "🍜", color: "#FF6B6B", bgClass: "bg-category-coral", badgeBg: "bg-category-coral/10", amount: 1120, percent: 30,
+              bills: [
+                { title: "日常餐饮汇总", date: "11/01 - 11/30", amount: 1120.00, note: "三餐与咖啡" }
+              ]
+            },
+            { id: "housing", name: "居住", icon: "🏠", color: "#059669", bgClass: "bg-budget-normal", badgeBg: "bg-budget-normal/10", amount: 520, percent: 14,
+              bills: [
+                { title: "物业水电费", date: "11/05", amount: 520.00, note: "11月账单" }
+              ]
+            },
+            { id: "transport", name: "交通", icon: "🚇", color: "#515f74", bgClass: "bg-secondary", badgeBg: "bg-secondary/10", amount: 374, percent: 10,
+              bills: [
+                { title: "地铁月卡", date: "11/01", amount: 180.00, note: "通勤卡" },
+                { title: "打车费", date: "11/16", amount: 194.00, note: "加班打车" }
+              ]
+            },
+            { id: "other", name: "其他", icon: "📦", color: "#9b3e3b", bgClass: "bg-tertiary", badgeBg: "bg-tertiary/10", amount: 300, percent: 8,
+              bills: [
+                { title: "话费充值", date: "11/08", amount: 100.00, note: "中国移动" },
+                { title: "电影票与娱乐", date: "11/22", amount: 200.00, note: "周末观影" }
+              ]
+            }
+          ],
+          daily: [
+            180, 95, 70, 82, 220, 60, 75, 100, 88, 110,
+            980, 65, 72, 90, 84, 194, 55, 68, 74, 440,
+            60, 200, 85, 70, 92, 66, 78, 84, 90, 75
+          ],
+          top5: [
+            { title: "双十一囤货", date: "11/11", category: "购物", icon: "🛒", badgeBg: "bg-budget-warning/10", amount: 980.00, note: "生活必需品年度采购" },
+            { title: "冬季羽绒服", date: "11/20", category: "购物", icon: "🛒", badgeBg: "bg-budget-warning/10", amount: 440.00, note: "商场折扣款" },
+            { title: "物业水电费", date: "11/05", category: "居住", icon: "🏠", badgeBg: "bg-budget-normal/10", amount: 520.00, note: "包含季度物业费" },
+            { title: "电影票与娱乐", date: "11/22", category: "其他", icon: "📦", badgeBg: "bg-tertiary/10", amount: 200.00, note: "IMAX双人票" },
+            { title: "地铁月卡", date: "11/01", category: "交通", icon: "🚇", badgeBg: "bg-secondary/10", amount: 180.00, note: "月度通勤" }
+          ]
+        },
+        income: {
+          categories: [
+            { id: "salary", name: "工资薪金", icon: "💼", color: "#059669", bgClass: "bg-budget-normal", badgeBg: "bg-budget-normal/10", amount: 10500, percent: 88,
+              bills: [{ title: "11月税后工资", date: "11/10", amount: 10500.00, note: "基本工资 + 绩效" }]
+            },
+            { id: "invest", name: "理财收益", icon: "📈", color: "#D97706", bgClass: "bg-budget-warning", badgeBg: "bg-budget-warning/10", amount: 1500, percent: 12,
+              bills: [{ title: "指数基金止盈", date: "11/24", amount: 1500.00, note: "部分落袋为安" }]
+            }
+          ],
+          daily: [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 10500,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 1500, 0, 0, 0, 0, 0, 0
+          ],
+          top5: [
+            { title: "11月税后工资", date: "11/10", category: "工资薪金", icon: "💼", badgeBg: "bg-budget-normal/10", amount: 10500.00, note: "每月10日发放" },
+            { title: "指数基金止盈", date: "11/24", category: "理财收益", icon: "📈", badgeBg: "bg-budget-warning/10", amount: 1500.00, note: "沪深300定投收益" }
+          ]
+        }
+      },
+
+      "2026-10": {
+        days: 31,
+        overview: {
+          expense: 3450.00,
+          expenseChange: "↓5%",
+          expenseBadgeType: "good",
+          income: 11200.00,
+          incomeChange: "↑4%",
+          incomeBadgeType: "good",
+          balance: 7750.00,
+          savingsRate: "69.2%"
+        },
+        expense: {
+          categories: [
+            { id: "food", name: "餐饮", icon: "🍜", color: "#FF6B6B", bgClass: "bg-category-coral", badgeBg: "bg-category-coral/10", amount: 1380, percent: 40,
+              bills: [{ title: "国庆假期聚餐", date: "10/03", amount: 540.00, note: "假期朋友聚会" }, { title: "日常餐饮", date: "10/08 - 10/31", amount: 840.00, note: "日常三餐" }]
+            },
+            { id: "transport", name: "交通", icon: "🚇", color: "#515f74", bgClass: "bg-secondary", badgeBg: "bg-secondary/10", amount: 860, percent: 25,
+              bills: [{ title: "国庆高铁往返", date: "10/01", amount: 680.00, note: "假期出行车票" }, { title: "地铁月卡", date: "10/08", amount: 180.00, note: "通勤卡" }]
+            },
+            { id: "shopping", name: "购物", icon: "🛒", color: "#D97706", bgClass: "bg-budget-warning", badgeBg: "bg-budget-warning/10", amount: 690, percent: 20,
+              bills: [{ title: "秋装外套", date: "10/14", amount: 490.00, note: "换季衣物" }, { title: "书籍", date: "10/21", amount: 200.00, note: "技术书籍" }]
+            },
+            { id: "other", name: "其他", icon: "📦", color: "#9b3e3b", bgClass: "bg-tertiary", badgeBg: "bg-tertiary/10", amount: 520, percent: 15,
+              bills: [{ title: "景点门票与杂费", date: "10/04", amount: 520.00, note: "假期出游" }]
+            }
+          ],
+          daily: [
+            680, 120, 540, 260, 90, 80, 70, 180, 60, 75,
+            82, 65, 70, 490, 55, 68, 72, 80, 64, 70,
+            200, 58, 62, 74, 80, 66, 70, 75, 60, 68, 80
+          ],
+          top5: [
+            { title: "国庆高铁往返", date: "10/01", category: "交通", icon: "🚇", badgeBg: "bg-secondary/10", amount: 680.00, note: "12306购票" },
+            { title: "国庆假期聚餐", date: "10/03", category: "餐饮", icon: "🍜", badgeBg: "bg-category-coral/10", amount: 540.00, note: "老同学聚会" },
+            { title: "秋装外套", date: "10/14", category: "购物", icon: "🛒", badgeBg: "bg-budget-warning/10", amount: 490.00, note: "风衣外套" },
+            { title: "书籍", date: "10/21", category: "购物", icon: "🛒", badgeBg: "bg-budget-warning/10", amount: 200.00, note: "当当网购书" },
+            { title: "地铁月卡", date: "10/08", category: "交通", icon: "🚇", badgeBg: "bg-secondary/10", amount: 180.00, note: "10月通勤" }
+          ]
+        },
+        income: {
+          categories: [
+            { id: "salary", name: "工资薪金", icon: "💼", color: "#059669", bgClass: "bg-budget-normal", badgeBg: "bg-budget-normal/10", amount: 10500, percent: 94,
+              bills: [{ title: "10月税后工资", date: "10/10", amount: 10500.00, note: "基本工资 + 绩效" }]
+            },
+            { id: "invest", name: "理财收益", icon: "📈", color: "#D97706", bgClass: "bg-budget-warning", badgeBg: "bg-budget-warning/10", amount: 700, percent: 6,
+              bills: [{ title: "定期存款利息", date: "10/28", amount: 700.00, note: "季度结息" }]
+            }
+          ],
+          daily: [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 10500,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 700, 0, 0, 0
+          ],
+          top5: [
+            { title: "10月税后工资", date: "10/10", category: "工资薪金", icon: "💼", badgeBg: "bg-budget-normal/10", amount: 10500.00, note: "准时发放" },
+            { title: "定期存款利息", date: "10/28", category: "理财收益", icon: "📈", badgeBg: "bg-budget-warning/10", amount: 700.00, note: "银行自动结息" }
+          ]
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. State
+    // =========================================================================
+    let currentYear = 2026;
+    let currentMonth = 12;
+    let currentType = "expense"; // "expense" | "income"
+
+    // DOM Elements
+    const monthLabel = document.getElementById("currentMonthLabel");
+    const reportContent = document.getElementById("reportContent");
+    const emptyState = document.getElementById("emptyState");
+    const emptyStateTitle = document.getElementById("emptyStateTitle");
+    const tabExpense = document.getElementById("tabExpense");
+    const tabIncome = document.getElementById("tabIncome");
+
+    // =========================================================================
+    // 3. Render Functions
+    // =========================================================================
+    function formatMoney(num, decimals = 2) {
+      return "¥" + num.toLocaleString("zh-CN", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function renderReport() {
+      const key = `${currentYear}-${String(currentMonth).padStart(2, "0")}`;
+      monthLabel.textContent = `${currentYear}年${currentMonth}月`;
+
+      const monthData = REPORT_DATA[key];
+      if (!monthData) {
+        reportContent.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        emptyStateTitle.textContent = `${currentYear}年${currentMonth}月 暂无收支数据`;
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      reportContent.classList.remove("hidden");
+
+      const ov = monthData.overview;
+      const typeData = monthData[currentType];
+      const isExpense = currentType === "expense";
+
+      // 1) Overview Cards
+      document.getElementById("cardExpenseVal").textContent = formatMoney(ov.expense);
+      document.getElementById("cardExpenseBadge").textContent = ov.expenseChange;
+      document.getElementById("cardExpenseBadge").className = `inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-label-sm font-label-sm tabular-nums ${
+        ov.expenseBadgeType === "good" ? "bg-budget-normal/10 text-budget-normal" : "bg-budget-warning/10 text-budget-warning"
+      }`;
+      document.getElementById("cardExpenseSub").textContent = `较上月同期 ${ov.expenseChange}`;
+
+      document.getElementById("cardIncomeVal").textContent = formatMoney(ov.income);
+      document.getElementById("cardIncomeBadge").textContent = ov.incomeChange;
+      document.getElementById("cardIncomeSub").textContent = `较上月同期 ${ov.incomeChange}`;
+
+      document.getElementById("cardBalanceVal").textContent = formatMoney(ov.balance);
+      document.getElementById("cardBalanceSub").textContent = `储蓄率 ${ov.savingsRate}`;
+
+      const totalForType = isExpense ? ov.expense : ov.income;
+      const dailyAvg = totalForType / monthData.days;
+      document.getElementById("cardDailyLabel").textContent = isExpense ? "日均支出" : "日均收入";
+      document.getElementById("cardDailyVal").textContent = formatMoney(dailyAvg);
+      document.getElementById("cardDailySub").textContent = `按本月 ${monthData.days} 天计算`;
+
+      // 2) Donut Chart
+      const donutSvg = document.getElementById("donutSvg");
+      const donutContainer = document.getElementById("donutContainer");
+      const donutTooltip = document.getElementById("donutTooltip");
+      const radius = 76;
+      const circumference = 2 * Math.PI * radius; // 477.52
+      let circlesHtml = `<circle cx="100" cy="100" fill="none" r="${radius}" stroke="#eff4ff" stroke-width="22"></circle>`;
+      let offset = 0;
+
+      typeData.categories.forEach((cat, idx) => {
+        const segLen = (cat.percent / 100) * circumference;
+        circlesHtml += `<circle class="donut-segment cursor-pointer transition-all duration-150" data-cat-idx="${idx}" cx="100" cy="100" fill="none" r="${radius}" stroke="${cat.color}" stroke-dasharray="${segLen.toFixed(2)} ${circumference.toFixed(2)}" stroke-dashoffset="-${offset.toFixed(2)}" stroke-width="22"></circle>`;
+        offset += segLen;
+      });
+      donutSvg.innerHTML = circlesHtml;
+
+      donutSvg.querySelectorAll(".donut-segment").forEach((seg) => {
+        const cat = typeData.categories[Number(seg.dataset.catIdx)];
+        seg.addEventListener("mouseenter", () => {
+          seg.setAttribute("stroke-width", "26");
+          seg.style.filter = "brightness(1.06)";
+          donutTooltip.innerHTML = `
+            <span>${cat.icon} ${cat.name}</span>
+            <span class="font-semibold tabular-nums">${formatMoney(cat.amount)}</span>
+            <span class="text-inverse-on-surface/80 tabular-nums">${cat.percent}%</span>
+          `;
+          donutTooltip.classList.remove("opacity-0");
+          donutTooltip.classList.add("opacity-100");
+        });
+        seg.addEventListener("mousemove", (e) => {
+          const rect = donutContainer.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          donutTooltip.style.left = `${x}px`;
+          donutTooltip.style.top = `${y - 12}px`;
+          donutTooltip.style.transform = "translate(-50%, -100%)";
+        });
+        seg.addEventListener("mouseleave", () => {
+          seg.setAttribute("stroke-width", "22");
+          seg.style.filter = "";
+          donutTooltip.classList.remove("opacity-100");
+          donutTooltip.classList.add("opacity-0");
+        });
+      });
+
+      document.getElementById("donutCategoryCount").textContent = `${typeData.categories.length} 个分类`;
+      document.getElementById("donutCenterLabel").textContent = isExpense ? "支出合计" : "收入合计";
+      document.getElementById("donutCenterTotal").textContent = formatMoney(totalForType);
+
+      // 3) Category Ranking List
+      const rankingList = document.getElementById("categoryRankingList");
+      rankingList.innerHTML = "";
+      typeData.categories.forEach((cat) => {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "w-full text-left flex flex-col gap-1.5 p-2 -mx-2 rounded-lg hover:bg-surface-container-low/60 transition-colors cursor-pointer";
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-body-md font-body-md w-full">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full ${cat.bgClass} shrink-0"></span>
+              <span class="text-on-surface font-medium">${cat.icon} ${cat.name}</span>
+              <span class="text-label-md font-label-md text-on-surface-variant tabular-nums">${cat.percent}%</span>
+            </div>
+            <span class="text-on-surface font-semibold tabular-nums">${formatMoney(cat.amount)}</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+            <div class="h-full rounded-full ${cat.bgClass} transition-all duration-300" style="width: ${cat.percent}%;"></div>
+          </div>
+        `;
+        row.addEventListener("click", () => openCategoryModal(cat));
+        rankingList.appendChild(row);
+      });
+
+      // 4) Daily Trend Bar Chart
+      document.getElementById("trendTitle").textContent = isExpense ? "每日支出趋势" : "每日收入趋势";
+      document.getElementById("trendDateRange").textContent = `${currentYear}年${currentMonth}月1日 - ${monthData.days}日`;
+      document.getElementById("trendAvgLegend").textContent = `${isExpense ? "日均支出" : "日均收入"} ${formatMoney(dailyAvg)}`;
+      document.getElementById("trendAvgBadge").textContent = `日均 ${formatMoney(dailyAvg)}`;
+
+      const dailyVals = typeData.daily;
+      const maxVal = Math.max(...dailyVals, 1);
+      const avgBottomPct = Math.min(90, Math.max(8, Math.round((dailyAvg / maxVal) * 100)));
+      document.getElementById("trendAvgLine").style.bottom = `${avgBottomPct}%`;
+
+      const barsContainer = document.getElementById("dailyBarsContainer");
+      barsContainer.innerHTML = "";
+
+      dailyVals.forEach((val, idx) => {
+        const day = idx + 1;
+        const heightPct = val === 0 ? 3 : Math.max(8, Math.round((val / maxVal) * 100));
+        const isAboveAvg = val > dailyAvg;
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "group relative flex-1 h-full flex items-end justify-center cursor-pointer";
+
+        const bar = document.createElement("div");
+        bar.className = `w-full max-w-[14px] rounded-t-sm transition-colors duration-200 ${
+          val === 0
+            ? "bg-surface-container-low"
+            : isAboveAvg
+            ? "bg-budget-normal hover:bg-primary"
+            : "bg-primary-fixed-dim/70 hover:bg-budget-normal"
+        }`;
+        bar.style.height = `${heightPct}%`;
+
+        const tooltip = document.createElement("div");
+        tooltip.className = "opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm px-2 py-1 rounded whitespace-nowrap transition-opacity duration-150 tabular-nums z-30";
+        tooltip.textContent = `${String(currentMonth).padStart(2, "0")}/${String(day).padStart(2, "0")} ${formatMoney(val)}`;
+
+        wrapper.appendChild(tooltip);
+        wrapper.appendChild(bar);
+        wrapper.addEventListener("click", () => openDayModal(day, val));
+        barsContainer.appendChild(wrapper);
+      });
+
+      // Update X-axis last day label
+      const xAxis = document.getElementById("trendXAxis");
+      xAxis.lastElementChild.textContent = `${monthData.days}日`;
+
+      // 5) TOP 5 List
+      document.getElementById("top5Title").textContent = isExpense ? "TOP 5 支出" : "TOP 5 收入";
+      const top5List = document.getElementById("top5List");
+      top5List.innerHTML = "";
+      const sign = isExpense ? "-" : "+";
+      const amountColor = isExpense ? "text-on-surface" : "text-budget-normal";
+
+      typeData.top5.forEach((item, idx) => {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "w-full text-left flex items-center justify-between py-3.5 hover:bg-surface-container-low/50 px-2 -mx-2 rounded-lg transition-colors cursor-pointer";
+        row.innerHTML = `
+          <div class="flex items-center gap-3.5">
+            <span class="w-6 text-label-lg font-label-lg font-semibold text-on-surface-variant tabular-nums">${idx + 1}.</span>
+            <div class="w-9 h-9 rounded-lg ${item.badgeBg} flex items-center justify-center text-lg">${item.icon}</div>
+            <div class="flex flex-col">
+              <span class="text-body-md font-body-md font-medium text-on-surface">${item.title}</span>
+              <span class="text-label-md font-label-md text-on-surface-variant tabular-nums">${item.date} · ${item.category}</span>
+            </div>
+          </div>
+          <span class="text-title-md font-title-md font-semibold ${amountColor} tabular-nums">${sign}${formatMoney(item.amount)}</span>
+        `;
+        row.addEventListener("click", () => openBillModal(item, isExpense));
+        top5List.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // 4. Modals
+    // =========================================================================
+    const detailModal = document.getElementById("detailModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function showModal({ icon, title, subtitle, bodyHtml }) {
+      document.getElementById("modalIcon").textContent = icon;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalSubtitle").textContent = subtitle;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      detailModal.classList.remove("hidden");
+      detailModal.classList.add("flex");
+      detailModal.setAttribute("aria-hidden", "false");
+    }
+
+    function hideModal() {
+      detailModal.classList.add("hidden");
+      detailModal.classList.remove("flex");
+      detailModal.setAttribute("aria-hidden", "true");
+    }
+
+    closeModalBtn.addEventListener("click", hideModal);
+    detailModal.addEventListener("click", (e) => {
+      if (e.target === detailModal) hideModal();
+    });
+
+    function openCategoryModal(cat) {
+      const isExpense = currentType === "expense";
+      const sign = isExpense ? "-" : "+";
+      const billsHtml = cat.bills.map((b) => `
+        <div class="flex items-center justify-between py-3 border-b border-outline-variant/20 last:border-b-0">
+          <div class="flex flex-col">
+            <span class="text-body-md font-body-md font-medium text-on-surface">${b.title}</span>
+            <span class="text-label-md font-label-md text-on-surface-variant tabular-nums">${b.date} · ${b.note}</span>
+          </div>
+          <span class="text-title-md font-title-md font-semibold ${isExpense ? "text-on-surface" : "text-budget-normal"} tabular-nums">${sign}${formatMoney(b.amount)}</span>
+        </div>
+      `).join("");
+
+      showModal({
+        icon: cat.icon,
+        title: `${cat.name} · 分类明细`,
+        subtitle: `${currentYear}年${currentMonth}月 · 占比 ${cat.percent}%`,
+        bodyHtml: `
+          <div class="bg-surface-container-low rounded-xl p-4 mb-4 flex items-center justify-between">
+            <span class="text-body-sm font-body-sm text-on-surface-variant">该分类合计</span>
+            <span class="text-headline-md font-headline-md text-on-surface tabular-nums">${formatMoney(cat.amount)}</span>
+          </div>
+          <div class="flex flex-col">${billsHtml}</div>
+        `
+      });
+    }
+
+    function openDayModal(day, val) {
+      const isExpense = currentType === "expense";
+      const dateStr = `${currentYear}年${currentMonth}月${day}日`;
+      const bodyHtml = val === 0
+        ? `<div class="py-8 text-center text-body-md text-on-surface-variant">当日暂无${isExpense ? "支出" : "收入"}记录</div>`
+        : `
+          <div class="bg-surface-container-low rounded-xl p-4 mb-4 flex items-center justify-between">
+            <span class="text-body-sm font-body-sm text-on-surface-variant">当日${isExpense ? "支出" : "收入"}合计</span>
+            <span class="text-headline-md font-headline-md ${isExpense ? "text-on-surface" : "text-budget-normal"} tabular-nums">${formatMoney(val)}</span>
+          </div>
+          <div class="flex items-center justify-between py-3">
+            <div class="flex flex-col">
+              <span class="text-body-md font-body-md font-medium text-on-surface">${isExpense ? "日常消费汇总" : "当日入账"}</span>
+              <span class="text-label-md font-label-md text-on-surface-variant tabular-nums">${String(currentMonth).padStart(2, "0")}/${String(day).padStart(2, "0")}</span>
+            </div>
+            <span class="text-title-md font-title-md font-semibold tabular-nums">${isExpense ? "-" : "+"}${formatMoney(val)}</span>
+          </div>
+        `;
+
+      showModal({
+        icon: "📅",
+        title: "当日明细",
+        subtitle: dateStr,
+        bodyHtml
+      });
+    }
+
+    function openBillModal(item, isExpense) {
+      const sign = isExpense ? "-" : "+";
+      showModal({
+        icon: item.icon,
+        title: "账单详情",
+        subtitle: `${currentYear}年${item.date}`,
+        bodyHtml: `
+          <div class="flex flex-col items-center py-4 border-b border-outline-variant/20 mb-4">
+            <span class="text-body-md font-body-md text-on-surface-variant">${item.title}</span>
+            <span class="text-display-lg-mobile font-display-lg-mobile ${isExpense ? "text-on-surface" : "text-budget-normal"} tabular-nums mt-1">${sign}${formatMoney(item.amount)}</span>
+          </div>
+          <div class="flex flex-col gap-3 text-body-md font-body-md">
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-variant">分类</span>
+              <span class="text-on-surface font-medium">${item.icon} ${item.category}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-variant">日期</span>
+              <span class="text-on-surface tabular-nums">${currentYear}/${item.date}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-variant">备注</span>
+              <span class="text-on-surface">${item.note}</span>
+            </div>
+          </div>
+        `
+      });
+    }
+
+    // =========================================================================
+    // 5. Add Transaction Modal (记一笔)
+    // =========================================================================
+    const PRESET_CATEGORIES = {
+      expense: [
+        { id: "food", name: "餐饮", icon: "🍜", color: "#FF6B6B", bgClass: "bg-category-coral", badgeBg: "bg-category-coral/10" },
+        { id: "shopping", name: "购物", icon: "🛒", color: "#D97706", bgClass: "bg-budget-warning", badgeBg: "bg-budget-warning/10" },
+        { id: "transport", name: "交通", icon: "🚇", color: "#515f74", bgClass: "bg-secondary", badgeBg: "bg-secondary/10" },
+        { id: "housing", name: "居住", icon: "🏠", color: "#059669", bgClass: "bg-budget-normal", badgeBg: "bg-budget-normal/10" },
+        { id: "entertainment", name: "娱乐", icon: "🎮", color: "#8B5CF6", bgClass: "bg-primary", badgeBg: "bg-primary/10" },
+        { id: "medical", name: "医疗", icon: "💊", color: "#DC2626", bgClass: "bg-budget-over", badgeBg: "bg-budget-over/10" },
+        { id: "education", name: "教育", icon: "📚", color: "#0284C7", bgClass: "bg-secondary", badgeBg: "bg-secondary/10" },
+        { id: "gift", name: "人情", icon: "🎁", color: "#DB2777", bgClass: "bg-category-coral", badgeBg: "bg-category-coral/10" },
+        { id: "pet", name: "宠物", icon: "🐾", color: "#D97706", bgClass: "bg-budget-warning", badgeBg: "bg-budget-warning/10" },
+        { id: "other", name: "其他", icon: "➕", color: "#9b3e3b", bgClass: "bg-tertiary", badgeBg: "bg-tertiary/10" }
+      ],
+      income: [
+        { id: "salary", name: "工资薪金", icon: "💼", color: "#059669", bgClass: "bg-budget-normal", badgeBg: "bg-budget-normal/10" },
+        { id: "freelance", name: "兼职副业", icon: "💻", color: "#515f74", bgClass: "bg-secondary", badgeBg: "bg-secondary/10" },
+        { id: "invest", name: "理财收益", icon: "📈", color: "#D97706", bgClass: "bg-budget-warning", badgeBg: "bg-budget-warning/10" },
+        { id: "other_income", name: "其他收入", icon: "🧧", color: "#9b3e3b", bgClass: "bg-tertiary", badgeBg: "bg-tertiary/10" }
+      ]
+    };
+
+    const addTransactionModal = document.getElementById("addTransactionModal");
+    const addTransactionBtn = document.getElementById("addTransactionBtn");
+    const closeAddModalBtn = document.getElementById("closeAddModalBtn");
+    const saveAddModalBtn = document.getElementById("saveAddModalBtn");
+    const addTransactionForm = document.getElementById("addTransactionForm");
+    const addTypeExpense = document.getElementById("addTypeExpense");
+    const addTypeIncome = document.getElementById("addTypeIncome");
+    const addAmountInput = document.getElementById("addAmountInput");
+    const addCalcPreview = document.getElementById("addCalcPreview");
+    const addAmountError = document.getElementById("addAmountError");
+    const addCategoryGrid = document.getElementById("addCategoryGrid");
+    const addDateInput = document.getElementById("addDateInput");
+    const addDateDisplay = document.getElementById("addDateDisplay");
+    const addPaymentSelect = document.getElementById("addPaymentSelect");
+    const addPaymentDisplay = document.getElementById("addPaymentDisplay");
+    const addNoteInput = document.getElementById("addNoteInput");
+
+    let addType = "expense";
+    let selectedCategoryId = PRESET_CATEGORIES.expense[0].id;
+
+    function evaluateAmountExpression(rawStr) {
+      const cleaned = (rawStr || "").replace(/[^0-9+\-.]/g, "");
+      if (!cleaned) return 0;
+      const tokens = cleaned.match(/[+\-]?[0-9.]+/g);
+      if (!tokens) return 0;
+      const sum = tokens.reduce((acc, t) => acc + parseFloat(t || 0), 0);
+      return isNaN(sum) ? 0 : Math.round(sum * 100) / 100;
+    }
+
+    function updateCalcPreview() {
+      const raw = addAmountInput.value.replace(/[^0-9+\-.]/g, "");
+      if (raw !== addAmountInput.value) {
+        addAmountInput.value = raw;
+      }
+      const sum = evaluateAmountExpression(raw);
+      addCalcPreview.textContent = "= ¥ " + sum.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (sum > 0) {
+        addAmountError.classList.add("hidden");
+      }
+    }
+
+    function updateDateDisplay() {
+      const val = addDateInput.value;
+      if (!val) return;
+      const [y, m, d] = val.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      const weekdays = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+      addDateDisplay.textContent = `${m}月${d}日 ${weekdays[dt.getDay()]}`;
+    }
+
+    function renderAddCategories() {
+      const cats = PRESET_CATEGORIES[addType];
+      if (!cats.some((c) => c.id === selectedCategoryId)) {
+        selectedCategoryId = cats[0].id;
+      }
+      addCategoryGrid.innerHTML = "";
+      cats.forEach((cat) => {
+        const isSelected = cat.id === selectedCategoryId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `category-btn group flex flex-col items-center justify-center gap-1.5 py-2.5 px-1 rounded-xl border transition-all duration-150 cursor-pointer ${
+          isSelected
+            ? "border-primary bg-primary/10 text-primary active"
+            : "border-outline-variant/30 bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+        }`;
+        btn.innerHTML = `
+          <span class="text-[22px] leading-none">${cat.icon}</span>
+          <span class="font-label-md text-label-md ${isSelected ? "font-semibold" : ""}">${cat.name}</span>
+        `;
+        btn.addEventListener("click", () => {
+          selectedCategoryId = cat.id;
+          renderAddCategories();
+        });
+        addCategoryGrid.appendChild(btn);
+      });
+    }
+
+    function setAddType(type) {
+      addType = type;
+      const isExp = type === "expense";
+      addTypeExpense.setAttribute("aria-selected", isExp ? "true" : "false");
+      addTypeExpense.className = isExp
+        ? "px-5 py-1.5 rounded-md font-label-lg text-label-lg bg-surface-container-lowest text-on-surface shadow-sm transition-all duration-200"
+        : "px-5 py-1.5 rounded-md font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200";
+      addTypeIncome.setAttribute("aria-selected", !isExp ? "true" : "false");
+      addTypeIncome.className = !isExp
+        ? "px-5 py-1.5 rounded-md font-label-lg text-label-lg bg-surface-container-lowest text-on-surface shadow-sm transition-all duration-200"
+        : "px-5 py-1.5 rounded-md font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200";
+      selectedCategoryId = PRESET_CATEGORIES[type][0].id;
+      renderAddCategories();
+    }
+
+    function openAddModal() {
+      setAddType(currentType);
+      addAmountInput.value = "";
+      updateCalcPreview();
+      addAmountError.classList.add("hidden");
+      addNoteInput.value = "";
+      addPaymentSelect.value = "微信支付";
+      addPaymentDisplay.textContent = "微信支付";
+      const defaultDay = String(Math.min(30, new Date(currentYear, currentMonth, 0).getDate())).padStart(2, "0");
+      addDateInput.value = `${currentYear}-${String(currentMonth).padStart(2, "0")}-${defaultDay}`;
+      updateDateDisplay();
+      addTransactionModal.classList.remove("hidden");
+      addTransactionModal.classList.add("flex");
+      addTransactionModal.setAttribute("aria-hidden", "false");
+      setTimeout(() => addAmountInput.focus(), 50);
+    }
+
+    function closeAddModal() {
+      addTransactionModal.classList.add("hidden");
+      addTransactionModal.classList.remove("flex");
+      addTransactionModal.setAttribute("aria-hidden", "true");
+    }
+
+    addTransactionBtn.addEventListener("click", openAddModal);
+    closeAddModalBtn.addEventListener("click", closeAddModal);
+    addTransactionModal.addEventListener("click", (e) => {
+      if (e.target === addTransactionModal) closeAddModal();
+    });
+
+    addTypeExpense.addEventListener("click", () => setAddType("expense"));
+    addTypeIncome.addEventListener("click", () => setAddType("income"));
+
+    addAmountInput.addEventListener("input", updateCalcPreview);
+    addDateInput.addEventListener("change", updateDateDisplay);
+    addPaymentSelect.addEventListener("change", () => {
+      addPaymentDisplay.textContent = addPaymentSelect.value;
+    });
+
+    document.querySelectorAll("#addTransactionModal .note-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        addNoteInput.value = chip.textContent.trim();
+        addNoteInput.focus();
+      });
+    });
+
+    function handleSaveTransaction() {
+      const amount = evaluateAmountExpression(addAmountInput.value);
+      if (isNaN(amount) || amount <= 0) {
+        addAmountError.classList.remove("hidden");
+        addAmountInput.focus();
+        return;
+      }
+      const dateVal = addDateInput.value || `${currentYear}-${String(currentMonth).padStart(2, "0")}-01`;
+      const [yStr, mStr, dStr] = dateVal.split("-");
+      const year = parseInt(yStr, 10);
+      const month = parseInt(mStr, 10);
+      const day = parseInt(dStr, 10);
+      const monthKey = `${year}-${String(month).padStart(2, "0")}`;
+      const daysInMonth = new Date(year, month, 0).getDate();
+
+      if (!REPORT_DATA[monthKey]) {
+        REPORT_DATA[monthKey] = {
+          days: daysInMonth,
+          overview: {
+            expense: 0,
+            expenseChange: "↓0%",
+            expenseBadgeType: "good",
+            income: 0,
+            incomeChange: "↑0%",
+            incomeBadgeType: "neutral",
+            balance: 0,
+            savingsRate: "0.0%"
+          },
+          expense: {
+            categories: [],
+            daily: Array(daysInMonth).fill(0),
+            top5: []
+          },
+          income: {
+            categories: [],
+            daily: Array(daysInMonth).fill(0),
+            top5: []
+          }
+        };
+      }
+
+      const monthData = REPORT_DATA[monthKey];
+      const typeData = monthData[addType];
+      const presetCat = PRESET_CATEGORIES[addType].find((c) => c.id === selectedCategoryId) || PRESET_CATEGORIES[addType][0];
+      const payment = addPaymentSelect.value;
+      const noteText = addNoteInput.value.trim();
+      const dateLabel = `${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")}`;
+      const billTitle = noteText || presetCat.name;
+      const billNote = noteText ? `${noteText} · ${payment}` : payment;
+
+      // Update daily array
+      if (day >= 1 && day <= monthData.days) {
+        typeData.daily[day - 1] = Math.round((typeData.daily[day - 1] + amount) * 100) / 100;
+      }
+
+      // Update category
+      let catObj = typeData.categories.find((c) => c.id === presetCat.id || c.name === presetCat.name);
+      if (!catObj) {
+        catObj = {
+          id: presetCat.id,
+          name: presetCat.name,
+          icon: presetCat.icon,
+          color: presetCat.color,
+          bgClass: presetCat.bgClass,
+          badgeBg: presetCat.badgeBg,
+          amount: 0,
+          percent: 0,
+          bills: []
+        };
+        typeData.categories.push(catObj);
+      }
+      catObj.amount = Math.round((catObj.amount + amount) * 100) / 100;
+      catObj.bills.unshift({
+        title: billTitle,
+        date: dateLabel,
+        amount: amount,
+        note: billNote
+      });
+
+      // Recalculate category percentages & sort descending
+      const totalCatAmount = typeData.categories.reduce((sum, c) => sum + c.amount, 0);
+      typeData.categories.sort((a, b) => b.amount - a.amount);
+      typeData.categories.forEach((c) => {
+        c.percent = totalCatAmount > 0 ? Math.round((c.amount / totalCatAmount) * 100) : 0;
+      });
+
+      // Update TOP 5
+      typeData.top5.push({
+        title: billTitle,
+        date: dateLabel,
+        category: presetCat.name,
+        icon: presetCat.icon,
+        badgeBg: presetCat.badgeBg,
+        amount: amount,
+        note: billNote
+      });
+      typeData.top5.sort((a, b) => b.amount - a.amount);
+      typeData.top5 = typeData.top5.slice(0, 5);
+
+      // Update overview
+      if (addType === "expense") {
+        monthData.overview.expense = Math.round((monthData.overview.expense + amount) * 100) / 100;
+      } else {
+        monthData.overview.income = Math.round((monthData.overview.income + amount) * 100) / 100;
+      }
+      monthData.overview.balance = Math.round((monthData.overview.income - monthData.overview.expense) * 100) / 100;
+      monthData.overview.savingsRate = monthData.overview.income > 0
+        ? ((monthData.overview.balance / monthData.overview.income) * 100).toFixed(1) + "%"
+        : "0.0%";
+
+      addAmountInput.value = "";
+      addNoteInput.value = "";
+      closeAddModal();
+      currentYear = year;
+      currentMonth = month;
+      if (addType === "expense") {
+        setActiveTab(tabExpense, tabIncome, "expense");
+      } else {
+        setActiveTab(tabIncome, tabExpense, "income");
+      }
+    }
+
+    saveAddModalBtn.addEventListener("click", handleSaveTransaction);
+    addTransactionForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleSaveTransaction();
+    });
+
+    // =========================================================================
+    // 6. Event Listeners
+    // =========================================================================
+    function setActiveTab(activeBtn, inactiveBtn, type) {
+      currentType = type;
+      activeBtn.setAttribute("aria-selected", "true");
+      activeBtn.className = "px-5 h-9 rounded-lg text-label-lg font-label-lg bg-surface-container-lowest text-on-surface font-semibold transition-all duration-200";
+      inactiveBtn.setAttribute("aria-selected", "false");
+      inactiveBtn.className = "px-5 h-9 rounded-lg text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200";
+      renderReport();
+    }
+
+    tabExpense.addEventListener("click", () => setActiveTab(tabExpense, tabIncome, "expense"));
+    tabIncome.addEventListener("click", () => setActiveTab(tabIncome, tabExpense, "income"));
+
+    document.getElementById("prevMonthBtn").addEventListener("click", () => {
+      currentMonth -= 1;
+      if (currentMonth < 1) { currentMonth = 12; currentYear -= 1; }
+      renderReport();
+    });
+
+    document.getElementById("nextMonthBtn").addEventListener("click", () => {
+      currentMonth += 1;
+      if (currentMonth > 12) { currentMonth = 1; currentYear += 1; }
+      renderReport();
+    });
+
+    document.getElementById("backToDecBtn").addEventListener("click", () => {
+      currentYear = 2026;
+      currentMonth = 12;
+      renderReport();
+    });
+
+    // Initial Render
+    renderReport();
+  </script>
+</body></html>

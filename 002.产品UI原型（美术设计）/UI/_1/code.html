@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>找回密码 - 简账</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#f8f9ff",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#0b1c30",
+            "on-primary-fixed": "#002114",
+            "secondary-container": "#d5e3fc",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#3a485b",
+            "inverse-primary": "#68dba9",
+            "surface-container-low": "#eff4ff",
+            "tertiary-fixed-dim": "#ffb3ae",
+            "on-background": "#0b1c30",
+            "on-secondary-fixed": "#0d1c2e",
+            "on-primary-container": "#f5fff7",
+            "primary-container": "#00855d",
+            "on-primary-fixed-variant": "#005137",
+            "secondary-fixed-dim": "#b9c7df",
+            "on-secondary": "#ffffff",
+            "surface-container-high": "#dce9ff",
+            "outline": "#6d7a72",
+            "secondary": "#515f74",
+            "surface-dim": "#cbdbf5",
+            "surface-container-highest": "#d3e4fe",
+            "tertiary-fixed": "#ffdad7",
+            "tertiary-container": "#ba5551",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#d3e4fe",
+            "on-secondary-container": "#57657a",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#410004",
+            "on-error": "#ffffff",
+            "primary": "#006948",
+            "on-tertiary-fixed-variant": "#7f2928",
+            "inverse-on-surface": "#eaf1ff",
+            "on-surface-variant": "#3d4a42",
+            "budget-warning": "#D97706",
+            "primary-fixed-dim": "#68dba9",
+            "category-coral": "#FF6B6B",
+            "surface": "#f8f9ff",
+            "surface-bright": "#f8f9ff",
+            "on-error-container": "#93000a",
+            "tertiary": "#9b3e3b",
+            "surface-tint": "#006c4a",
+            "outline-variant": "#bccac0",
+            "on-tertiary-container": "#fffbff",
+            "inverse-surface": "#213145",
+            "surface-container": "#e5eeff",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#85f8c4",
+            "budget-normal": "#059669",
+            "secondary-fixed": "#d5e3fc",
+            "budget-over": "#DC2626"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "title-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "display-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["15px", { "lineHeight": "22px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center px-margin py-space-xl antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<main class="w-full max-w-[440px] flex flex-col items-center">
+<!-- Brand Header -->
+<header class="flex flex-col items-center text-center mb-space-xl">
+<div class="w-12 h-12 rounded-xl bg-budget-normal text-on-primary flex items-center justify-center shadow-sm mb-space-md">
+<span class="font-headline-lg text-headline-lg font-bold tracking-tight">简</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">简账</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">个人日常记账 · 打开即记、数据在自己手里</p>
+</header>
+<!-- Forgot Password Card -->
+<section class="w-full bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-space-xl shadow-[0_12px_32px_-4px_rgba(15,23,42,0.06)]">
+<div class="mb-space-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface">找回密码</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">输入您的注册账号或邮箱，重置登录密码</p>
+</div>
+<form class="space-y-space-md" id="resetForm" novalidate="">
+<!-- Account / Phone / Email -->
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="account">账号 / 手机号 / 邮箱</label>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-lowest border border-outline-variant/80 font-body-md text-body-md text-on-surface placeholder:text-outline/70 focus:outline-none focus:border-budget-normal focus:ring-2 focus:ring-budget-normal/15 transition-all duration-200" id="account" name="account" placeholder="请输入注册时的账号、手机号或邮箱" required="" type="text"/>
+</div>
+<!-- Verification Code -->
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="code">验证码</label>
+<div class="flex items-center gap-space-sm">
+<input class="flex-1 h-11 px-3.5 rounded-lg bg-surface-container-lowest border border-outline-variant/80 font-body-md text-body-md text-on-surface placeholder:text-outline/70 tabular-nums focus:outline-none focus:border-budget-normal focus:ring-2 focus:ring-budget-normal/15 transition-all duration-200" id="code" inputmode="numeric" maxlength="6" name="code" placeholder="请输入 6 位验证码" required="" type="text"/>
+<button class="h-11 px-4 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary font-label-lg text-label-lg whitespace-nowrap border border-outline-variant/40 transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed" id="sendCodeBtn" type="button">
+              获取验证码
+            </button>
+</div>
+</div>
+<!-- New Password -->
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="newPassword">设置新密码</label>
+<div class="relative">
+<input class="w-full h-11 pl-3.5 pr-11 rounded-lg bg-surface-container-lowest border border-outline-variant/80 font-body-md text-body-md text-on-surface placeholder:text-outline/70 focus:outline-none focus:border-budget-normal focus:ring-2 focus:ring-budget-normal/15 transition-all duration-200" id="newPassword" minlength="6" name="newPassword" placeholder="请设置新密码（至少 6 位）" required="" type="password"/>
+<button aria-label="切换密码可见性" class="absolute right-0 top-0 h-11 w-11 flex items-center justify-center text-outline hover:text-on-surface transition-colors duration-200" data-toggle-password="newPassword" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Confirm New Password -->
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="confirmPassword">确认新密码</label>
+<div class="relative">
+<input class="w-full h-11 pl-3.5 pr-11 rounded-lg bg-surface-container-lowest border border-outline-variant/80 font-body-md text-body-md text-on-surface placeholder:text-outline/70 focus:outline-none focus:border-budget-normal focus:ring-2 focus:ring-budget-normal/15 transition-all duration-200" id="confirmPassword" minlength="6" name="confirmPassword" placeholder="请再次输入新密码" required="" type="password"/>
+<button aria-label="切换密码可见性" class="absolute right-0 top-0 h-11 w-11 flex items-center justify-center text-outline hover:text-on-surface transition-colors duration-200" data-toggle-password="confirmPassword" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Feedback Message -->
+<div class="hidden rounded-lg px-3.5 py-2.5 font-body-sm text-body-sm" id="formMessage"></div>
+<!-- Submit Button -->
+<div class="pt-space-xs">
+<button class="w-full h-11 rounded-lg bg-budget-normal hover:bg-primary text-on-primary font-label-lg text-label-lg font-semibold transition-all duration-200 active:scale-[0.99]" type="submit">
+            重置密码
+          </button>
+</div>
+</form>
+<!-- Divider & Back to Login -->
+<div class="mt-space-lg pt-space-lg border-t border-outline-variant/30 text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          想起密码了？<a class="text-budget-normal hover:text-primary font-medium ml-1 transition-colors duration-200" href="#">返回登录</a>
+</p>
+</div>
+</section>
+<!-- Footer Security Note -->
+<footer class="mt-space-lg flex items-center justify-center gap-1.5 text-on-surface-variant/80">
+<span class="material-symbols-outlined text-[15px]">lock</span>
+<span class="font-label-md text-label-md">本地数据已加密 · 零广告零打扰</span>
+</footer>
+</main>
+<script>
+    // Toggle password visibility
+    document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-toggle-password');
+        const input = document.getElementById(targetId);
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.textContent = 'visibility';
+        } else {
+          input.type = 'password';
+          icon.textContent = 'visibility_off';
+        }
+      });
+    });
+
+    // Verification code countdown
+    const sendCodeBtn = document.getElementById('sendCodeBtn');
+    let countdownTimer = null;
+
+    sendCodeBtn.addEventListener('click', () => {
+      const accountInput = document.getElementById('account').value.trim();
+      const formMessage = document.getElementById('formMessage');
+
+      if (!accountInput) {
+        formMessage.textContent = '请先输入注册时的账号、手机号或邮箱';
+        formMessage.className = 'rounded-lg px-3.5 py-2.5 font-body-sm text-body-sm bg-error-container text-on-error-container';
+        formMessage.classList.remove('hidden');
+        document.getElementById('account').focus();
+        return;
+      }
+
+      formMessage.classList.add('hidden');
+      let seconds = 60;
+      sendCodeBtn.disabled = true;
+      sendCodeBtn.textContent = `${seconds}s 后重发`;
+
+      countdownTimer = setInterval(() => {
+        seconds -= 1;
+        if (seconds <= 0) {
+          clearInterval(countdownTimer);
+          sendCodeBtn.disabled = false;
+          sendCodeBtn.textContent = '获取验证码';
+        } else {
+          sendCodeBtn.textContent = `${seconds}s 后重发`;
+        }
+      }, 1000);
+    });
+
+    // Form submission validation
+    const resetForm = document.getElementById('resetForm');
+    resetForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const account = document.getElementById('account').value.trim();
+      const code = document.getElementById('code').value.trim();
+      const newPassword = document.getElementById('newPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const formMessage = document.getElementById('formMessage');
+
+      if (!account || !code || !newPassword || !confirmPassword) {
+        formMessage.textContent = '请完整填写所有必填信息';
+        formMessage.className = 'rounded-lg px-3.5 py-2.5 font-body-sm text-body-sm bg-error-container text-on-error-container';
+        formMessage.classList.remove('hidden');
+        return;
+      }
+
+      if (newPassword.length < 6) {
+        formMessage.textContent = '新密码长度不能少于 6 位';
+        formMessage.className = 'rounded-lg px-3.5 py-2.5 font-body-sm text-body-sm bg-error-container text-on-error-container';
+        formMessage.classList.remove('hidden');
+        return;
+      }
+
+      if (newPassword !== confirmPassword) {
+        formMessage.textContent = '两次输入的新密码不一致，请重新核对';
+        formMessage.className = 'rounded-lg px-3.5 py-2.5 font-body-sm text-body-sm bg-error-container text-on-error-container';
+        formMessage.classList.remove('hidden');
+        return;
+      }
+
+      formMessage.textContent = '密码重置成功，正在为您跳转至登录页…';
+      formMessage.className = 'rounded-lg px-3.5 py-2.5 font-body-sm text-body-sm bg-primary-fixed/40 text-on-primary-fixed-variant';
+      formMessage.classList.remove('hidden');
+    });
+  </script>
+</body></html>

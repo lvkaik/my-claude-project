@@ -1,0 +1,470 @@
+/*
+ * 记账抽屉（PRD §6.1）
+ * 目标是「一屏内完成、3 次点击、10 秒搞定」，所以这里的尺寸都是压着 375×667 调的：
+ * 键盘固定在底部，中部字段尽量紧凑，只有在系统键盘弹出（写备注）时才允许滚动。
+ */
+
+.record {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 记账抽屉的版式：键盘固定在底部（footer），只有上面的字段区可滚动。
+   尺寸是压着 375×667 调的——首屏不出现滚动条（PRD FR-01.13）。 */
+.record-sheet {
+  padding-bottom: 0;
+  max-height: 100dvh;
+}
+
+.record-sheet .sheet__grabber {
+  height: 12px;
+}
+
+.record-sheet .sheet__header {
+  padding: 0 4px 4px 14px;
+}
+
+.record-sheet .sheet__title {
+  font-size: 16px;
+}
+
+.record-sheet .sheet__body {
+  padding-bottom: 6px;
+}
+
+.record-sheet .sheet__footer {
+  padding: 0;
+  border-top: 0;
+}
+
+.record-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 12px 0;
+}
+
+/* ── 金额 ─────────────────────────────────────────── */
+
+.record-amount {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.record-amount__side {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 7px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.record-amount__main {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  max-width: 100%;
+  color: var(--ink);
+}
+
+.record-amount__symbol {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--ink-3);
+}
+
+.record-amount__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record-amount__value--long {
+  font-size: 26px;
+}
+
+.record-amount__value--longer {
+  font-size: 20px;
+}
+
+.record-amount__value--empty {
+  color: var(--line-strong);
+}
+
+.record-amount__result {
+  display: inline-block;
+}
+
+.record-amount__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--status-critical-text);
+  font-weight: 500;
+}
+
+.record-amount__hint svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ── 分类宫格 ─────────────────────────────────────── */
+
+.record-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink-3);
+}
+
+.record-cats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.record-cats--scroll {
+  grid-template-columns: none;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 25px) / 6);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.record-cats--scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 46px;
+  padding: 4px 2px 2px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  color: var(--ink-2);
+  transition:
+    background-color 120ms linear,
+    border-color 120ms linear;
+}
+
+.cat-cell__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--cat-color, var(--line-strong)) 15%, var(--surface));
+  font-size: 16px;
+  line-height: 1;
+}
+
+.cat-cell__name {
+  max-width: 100%;
+  font-size: 11px;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cat-cell:hover {
+  background: var(--surface-2);
+}
+
+.cat-cell[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--accent-soft-ink);
+  font-weight: 600;
+}
+
+/* 最近使用：排在最前并高亮（PRD FR-01.7） */
+.cat-cell.is-recent .cat-cell__icon {
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* 编辑旧账单时，它的分类可能已停用：显示但置灰 */
+.cat-cell--archived .cat-cell__icon {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.record-cats__empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* ── 日期 / 支付方式 / 备注 ─────────────────────────── */
+
+.record-meta {
+  display: grid;
+  /* 日期那一格要放下「今天 12月30日 周三」，比支付方式宽一些 */
+  grid-template-columns: 1.3fr 1fr;
+  gap: 8px;
+}
+
+.record-pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+  font-size: 14px;
+  color: var(--ink);
+  text-align: left;
+  overflow: hidden;
+}
+
+.record-pick__icon {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-3);
+}
+
+.record-pick__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record-pick__chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--ink-3);
+}
+
+/* 原生日期选择器铺在整行上，视觉上只看到我们自己的样式 */
+.record-pick__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.record-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+}
+
+.record-note__icon {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-3);
+}
+
+.record-note input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  outline: none;
+}
+
+.record-note input::placeholder {
+  color: var(--ink-3);
+}
+
+.record-notes {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.record-notes::-webkit-scrollbar {
+  display: none;
+}
+
+.record-notes__item {
+  flex: none;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-size: 13px;
+  color: var(--ink-2);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--status-critical-soft);
+  color: var(--status-critical-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.record-error svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── 保存 + 数字键盘 ──────────────────────────────── */
+
+.record-save {
+  min-height: 46px;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  padding: 6px 12px calc(8px + var(--safe-b));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.keypad__key {
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition:
+    background-color 90ms linear,
+    transform 90ms var(--ease);
+}
+
+.keypad__key:active {
+  background: color-mix(in srgb, var(--paper-2) 70%, var(--ink));
+  transform: scale(0.96);
+}
+
+.keypad__key--op {
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+  font-size: 22px;
+}
+
+.keypad__key--fn {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.keypad__key svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (min-width: 768px) {
+  .record-amount__value {
+    font-size: 40px;
+  }
+
+  .keypad {
+    padding: 10px 24px 18px;
+  }
+
+  .keypad__key {
+    min-height: 48px;
+  }
+}
+
+/* 支付方式选择 */
+.method-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.method-picker__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-size: 15px;
+  text-align: left;
+}
+
+.method-picker__item[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent-soft-ink);
+  font-weight: 600;
+}
+
+/* 矮屏（如 320×568）：只压缩间距，不压缩点击热区 */
+@media (max-height: 640px) {
+  .record {
+    gap: 6px;
+  }
+
+  .record-sheet .sheet__grabber {
+    display: none;
+  }
+
+  .record-section-label {
+    display: none;
+  }
+
+  .record-amount__value {
+    font-size: 30px;
+  }
+
+  .record-save {
+    min-height: 44px;
+  }
+}

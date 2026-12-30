@@ -1,0 +1,165 @@
+/* ==========================================================================
+   预算页专属样式
+   ========================================================================== */
+
+.budget-period {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-full);
+  background-color: rgb(var(--color-surface-container-low));
+  font-size: 13px;
+  line-height: 18px;
+  color: rgb(var(--color-on-surface-variant));
+}
+.budget-period__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: rgb(var(--color-budget-normal));
+}
+
+/* ---------------------------------------------------------------- 总预算卡片 */
+.budget-total__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.budget-total__amount {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--color-on-surface));
+}
+.budget-total__progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.budget-total__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid rgb(var(--color-outline-variant) / 0.2);
+  font-size: 14px;
+  line-height: 20px;
+  color: rgb(var(--color-on-surface-variant));
+}
+.budget-daily {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius);
+  background-color: rgb(var(--color-primary-fixed) / 0.4);
+  color: rgb(var(--color-on-primary-fixed));
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.budget-daily--over {
+  background-color: rgb(var(--color-budget-over) / 0.1);
+  color: rgb(var(--color-budget-over));
+}
+
+/* ---------------------------------------------------------------- 分类预算 */
+.budget-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.budget-item__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: 0.75rem;
+}
+.budget-item__name {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+.budget-item__title {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: rgb(var(--color-on-surface));
+}
+.budget-item__figures {
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--color-on-surface-variant));
+}
+.budget-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  flex: none;
+}
+.budget-item__rate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: 0.375rem;
+}
+.budget-item__rate-value {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.budget-item__over {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius);
+  background-color: rgb(var(--color-budget-over) / 0.1);
+  color: rgb(var(--color-budget-over));
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-state-normal { color: rgb(var(--color-budget-normal)); }
+.text-state-warning { color: rgb(var(--color-budget-warning)); }
+.text-state-over { color: rgb(var(--color-budget-over)); }
+
+@media (max-width: 767.98px) {
+  .budget-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .budget-total__amount {
+    font-size: 28px;
+    line-height: 36px;
+  }
+}

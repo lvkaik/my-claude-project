@@ -1,0 +1,113 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## 仓库构成
+
+四个顶层目录，角色完全不同，**不要把它们当成同一套代码**：
+
+| 目录 | 是什么 |
+| --- | --- |
+| `001.产品PRD（产品经理）/` | 需求规格，**唯一的规格来源**。`个人记账产品PRD-v1.0.md` |
+| `002.产品UI原型（美术设计）/` | Stitch 生成的原始原型（9 个页面）。**已过期**，见下方「002 是历史快照」 |
+| `003.前端代码（前端工程师）/frontend/` | **当前在维护的前端实现**。所有开发工作发生在这里 |
+| `TMP.可删除/` | 一套**独立的、完整的** React + Vite + TS 实现（IndexedDB、PWA、87 个单测），视觉是另一套「纸张账本」风格。标记为可删除，**不要与 003 混用或互相引用** |
+
+仓库不是 git 仓库。
+
+### 002 是历史快照
+
+`002.产品UI原型（美术设计）/UI/_4/code.html` ~ `_9/code.html` 与 `003/frontend/legacy/stitch-v1/4.html` ~ `9.html` **逐字节相同**。002 是设计侧的原始产出，003 是它的重构版。改 UI 只改 003，不要试图同步 002。
+
+### legacy 不参与导航
+
+`003/frontend/legacy/` 里的文件不被任何页面引用，其中 `login.html` / `register.html` / `forgot-password.html` 与 PRD §4.2「不做账号体系」冲突才被归档。整个目录可删，不要在新代码里链接它。
+
+## 命令
+
+`003/frontend/` **没有构建、没有测试、没有 lint、没有 `package.json`**。不要去找 `npm run build`。
+
+```bash
+cd "003.前端代码（前端工程师）/frontend"
+
+# 本地服务（必须走 HTTP；file:// 下 Tailwind CDN 偶尔加载失败）
+python3 -m http.server 4173 --bind 127.0.0.1
+# → http://127.0.0.1:4173/
+
+# 数据自检：分类合计必须等于月度合计
+node -e '
+global.window={};
+["core/money","core/date","core/stats","core/routes","data/mock"]
+  .forEach(f=>require("./assets/js/"+f+".js"));
+const {money,stats,mock}=window.JZ;
+for (const p of ["2026-10","2026-11","2026-12"]) {
+  const tx=stats.inPeriod(mock.transactions,p), s=stats.summary(tx);
+  const cat=money.sum(stats.byCategory(tx,mock.categoryMap,{type:"expense"}).entries,e=>e.amount);
+  console.log(p, money.format(s.expense), cat===s.expense?"OK":"MISMATCH");
+}'
+```
+
+改 `data/mock.js` 后**必须跑一次数据自检**——原型阶段没有测试替你兜底，分类合计和月度合计对不上是最容易犯的错。
+
+### 验证改动的办法
+
+没有测试框架，验证靠无头 Chrome 读渲染后的 DOM：
+
+```bash
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+"$CHROME" --headless=new --disable-gpu --virtual-time-budget=8000 \
+  --window-size=1440,1000 --dump-dom "http://127.0.0.1:4173/pages/home.html"
+```
+
+交互（抽屉、筛选、预算弹窗）无法用 `--dump-dom` 测，需要把页面塞进同源 iframe 里用脚本驱动，再 dump 外层页面的结果。窄屏截图不要直接用 `--window-size=390`，headless 窗口有最小宽度会截出假溢出——用 iframe 固定宽度再截。
+
+## 架构
+
+`003/frontend/` 是**无构建静态多页站点**。分层严格单向依赖：
+
+```
+pages/*.html          骨架 + 页面身份（<body data-page="home">）
+   └─ assets/js/pages/*.js    页面逻辑：读 store → 调 core → 渲染
+        ├─ assets/js/ui/*.js       界面基础设施（导航/浮层/抽屉/主题/下载）
+        ├─ assets/js/data/*.js     store（会话内状态）→ mock（静态数据源）
+        └─ assets/js/core/*.js     纯函数领域层（money/date/stats/routes），不碰 DOM
+```
+
+### 三条不可违反的约定
+
+1. **令牌是唯一真源**。颜色、圆角、间距、字号只在 `assets/css/tokens.css` 定义；`tailwind-config.js` 和业务 CSS 只是消费它。深色模式靠切换 `<html data-theme="dark">` 整体换肤——**页面里不应出现任何 `dark:` 工具类**。
+2. **导航只写一次**。`core/routes.js` 是路由表，侧边栏、底部 Tab、页面内跳转都从它生成；页面只声明 `data-page`。新增页面只改这一个文件。
+3. **口径只算一次**。明细、报表、预算共用 `core/stats.js` 的同一套聚合。任何月度数字都现算，不写死——这正是重构前「首页说 3,286、报表说 3,482」要根治的问题。
+
+### 为什么是经典脚本而不是 ES Modules
+
+`file://` 下 Chrome 会用 CORS 策略拦掉 `<script type="module">`，双击打开就白屏。所以全部用经典脚本 + `window.JZ` 命名空间，**依赖顺序即 `<script>` 顺序**，改 HTML 时不能打乱顺序。新增模块要挂到 `JZ` 上（`(function (JZ) { ... })(window.JZ = window.JZ || {})`）。
+
+### 金额
+
+全链路整数「分」，展示才格式化（PRD §7 / FR-09.12）。`core/money.js` 是唯一入口：`decimalToCents` / `evaluate` / `sum` / `format` / `percent`。求值直接在字符串上做整数运算，`0.1+0.2` 得到 ¥0.30。**不要在任何地方用浮点数参与金额运算。**
+
+### 日期
+
+`date` 字段是本地日期字符串 `YYYY-MM-DD`，**禁止 `new Date("2026-12-30")`**（会被当成 UTC 跨时区偏移一天）。一律用 `core/date.js` 的 `parse` / `toDate` 按年月日分量构造。
+
+`today` 固定为 `JZ.mock.today = '2026-12-30'`，静态 mock 不随真实日期漂移。所有日期函数都把 `today` 作为参数传入。
+
+## 容易踩的坑
+
+- **`render()` 每次重新读取货币符号**。各页面模块顶部的 `SYMBOL` 会在 `render()` 开头被重新赋值——「我的」页切换货币符号后要跨页面生效。如果新增渲染入口绕过 `render()`，符号会停留在旧值。
+- **深链参数会先重置会话筛选**。`home.html?date=…` 进页面时会 `resetFilters()` 再套用参数，否则会和 sessionStorage 里残留的筛选求交集得到空结果。同时会 `history.replaceState` 清掉 URL 参数，避免刷新时被重复当成深链。
+- **浮层用 `history.pushState` 接管 Android 返回键**。`ui/overlay.js` 维护自己的栈；`dismissible: false` 的浮层（记一笔抽屉）要自己处理 Esc 与遮罩点击，否则会绕过「放弃这笔记录？」的脏检查。
+- **账单与预算不持久化**。`data/store.js` 只在当前页面会话内改内存，刷新或跳转即丢。例外是货币符号与主题，写 `localStorage`（`jz.currencySymbol` / `jz.theme`）。
+- **金额输入框的净化结果必须写回 `input.value`**，否则超限截断只在预览里生效、输入框看起来没反应（这是实测踩出来的）。
+- **状态不能只靠颜色**（FR-09.18）。预算三档配色必须同时带文字（「进度正常」/「接近超支」/「已超支 ¥X」）。
+
+## 已知限制（改之前先看 README）
+
+`003/frontend/README.md` 的「已知限制」列了 6 条，其中三条需要设计决策而不是单纯实现：报表趋势图柱子宽 25px（低于 FR-09.17 的 44px 热区）、快捷标签高 36px、平板 768–1023px 侧边栏未做「可收起」。动这些之前先确认，别当成 bug 直接「修」。
+
+## 与 PRD 的关系
+
+代码注释里大量引用 `FR-xx.x` 编号（如 `FR-04.2`、`FR-05.4`），对应 `001/个人记账产品PRD-v1.0.md` §6 的功能需求。**改行为前先查 PRD 对应条目**，不要凭界面现状推断意图。
+
+原型阶段按用户决策**不新增页面**：PRD §5.3 里存在但未实现的 P9 分类管理、P10 支付方式管理、P11 导入恢复、P12 使用统计、P13 首次引导，在「我的」页统一标注为「后续版本」，不做死链。报表的分类下钻改用跳明细页按分类筛选实现。

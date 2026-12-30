@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `003.前端代码（前端工程师）/frontend/` | **当前在维护的前端实现**。所有开发工作发生在这里 |
 | `TMP.可删除/` | 一套**独立的、完整的** React + Vite + TS 实现（IndexedDB、PWA、87 个单测），视觉是另一套「纸张账本」风格。标记为可删除，**不要与 003 混用或互相引用** |
 
-仓库不是 git 仓库。
+仓库是 git 仓库，默认分支 `main`。
 
 ### 002 是历史快照
 
@@ -21,7 +21,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### legacy 不参与导航
 
-`003/frontend/legacy/` 里的文件不被任何页面引用，其中 `login.html` / `register.html` / `forgot-password.html` 与 PRD §4.2「不做账号体系」冲突才被归档。整个目录可删，不要在新代码里链接它。
+`003/frontend/legacy/` 里的文件不被任何页面引用。其中 `login.html` / `register.html` / `forgot-password.html` 是早期版本，已被 `pages/` 下的登录保护三页取代（见下方「登录保护」）。整个目录可删，不要在新代码里链接它。
 
 ## 命令
 
@@ -93,6 +93,29 @@ pages/*.html          骨架 + 页面身份（<body data-page="home">）
 
 `today` 固定为 `JZ.mock.today = '2026-12-30'`，静态 mock 不随真实日期漂移。所有日期函数都把 `today` 作为参数传入。
 
+### 登录保护（本地应用锁）
+
+`core/auth.js` 是唯一入口（`JZ.auth`）。三个页面 `pages/login.html`、`pages/register.html`、`pages/forgot-password.html`，页面逻辑在 `assets/js/pages/` 同名文件，三页共用的表单辅助在 `ui/auth-form.js`，样式在 `assets/css/pages/auth.css`。这三页在 `core/routes.js` 的 `AUTH_PAGES` 里标了 `nav: false`——**不进侧边栏和底部 Tab**，只有守卫跳转才会进来。
+
+**它是访问锁，不是账号体系**：
+
+- 没有服务器。「账号」退化为**本机用户名**，只用于展示，**不参与校验**——忘了用户名也进得去。
+- 没有短信/邮件。「验证码」退化为注册时生成的**恢复码**（16 位、4 位一组、已去掉 0/O/1/I/L 等易混字符），由用户自己保存；重置密码后旧码作废并重新生成。
+- 密码与恢复码只存**加盐哈希**，不存明文。
+
+**存储**：`localStorage` 的 `jz.auth.*`（enabled / username / salt / passwordHash / recoveryHash / remember）跨会话保留；`sessionStorage` 的 `jz.auth.unlocked` 记录本次打开是否已解锁，**关掉标签页即失效**。「记住我」写 `jz.auth.remember`，有效期 30 天。
+
+**两个必须知道的限制**：
+
+- 哈希优先用 `crypto.subtle.digest('SHA-256')`；非安全上下文（部分浏览器的 `file://`）没有 `crypto.subtle`，会降级成双路 FNV-1a——**那不是密码学哈希**，只保证不存明文。用 `JZ.auth.isSecure()` 判断当前是否已降级。
+- **它不加密数据**。账本仍以明文存在浏览器里，能开 DevTools 的人直接读得到，这把锁只挡「随手拿起来看」。真正的数据加密本期不做。
+
+**页面守卫**：`JZ.auth.requireUnlock('login.html')` 必须放在 `<head>` 里、`core/auth.js` 之后**同步执行**（home / reports / budget / me 四页都是这么写的）。它会先把 `documentElement.style.visibility` 设为 `hidden` 再 `location.replace` 到 `login.html?redirect=…`，放晚了会先闪一下账本内容。
+
+**分层例外**：`core/` 原本约定「纯函数、不碰 DOM」，`auth.js` 是第一个例外——它要读写 `localStorage` / `sessionStorage`，`requireUnlock` 还要改 `documentElement.style.visibility` 并 `location.replace`。新增模块不要拿它当先例。
+
+**与 PRD 的差距**：FR-09.15 要求「进入应用**或超过 5 分钟无操作**后需验证」，§4.1 提到生物识别——两者当前都**未实现**，现在只在打开页面时验证一次。别把现状当成规格。
+
 ## 容易踩的坑
 
 - **`render()` 每次重新读取货币符号**。各页面模块顶部的 `SYMBOL` 会在 `render()` 开头被重新赋值——「我的」页切换货币符号后要跨页面生效。如果新增渲染入口绕过 `render()`，符号会停留在旧值。
@@ -110,4 +133,4 @@ pages/*.html          骨架 + 页面身份（<body data-page="home">）
 
 代码注释里大量引用 `FR-xx.x` 编号（如 `FR-04.2`、`FR-05.4`），对应 `001/个人记账产品PRD-v1.0.md` §6 的功能需求。**改行为前先查 PRD 对应条目**，不要凭界面现状推断意图。
 
-原型阶段按用户决策**不新增页面**：PRD §5.3 里存在但未实现的 P9 分类管理、P10 支付方式管理、P11 导入恢复、P12 使用统计、P13 首次引导，在「我的」页统一标注为「后续版本」，不做死链。报表的分类下钻改用跳明细页按分类筛选实现。
+原型阶段曾按用户决策**不新增页面**——这条现在只对 PRD §5.3 里的 P9 分类管理、P10 支付方式管理、P11 导入恢复、P12 使用统计、P13 首次引导成立：它们在「我的」页统一标注为「后续版本」，不做死链。报表的分类下钻改用跳明细页按分类筛选实现。**例外是登录保护三页**（P14 登录 / P15 设置登录保护 / P16 找回密码），已新增且 `nav: false`，见「登录保护」。

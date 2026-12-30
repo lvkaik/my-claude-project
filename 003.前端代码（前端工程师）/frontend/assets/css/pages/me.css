@@ -165,3 +165,54 @@
     flex-wrap: wrap;
   }
 }
+
+/* ---------------------------------------------------------------- 登录保护 */
+.lock__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.lock__intro {
+  flex: 1;
+  min-width: 0;
+}
+.lock__intro .stat__hint {
+  margin-top: 0.125rem;
+}
+.lock__meta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius);
+  background-color: rgb(var(--color-surface-container-low) / 0.6);
+  margin-bottom: var(--space-md);
+}
+.lock__username {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: rgb(var(--color-on-surface));
+}
+.lock__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.lock__note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid rgb(var(--color-outline-variant) / 0.2);
+  font-size: 13px;
+  line-height: 18px;
+  color: rgb(var(--color-on-surface-variant));
+}
+.lock__note .material-symbols-outlined {
+  font-size: 16px;
+  flex: none;
+  margin-top: 2px;
+}

@@ -16,10 +16,15 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/layout.css">
   <link rel="stylesheet" href="../assets/css/overlays.css">
+  <link rel="stylesheet" href="../assets/css/pages/auth.css">
   <link rel="stylesheet" href="../assets/css/pages/me.css">
 
   <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
   <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- 登录保护：已开启且未解锁时先跳登录页，必须在渲染前同步执行 -->
+  <script src="../assets/js/core/auth.js"></script>
+  <script>JZ.auth.requireUnlock('login.html');</script>
 
   <script src="../assets/js/ui/theme.js"></script>
   <script>JZ.theme.bootstrap();</script>
@@ -47,6 +52,9 @@
       <!-- 数据备份与恢复（PRD §6.6，本地优先产品的生命线） -->
       <section aria-label="数据备份与恢复" data-backup-card></section>
 
+      <!-- 登录保护（本地应用锁） -->
+      <section aria-label="登录保护" data-lock-card></section>
+
       <section class="me-split" aria-label="账本与偏好">
         <article class="card" data-ledger-card></article>
         <article class="card" data-preference-card></article>
@@ -73,6 +81,7 @@
   <script src="../assets/js/ui/app-shell.js"></script>
   <script src="../assets/js/ui/overlay.js"></script>
   <script src="../assets/js/ui/download.js"></script>
+  <script src="../assets/js/ui/auth-form.js"></script>
   <script src="../assets/js/ui/record-drawer.js"></script>
   <script src="../assets/js/pages/me.js"></script>
 </body>

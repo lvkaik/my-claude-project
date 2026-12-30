@@ -326,9 +326,256 @@
     );
   }
 
+
+  /* ------------------------------------------------------------ 登录保护 */
+  /* 本地应用锁：默认关闭，用户主动开启。不做账号体系，也不做数据加密。 */
+
+  /** 弹出密码校验框；通过返回 true，取消返回 false */
+  function passwordPrompt(opts) {
+    return new Promise(function (resolve) {
+      var settled = false;
+      function settle(value) {
+        if (settled) return;
+        settled = true;
+        resolve(value);
+      }
+
+      JZ.overlay.open({
+        size: 'sm',
+        title: opts.title,
+        subtitle: opts.subtitle,
+        labelId: 'lock-prompt-title',
+        body:
+          '<div>' +
+            '<label class="auth__label" for="lock-prompt-password">' + dom.escape(opts.label) + '</label>' +
+            '<div class="auth__password">' +
+              '<div class="field">' +
+                '<input id="lock-prompt-password" type="password" autocomplete="current-password"' +
+                  ' placeholder="请输入密码" data-prompt-password data-autofocus>' +
+              '</div>' +
+              '<button class="auth__toggle" type="button" data-toggle-password="lock-prompt-password" aria-label="显示密码">' +
+                dom.icon('visibility_off', { size: 20 }) +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+          '<p class="auth__error" data-prompt-error hidden></p>',
+        footer:
+          '<button class="btn btn--secondary" style="flex:1" type="button" data-overlay-dismiss>取消</button>' +
+          '<button class="btn ' + (opts.danger ? 'btn--danger' : 'btn--primary') + '" style="flex:1"' +
+            ' type="button" data-prompt-ok>' + dom.escape(opts.confirmLabel) + '</button>',
+        onMount: function (panel, close) {
+          JZ.authForm.bindPasswordToggles(panel);
+          var input = panel.querySelector('[data-prompt-password]');
+          var error = panel.querySelector('[data-prompt-error]');
+          var ok = panel.querySelector('[data-prompt-ok]');
+
+          function submit() {
+            JZ.authForm.setError(error, null);
+            ok.disabled = true;
+            JZ.auth.verifyPassword(input.value).then(function (passed) {
+              ok.disabled = false;
+              if (!passed) {
+                JZ.authForm.setError(error, '密码不正确');
+                input.select();
+                return;
+              }
+              close('ok');
+              settle(true);
+            });
+          }
+
+          ok.addEventListener('click', submit);
+          input.addEventListener('keydown', function (event) {
+            if (event.key !== 'Enter') return;
+            event.preventDefault();
+            submit();
+          });
+        },
+        onClose: function (reason) {
+          if (reason !== 'ok') settle(false);
+        }
+      });
+    });
+  }
+
+  /** 展示一次性的恢复码，要求用户确认已保存 */
+  function showRecoveryCode(code, title) {
+    JZ.overlay.open({
+      size: 'sm',
+      title: title,
+      labelId: 'recovery-dialog-title',
+      body:
+        JZ.authForm.recoveryPanelHtml(code) +
+        '<label class="auth__checkbox">' +
+          '<input type="checkbox" data-recovery-saved>' +
+          '<span>我已保存恢复码</span>' +
+        '</label>',
+      footer:
+        '<button class="btn btn--primary btn--block" type="button" data-recovery-done disabled>我知道了</button>',
+      dismissible: false,
+      onMount: function (panel, close) {
+        var saved = panel.querySelector('[data-recovery-saved]');
+        var done = panel.querySelector('[data-recovery-done]');
+        saved.addEventListener('change', function () { done.disabled = !saved.checked; });
+        done.addEventListener('click', function () { if (saved.checked) close('done'); });
+      }
+    });
+  }
+
+  function openChangePassword() {
+    JZ.overlay.open({
+      size: 'sm',
+      title: '修改密码',
+      subtitle: '修改后恢复码会重新生成',
+      labelId: 'change-password-title',
+      body:
+        '<div>' +
+          '<label class="auth__label" for="cp-current">当前密码</label>' +
+          '<div class="auth__password">' +
+            '<div class="field">' +
+              '<input id="cp-current" type="password" autocomplete="current-password" data-cp-current data-autofocus>' +
+            '</div>' +
+            '<button class="auth__toggle" type="button" data-toggle-password="cp-current" aria-label="显示密码">' +
+              dom.icon('visibility_off', { size: 20 }) +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          '<label class="auth__label" for="cp-next">新密码</label>' +
+          '<div class="auth__password">' +
+            '<div class="field">' +
+              '<input id="cp-next" type="password" autocomplete="new-password" placeholder="至少 8 位" data-cp-next>' +
+            '</div>' +
+            '<button class="auth__toggle" type="button" data-toggle-password="cp-next" aria-label="显示密码">' +
+              dom.icon('visibility_off', { size: 20 }) +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          '<label class="auth__label" for="cp-confirm">确认新密码</label>' +
+          '<div class="auth__password">' +
+            '<div class="field">' +
+              '<input id="cp-confirm" type="password" autocomplete="new-password" data-cp-confirm>' +
+            '</div>' +
+            '<button class="auth__toggle" type="button" data-toggle-password="cp-confirm" aria-label="显示密码">' +
+              dom.icon('visibility_off', { size: 20 }) +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+        '<p class="auth__error" data-cp-error hidden></p>',
+      footer:
+        '<button class="btn btn--secondary" style="flex:1" type="button" data-overlay-dismiss>取消</button>' +
+        '<button class="btn btn--primary" style="flex:1" type="button" data-cp-save>确认修改</button>',
+      onMount: function (panel, close) {
+        JZ.authForm.bindPasswordToggles(panel);
+        var current = panel.querySelector('[data-cp-current]');
+        var next = panel.querySelector('[data-cp-next]');
+        var confirm = panel.querySelector('[data-cp-confirm]');
+        var error = panel.querySelector('[data-cp-error]');
+        var save = panel.querySelector('[data-cp-save]');
+
+        save.addEventListener('click', function () {
+          JZ.authForm.setError(error, null);
+
+          var pwdError = JZ.auth.validatePassword(next.value);
+          if (pwdError) {
+            JZ.authForm.setError(error, pwdError);
+            next.focus();
+            return;
+          }
+          if (next.value !== confirm.value) {
+            JZ.authForm.setError(error, '两次输入的密码不一致');
+            confirm.focus();
+            return;
+          }
+
+          save.disabled = true;
+          JZ.auth.changePassword({
+            current: current.value,
+            password: next.value,
+            confirm: confirm.value
+          }).then(function (result) {
+            save.disabled = false;
+            if (!result.ok) {
+              JZ.authForm.setError(error, result.error);
+              return;
+            }
+            close('changed');
+            render();
+            showRecoveryCode(result.recoveryCode, '新的恢复码');
+          });
+        });
+      }
+    });
+  }
+
+  function renderLock() {
+    var auth = JZ.auth;
+
+    var head =
+      '<div class="lock__head">' +
+        '<span class="setting-row__icon" style="--tint:rgb(var(--color-primary))">' +
+          dom.icon(auth.isEnabled() ? 'lock' : 'lock_open', { size: 22 }) +
+        '</span>' +
+        '<div class="lock__intro">' +
+          '<h2 class="card__heading">登录保护</h2>' +
+          '<p class="stat__hint">' +
+            '给这台设备上的账本加一道密码锁。默认关闭，开启后每次打开需要输入密码。' +
+          '</p>' +
+        '</div>' +
+        '<span class="badge ' + (auth.isEnabled() ? 'badge--normal' : '') + '">' +
+          (auth.hasAccount() ? (auth.isEnabled() ? '已开启' : '已关闭') : '未设置') +
+        '</span>' +
+      '</div>';
+
+    var body;
+    if (!auth.hasAccount()) {
+      body =
+        '<div class="lock__actions">' +
+          '<a class="btn btn--primary" href="register.html">设置登录保护</a>' +
+        '</div>';
+    } else if (auth.isEnabled()) {
+      body =
+        '<div class="lock__meta">' +
+          '<span class="stat__label">本机用户名</span>' +
+          '<span class="lock__username">' + dom.escape(auth.username()) + '</span>' +
+        '</div>' +
+        '<div class="lock__actions">' +
+          '<button class="btn btn--tonal" type="button" data-lock-now>' +
+            dom.icon('lock', { size: 18 }) + '<span>立即锁定</span>' +
+          '</button>' +
+          '<button class="btn btn--secondary" type="button" data-lock-change>修改密码</button>' +
+          '<button class="btn btn--ghost" type="button" data-lock-disable>关闭登录保护</button>' +
+        '</div>';
+    } else {
+      body =
+        '<div class="lock__meta">' +
+          '<span class="stat__label">本机用户名</span>' +
+          '<span class="lock__username">' + dom.escape(auth.username()) + '</span>' +
+        '</div>' +
+        '<div class="lock__actions">' +
+          '<button class="btn btn--primary" type="button" data-lock-enable>开启登录保护</button>' +
+          '<button class="btn btn--secondary" type="button" data-lock-change>修改密码</button>' +
+        '</div>';
+    }
+
+    dom.render(
+      els.lock,
+      '<div class="card">' + head + body +
+        '<p class="lock__note">' +
+          dom.icon('info', { size: 16 }) +
+          '<span>这是访问锁，不是加密：密码只挡住直接拿到这台设备的人，账本数据仍以明文存在浏览器里。' +
+          (auth.isSecure() ? '' : '当前环境不支持 Web Crypto，密码以弱哈希保存。') +
+          '</span>' +
+        '</p>' +
+      '</div>'
+    );
+  }
+
   /* ------------------------------------------------------------ 主渲染 */
 
   function render() {
+    renderLock();
     renderBackup();
     renderLedger();
     renderPreference();
@@ -342,6 +589,7 @@
     els.ledger = document.querySelector('[data-ledger-card]');
     els.preference = document.querySelector('[data-preference-card]');
     els.privacy = document.querySelector('[data-privacy-card]');
+    els.lock = document.querySelector('[data-lock-card]');
 
     document.addEventListener('click', function (event) {
       if (event.target.closest('[data-export-json]')) {
@@ -361,6 +609,50 @@
       if (themeOption) {
         JZ.theme.set(themeOption.getAttribute('data-theme-option'));
         render();
+        return;
+      }
+
+      if (event.target.closest('[data-lock-now]')) {
+        JZ.auth.signOut();
+        window.location.replace('login.html');
+        return;
+      }
+
+      if (event.target.closest('[data-lock-change]')) {
+        openChangePassword();
+        return;
+      }
+
+      if (event.target.closest('[data-lock-enable]')) {
+        passwordPrompt({
+          title: '开启登录保护',
+          subtitle: '开启后每次打开应用都需要输入密码',
+          label: '当前密码',
+          confirmLabel: '开启'
+        }).then(function (passed) {
+          if (!passed) return;
+          JZ.auth.enable();
+          render();
+          JZ.shell.init();
+          JZ.toast.show({ message: '登录保护已开启', duration: 3000 });
+        });
+        return;
+      }
+
+      if (event.target.closest('[data-lock-disable]')) {
+        passwordPrompt({
+          title: '关闭登录保护',
+          subtitle: '关闭后任何人拿到这台设备都能直接看到账本',
+          label: '当前密码',
+          confirmLabel: '关闭保护',
+          danger: true
+        }).then(function (passed) {
+          if (!passed) return;
+          JZ.auth.disable();
+          render();
+          JZ.shell.init();
+          JZ.toast.show({ message: '登录保护已关闭', duration: 3000 });
+        });
         return;
       }
 

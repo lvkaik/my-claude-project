@@ -21,6 +21,10 @@
   <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
   <script src="../assets/js/tailwind-config.js"></script>
 
+  <!-- 登录保护：已开启且未解锁时先跳登录页，必须在渲染前同步执行 -->
+  <script src="../assets/js/core/auth.js"></script>
+  <script>JZ.auth.requireUnlock('login.html');</script>
+
   <!-- 首帧之前应用主题，避免深色模式闪白 -->
   <script src="../assets/js/ui/theme.js"></script>
   <script>JZ.theme.bootstrap();</script>

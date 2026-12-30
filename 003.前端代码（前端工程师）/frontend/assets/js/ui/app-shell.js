@@ -50,6 +50,12 @@
           dom.icon('devices', { size: 18 }) +
           '<span>数据仅存于本机</span>' +
         '</div>' +
+        // 登录保护开启且当前已解锁时，任何页面都能一键锁上
+        (JZ.auth && JZ.auth.isEnabled() && JZ.auth.isUnlocked()
+          ? '<button class="sidebar__lock" type="button" data-action="lock-now">' +
+              dom.icon('lock', { size: 18 }) + '<span>锁定账本</span>' +
+            '</button>'
+          : '') +
       '</div>'
     );
   }
@@ -93,6 +99,12 @@
     dom.on(document, 'click', '[data-action="open-record"]', function (event) {
       event.preventDefault();
       openRecord();
+    });
+
+    dom.on(document, 'click', '[data-action="lock-now"]', function (event) {
+      event.preventDefault();
+      JZ.auth.signOut();
+      window.location.replace('login.html');
     });
   }
 

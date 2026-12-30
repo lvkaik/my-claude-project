@@ -340,6 +340,8 @@
    */
   function requireUnlock(loginHref) {
     if (isEnabled() && !isUnlocked()) {
+      // 先隐藏正文，避免跳转前闪一下账本内容
+      document.documentElement.style.visibility = 'hidden';
       var back = window.location.pathname.split('/').pop() + window.location.search;
       window.location.replace((loginHref || 'login.html') + '?redirect=' + encodeURIComponent(back));
       return false;

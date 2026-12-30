@@ -142,6 +142,33 @@
   color: rgb(var(--color-primary));
 }
 
+.sidebar__lock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--space-sm);
+  border-radius: var(--radius);
+  border: 1px solid rgb(var(--color-outline-variant) / 0.4);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: rgb(var(--color-on-surface-variant));
+  transition: background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+.sidebar__lock:hover {
+  background-color: rgb(var(--color-surface-container-low));
+  border-color: rgb(var(--color-outline-variant));
+  color: rgb(var(--color-on-surface));
+}
+.sidebar__lock .material-symbols-outlined {
+  font-size: 18px;
+}
+
 /* ---------------------------------------------------------------- 内容区 */
 .main {
   min-height: 100vh;

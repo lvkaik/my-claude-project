@@ -4,13 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 仓库构成
 
-四个顶层目录，角色完全不同，**不要把它们当成同一套代码**：
+六个顶层目录，角色完全不同，**不要把它们当成同一套代码**：
 
 | 目录 | 是什么 |
 | --- | --- |
 | `001.产品PRD（产品经理）/` | 需求规格，**唯一的规格来源**。`个人记账产品PRD-v1.0.md` |
 | `002.产品UI原型（美术设计）/` | Stitch 生成的原始原型（9 个页面）。**已过期**，见下方「002 是历史快照」 |
-| `003.前端代码（前端工程师）/frontend/` | **当前在维护的前端实现**。所有开发工作发生在这里 |
+| `003.前端代码（前端工程师）/frontend/` | **当前在维护的前端实现**。所有前端开发工作发生在这里 |
+| `003.前端代码（前端工程师）/backend/` | **后端**（Express 5 + MySQL）。只做注册/登录/会话，账本数据仍留在前端本地，见「后端」 |
+| `004.数据库脚本（数据库管理员DBA）/` | MySQL 表结构、种子数据、统计视图。**改表结构先看这里的 README** |
 | `TMP.可删除/` | 一套**独立的、完整的** React + Vite + TS 实现（IndexedDB、PWA、87 个单测），视觉是另一套「纸张账本」风格。标记为可删除，**不要与 003 混用或互相引用** |
 
 仓库是 git 仓库，默认分支 `main`。
@@ -26,6 +28,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 命令
 
 `003/frontend/` **没有构建、没有测试、没有 lint、没有 `package.json`**。不要去找 `npm run build`。
+（`003/backend/` 是另一套，有 `package.json` 和 `npm test`，见下方「后端」。）
 
 ```bash
 cd "003.前端代码（前端工程师）/frontend"
@@ -93,9 +96,25 @@ pages/*.html          骨架 + 页面身份（<body data-page="home">）
 
 `today` 固定为 `JZ.mock.today = '2026-12-30'`，静态 mock 不随真实日期漂移。所有日期函数都把 `today` 作为参数传入。
 
-### 登录保护（本地应用锁）
+### 登录保护：本地应用锁 ↔ 服务端账号
 
-`core/auth.js` 是唯一入口（`JZ.auth`）。三个页面 `pages/login.html`、`pages/register.html`、`pages/forgot-password.html`，页面逻辑在 `assets/js/pages/` 同名文件，三页共用的表单辅助在 `ui/auth-form.js`，样式在 `assets/css/pages/auth.css`。这三页在 `core/routes.js` 的 `AUTH_PAGES` 里标了 `nav: false`——**不进侧边栏和底部 Tab**，只有守卫跳转才会进来。
+有**两套**实现，由 `core/auth-gateway.js`（`JZ.authGateway`）分流。页面只跟网关打交道，
+不要在页面代码里直接调 `JZ.auth.*` 或 `JZ.authServer.*`。
+
+| 模式 | 判定条件（**全部同步，不发网络请求**） | 实现 | 账号在哪 |
+| --- | --- | --- | --- |
+| 服务端 | `localStorage['jz.api.base']` 有值，或 Cookie `jz_backend=1` | `core/auth-server.js` → 后端 `/api/auth/*` | MySQL `users` 表 |
+| 本地 | 上面两条都不满足 | `core/auth.js`（原样保留，没动过） | `localStorage` 的 `jz.auth.*` |
+
+判定必须同步：页面守卫在 `<head>` 里执行，若要先「请求一下再判断」，
+每开一页都要多一次网络往返，守卫就没法同步决定跳不跳转，内容会白闪一次。
+
+后端同时托管前端页面时（`http://127.0.0.1:3000/`）会种下 `jz_backend=1`，
+前端用独立静态服务器跑（`python3 -m http.server 4173`）时没有这个 Cookie → 自动回落本地模式。
+
+#### 本地模式（`core/auth.js`，`JZ.auth`）
+
+`core/auth.js` 是本地模式下的唯一入口。三个页面 `pages/login.html`、`pages/register.html`、`pages/forgot-password.html`，页面逻辑在 `assets/js/pages/` 同名文件，三页共用的表单辅助在 `ui/auth-form.js`，样式在 `assets/css/pages/auth.css`。这三页在 `core/routes.js` 的 `AUTH_PAGES` 里标了 `nav: false`——**不进侧边栏和底部 Tab**，只有守卫跳转才会进来。
 
 **它是访问锁，不是账号体系**：
 
@@ -110,11 +129,58 @@ pages/*.html          骨架 + 页面身份（<body data-page="home">）
 - 哈希优先用 `crypto.subtle.digest('SHA-256')`；非安全上下文（部分浏览器的 `file://`）没有 `crypto.subtle`，会降级成双路 FNV-1a——**那不是密码学哈希**，只保证不存明文。用 `JZ.auth.isSecure()` 判断当前是否已降级。
 - **它不加密数据**。账本仍以明文存在浏览器里，能开 DevTools 的人直接读得到，这把锁只挡「随手拿起来看」。真正的数据加密本期不做。
 
-**页面守卫**：`JZ.auth.requireUnlock('login.html')` 必须放在 `<head>` 里、`core/auth.js` 之后**同步执行**（home / reports / budget / me 四页都是这么写的）。它会先把 `documentElement.style.visibility` 设为 `hidden` 再 `location.replace` 到 `login.html?redirect=…`，放晚了会先闪一下账本内容。
+#### 服务端模式
 
-**分层例外**：`core/` 原本约定「纯函数、不碰 DOM」，`auth.js` 是第一个例外——它要读写 `localStorage` / `sessionStorage`，`requireUnlock` 还要改 `documentElement.style.visibility` 并 `location.replace`。新增模块不要拿它当先例。
+后端用 **bcrypt** 哈希密码和恢复码。会话是**无状态 HMAC 签名令牌**，放在 HttpOnly Cookie `jz_session` 里。
+另有一个可读 Cookie `jz_auth_state=1`，只是「有会话」的存在性提示——不是凭证，
+它的唯一作用是让守卫能**同步**判断要不要跳转，不用等网络。
+
+详见 `003.前端代码（前端工程师）/backend/README.md`。
+
+#### 页面守卫
+
+**本地模式**：`JZ.auth.requireUnlock('login.html')`
+**服务端模式**：`JZ.authGateway.guard('login.html')`
+
+两者都必须放在 `<head>` 里**同步执行**（home / reports / budget / me 四页都是这么写的）。
+守卫会先把 `documentElement.style.visibility` 设为 `hidden` 再 `location.replace`
+到 `login.html?redirect=…`，放晚了会先闪一下账本内容。
+
+**分层例外**：`core/` 原本约定「纯函数、不碰 DOM」，`auth.js` 是第一个例外——它要读写
+`localStorage` / `sessionStorage`，`requireUnlock` 还要改 `documentElement.style.visibility`
+并 `location.replace`。`auth-gateway.js` 是第二个例外（还要读 Cookie）。
+新增模块不要拿它们当先例。
 
 **与 PRD 的差距**：FR-09.15 要求「进入应用**或超过 5 分钟无操作**后需验证」，§4.1 提到生物识别——两者当前都**未实现**，现在只在打开页面时验证一次。别把现状当成规格。
+
+## 后端
+
+`003.前端代码（前端工程师）/backend/` —— Express 5 + MySQL 8+，纯 JavaScript，**无构建、无 TypeScript**。
+
+```bash
+cd "003.前端代码（前端工程师）/backend"
+npm install
+cp .env.example .env          # 至少填 SESSION_SECRET
+npm run db:install            # 执行 004 的三个脚本（幂等）
+npm start                     # → http://127.0.0.1:3000/
+npm test                      # 47 项：单测 + 打真库的集成测试
+```
+
+**它只做认证**：注册、登录、会话、找回密码。**账本数据没有上云**——前端仍然读
+`data/mock.js` / `data/store.js`，一个字节都没上传。
+
+分层和前端是同一套思路（`routes → data → core`，core 是纯函数），
+详见 `backend/README.md` 与 `003.前端代码（前端工程师）/backend/src/`。
+
+**注意与 PRD 的冲突**：PRD §5.3 明确把「云端账号体系 / 注册登录」列为不做项，
+FR-09.11（P0）也要求「不发起任何包含用户数据的网络请求」。
+当前实现把**身份认证**单独上云以最小化冲击，账本数据仍在本地——
+但这是对 PRD 的一处**有意偏离**，改这块前先跟用户确认。
+
+`004` 的表设计被后端依赖：`users.salt` / `users.password_hash` / `users.recovery_hash`
+三列的长度是按 bcrypt 的 60 字符定的，`categories` / `payment_methods` 的复合主键
+`(user_id, id)` 是多用户下每个用户各持一份预设分类的前提。**改表结构前先看
+`004.数据库脚本（数据库管理员DBA）/README.md` 的 §6.8。**
 
 ## 容易踩的坑
 

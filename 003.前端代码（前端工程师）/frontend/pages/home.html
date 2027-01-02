@@ -23,7 +23,10 @@
 
   <!-- 登录保护：已开启且未解锁时先跳登录页，必须在渲染前同步执行 -->
   <script src="../assets/js/core/auth.js"></script>
-  <script>JZ.auth.requireUnlock('login.html');</script>
+  <script src="../assets/js/core/api.js"></script>
+  <script src="../assets/js/core/auth-server.js"></script>
+  <script src="../assets/js/core/auth-gateway.js"></script>
+  <script>JZ.authGateway.guard('login.html');</script>
 
   <!-- 首帧之前应用主题，避免深色模式闪白 -->
   <script src="../assets/js/ui/theme.js"></script>

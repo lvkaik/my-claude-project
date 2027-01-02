@@ -2,13 +2,15 @@
    找回密码
    --------------------------------------------------------------------------
    没有服务器就发不出短信/邮件验证码，所以「验证码」这一步用**恢复码**取代：
-   设置登录保护时展示一次，用户自己保存。重置密码后恢复码会重新生成
+   设置登录保护/创建账号时展示一次，用户自己保存。重置密码后恢复码会重新生成
    （旧码已经暴露过），同样只展示一次。
+
+   服务端模式下还要填用户名——服务端有多份账本，得知道是哪一份。
    ========================================================================== */
 (function (JZ) {
   'use strict';
 
-  var auth = JZ.auth;
+  var auth = JZ.authGateway;
   var form = JZ.authForm;
   var dom = JZ.dom;
 
@@ -18,6 +20,8 @@
 
     var el = {
       form: document.querySelector('[data-reset-form]'),
+      serverOnly: document.querySelector('[data-server-only]'),
+      account: document.querySelector('[data-account]'),
       recovery: document.querySelector('[data-recovery]'),
       password: document.querySelector('[data-password]'),
       confirm: document.querySelector('[data-confirm]'),
@@ -29,7 +33,10 @@
 
     form.bindPasswordToggles(document);
 
-    if (!auth.hasAccount()) {
+    if (auth.isServer()) {
+      // 服务端模式：要填用户名
+      if (el.serverOnly) el.serverOnly.hidden = false;
+    } else if (!auth.hasAccount()) {
       form.setError(el.error, '这台设备还没有设置登录保护，没有密码需要找回');
       el.submit.disabled = true;
       [el.recovery, el.password, el.confirm].forEach(function (input) { input.disabled = true; });
@@ -41,6 +48,13 @@
     el.form.addEventListener('submit', function (event) {
       event.preventDefault();
       form.setError(el.error, null);
+
+      var username = auth.isServer() ? String(el.account.value || '').trim() : '';
+      if (auth.isServer() && !username) {
+        form.setError(el.error, '请输入用户名');
+        el.account.focus();
+        return;
+      }
 
       var code = auth.normalizeRecoveryCode(el.recovery.value);
       if (code.length !== 16) {
@@ -65,6 +79,7 @@
       form.setBusy(el.submit, true, '重置中…');
 
       auth.resetPassword({
+        username: username,
         recoveryCode: el.recovery.value,
         password: el.password.value,
         confirm: el.confirm.value

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>简账后台管理系统</title>
+  <meta http-equiv="refresh" content="0; url=login.html">
+  <script>
+    (function () {
+      var hasMarker = document.cookie.split(';').some(function (item) {
+        return item.trim() === 'jz_admin_state=1';
+      });
+      window.location.replace(hasMarker ? 'dashboard.html' : 'login.html');
+    })();
+  </script>
+</head>
+<body>
+  <noscript><p style="padding:24px;text-align:center">请开启 JavaScript 后访问 <a href="login.html">登录页</a>。</p></noscript>
+</body>
+</html>

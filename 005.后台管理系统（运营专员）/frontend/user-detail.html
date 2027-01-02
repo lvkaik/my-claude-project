@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用户详情 · 简账后台管理系统</title>
+  <meta name="theme-color" content="#f8f9ff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <script src="assets/js/core/routes.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/core/format.js"></script>
+  <script src="assets/js/core/session.js"></script>
+  <script>JZA.session.guard();</script>
+</head>
+
+<body data-page="users" data-title="用户详情">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="admin-main">
+    <header class="topbar" id="app-topbar"></header>
+
+    <main class="content" id="main">
+      <div class="toolbar">
+        <a class="btn btn--ghost btn--sm" href="users.html" data-back-link>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>返回用户列表</span>
+        </a>
+      </div>
+
+      <div id="ud-header"></div>
+      <div id="ud-error"></div>
+
+      <div id="ud-content" hidden>
+        <div class="stack">
+          <div id="ud-summary" class="metrics-grid"></div>
+
+          <section class="card">
+            <div class="card__header">
+              <div>
+                <div class="card__title">基本信息</div>
+                <div class="card__desc">账号与登录状态信息（不展示盐、密码哈希、恢复码哈希）</div>
+              </div>
+            </div>
+            <div id="ud-basic"></div>
+          </section>
+
+          <div class="tabs" role="tablist" data-ud-tabs>
+            <button class="tab is-active" type="button" role="tab" data-ud-tab="transactions">账单明细</button>
+            <button class="tab" type="button" role="tab" data-ud-tab="monthly">月度统计</button>
+            <button class="tab" type="button" role="tab" data-ud-tab="budgets">预算</button>
+            <button class="tab" type="button" role="tab" data-ud-tab="categories">分类与支付方式</button>
+            <button class="tab" type="button" role="tab" data-ud-tab="settings">设置</button>
+            <button class="tab" type="button" role="tab" data-ud-tab="backups">备份记录</button>
+            <button class="tab" type="button" role="tab" data-ud-tab="events">埋点事件</button>
+          </div>
+
+          <section class="card tab-panel" data-ud-panel="transactions">
+            <form class="filter-card" data-ud-tx-form style="box-shadow:none">
+              <div class="filter-grid">
+                <div class="filter-field">
+                  <label for="ud-tx-type">类型</label>
+                  <select class="select" id="ud-tx-type" name="type">
+                    <option value="">全部</option>
+                    <option value="expense">支出</option>
+                    <option value="income">收入</option>
+                  </select>
+                </div>
+                <div class="filter-field">
+                  <label for="ud-tx-category">分类</label>
+                  <select class="select" id="ud-tx-category" name="categoryId">
+                    <option value="">全部分类</option>
+                  </select>
+                </div>
+                <div class="filter-field">
+                  <label for="ud-tx-payment">支付方式</label>
+                  <select class="select" id="ud-tx-payment" name="paymentMethodId">
+                    <option value="">全部</option>
+                    <option value="none">未指定</option>
+                  </select>
+                </div>
+                <div class="filter-field">
+                  <label for="ud-tx-from">开始日期</label>
+                  <input class="input" id="ud-tx-from" name="dateFrom" type="date">
+                </div>
+                <div class="filter-field">
+                  <label for="ud-tx-to">结束日期</label>
+                  <input class="input" id="ud-tx-to" name="dateTo" type="date">
+                </div>
+                <div class="filter-field">
+                  <label for="ud-tx-min">最小金额（元）</label>
+                  <input class="input" id="ud-tx-min" name="amountMin" type="text" inputmode="decimal" placeholder="如 10">
+                </div>
+                <div class="filter-field">
+                  <label for="ud-tx-max">最大金额（元）</label>
+                  <input class="input" id="ud-tx-max" name="amountMax" type="text" inputmode="decimal" placeholder="如 500">
+                </div>
+                <div class="filter-actions">
+                  <button class="btn btn--primary" type="submit">查询</button>
+                  <button class="btn btn--ghost" type="button" data-ud-tx-reset>重置</button>
+                </div>
+              </div>
+            </form>
+            <div id="ud-tx-summary" class="summary-strip"></div>
+            <div id="ud-tx-table"></div>
+            <div id="ud-tx-pagination" class="pagination"></div>
+          </section>
+
+          <section class="card tab-panel" data-ud-panel="monthly" hidden>
+            <div class="card__header">
+              <div>
+                <div class="card__title">月度统计</div>
+                <div class="card__desc">按月展示收支、笔数与日均支出（口径与收支统计一致）</div>
+              </div>
+            </div>
+            <div id="ud-monthly"></div>
+          </section>
+
+          <section class="card tab-panel" data-ud-panel="budgets" hidden>
+            <div class="card__header">
+              <div>
+                <div class="card__title">预算执行</div>
+                <div class="card__desc">该用户各月预算项与执行进度</div>
+              </div>
+            </div>
+            <div id="ud-budgets"></div>
+          </section>
+
+          <section class="card tab-panel" data-ud-panel="categories" hidden>
+            <div class="card__header">
+              <div>
+                <div class="card__title">分类与支付方式</div>
+                <div class="card__desc">该用户创建的分类、支付方式及其使用情况（只读）</div>
+              </div>
+            </div>
+            <div id="ud-categories"></div>
+          </section>
+
+          <section class="card tab-panel" data-ud-panel="settings" hidden>
+            <div class="card__header">
+              <div>
+                <div class="card__title">用户设置</div>
+                <div class="card__desc">非凭证配置项，只读展示</div>
+              </div>
+            </div>
+            <div id="ud-settings"></div>
+          </section>
+
+          <section class="card tab-panel" data-ud-panel="backups" hidden>
+            <div class="card__header">
+              <div>
+                <div class="card__title">备份记录</div>
+                <div class="card__desc">该用户的导出备份记录</div>
+              </div>
+            </div>
+            <div id="ud-backups"></div>
+          </section>
+
+          <section class="card tab-panel" data-ud-panel="events" hidden>
+            <div class="card__header">
+              <div>
+                <div class="card__title">埋点事件</div>
+                <div class="card__desc">仅匿名事件字段，不含金额、备注、分类等财务信息</div>
+              </div>
+            </div>
+            <div id="ud-events-distribution" style="margin-bottom:14px"></div>
+            <div id="ud-events"></div>
+            <div id="ud-events-pagination" class="pagination"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="assets/js/ui/dom.js"></script>
+  <script src="assets/js/ui/components.js"></script>
+  <script src="assets/js/ui/chart.js"></script>
+  <script src="assets/js/ui/shell.js"></script>
+  <script src="assets/js/pages/user-detail.js"></script>
+</body>
+</html>

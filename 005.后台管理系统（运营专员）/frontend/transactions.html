@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>账单流水 · 简账后台管理系统</title>
+  <meta name="theme-color" content="#f8f9ff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <script src="assets/js/core/routes.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/core/format.js"></script>
+  <script src="assets/js/core/session.js"></script>
+  <script>JZA.session.guard();</script>
+</head>
+
+<body data-page="transactions" data-title="账单流水">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="admin-main">
+    <header class="topbar" id="app-topbar"></header>
+
+    <main class="content" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">账单流水</h1>
+          <p class="page-subtitle">全平台账单查询，按记账日期口径；备注为敏感信息，列表仅展示摘要，默认不导出。</p>
+        </div>
+        <div class="page-header__actions">
+          <button class="btn btn--secondary" type="button" data-export hidden>
+            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+            <span>导出 CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <form class="filter-card" data-filter-form>
+        <div class="filter-grid">
+          <div class="filter-field">
+            <label for="tx-user">用户</label>
+            <input class="input" id="tx-user" name="user" type="text" placeholder="用户名或用户 ID" autocomplete="off">
+          </div>
+          <div class="filter-field">
+            <label for="tx-type">类型</label>
+            <select class="select" id="tx-type" name="type">
+              <option value="">全部</option>
+              <option value="expense">支出</option>
+              <option value="income">收入</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="tx-category">分类</label>
+            <select class="select" id="tx-category" name="categoryId">
+              <option value="">全部分类</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="tx-payment">支付方式</label>
+            <select class="select" id="tx-payment" name="paymentMethodId">
+              <option value="">全部</option>
+              <option value="none">未指定</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="tx-date-from">记账开始日期</label>
+            <input class="input" id="tx-date-from" name="dateFrom" type="date">
+          </div>
+          <div class="filter-field">
+            <label for="tx-date-to">记账结束日期</label>
+            <input class="input" id="tx-date-to" name="dateTo" type="date">
+          </div>
+          <div class="filter-field">
+            <label for="tx-amount-min">最小金额（元）</label>
+            <input class="input" id="tx-amount-min" name="amountMin" type="text" inputmode="decimal" placeholder="如 10 或 10.50">
+          </div>
+          <div class="filter-field">
+            <label for="tx-amount-max">最大金额（元）</label>
+            <input class="input" id="tx-amount-max" name="amountMax" type="text" inputmode="decimal" placeholder="如 500">
+          </div>
+          <div class="filter-field">
+            <label for="tx-note">备注关键词</label>
+            <input class="input" id="tx-note" name="note" type="text" placeholder="模糊搜索备注" autocomplete="off">
+          </div>
+          <div class="filter-field">
+            <label for="tx-sort">排序</label>
+            <select class="select" id="tx-sort" name="sortBy">
+              <option value="transDate">记账日期</option>
+              <option value="amount">金额</option>
+              <option value="createdAt">创建时间</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="tx-sort-dir">排序方向</label>
+            <select class="select" id="tx-sort-dir" name="sortDir">
+              <option value="desc">降序</option>
+              <option value="asc">升序</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn--primary" type="submit">查询</button>
+            <button class="btn btn--ghost" type="button" data-reset>重置</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="tx-summary" class="summary-strip" aria-live="polite"></div>
+      <div id="tx-table"></div>
+      <div id="tx-pagination" class="pagination"></div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="assets/js/ui/dom.js"></script>
+  <script src="assets/js/ui/components.js"></script>
+  <script src="assets/js/ui/chart.js"></script>
+  <script src="assets/js/ui/shell.js"></script>
+  <script src="assets/js/pages/transactions.js"></script>
+</body>
+</html>

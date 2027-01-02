@@ -34,13 +34,13 @@
     </div>
 
     <div class="auth__card">
-      <h2 class="auth__title">设置登录保护</h2>
-      <p class="auth__subtitle">为这台设备上的账本加一道密码锁</p>
+      <h2 class="auth__title" data-page-title>设置登录保护</h2>
+      <p class="auth__subtitle" data-page-subtitle>为这台设备上的账本加一道密码锁</p>
 
       <!-- 设置表单 -->
       <form class="auth__form" data-register-form novalidate>
         <div>
-          <label class="auth__label" for="account">本机用户名</label>
+          <label class="auth__label" for="account" data-account-label>本机用户名</label>
           <div class="field">
             <input id="account" name="account" type="text" autocomplete="username"
                    maxlength="20" placeholder="仅用于展示，例如「我的账本」" data-account>
@@ -75,7 +75,7 @@
 
         <div class="notice notice--info">
           <span class="material-symbols-outlined notice__icon" aria-hidden="true">info</span>
-          <div class="notice__body">
+          <div class="notice__body" data-mode-notice>
             这是<strong>访问锁</strong>，不是加密。密码只挡住直接拿到这台设备的人，账本数据仍以明文存在浏览器里。
           </div>
         </div>
@@ -101,6 +101,9 @@
   </footer>
 
   <script src="../assets/js/core/routes.js"></script>
+  <script src="../assets/js/core/api.js"></script>
+  <script src="../assets/js/core/auth-server.js"></script>
+  <script src="../assets/js/core/auth-gateway.js"></script>
   <script src="../assets/js/ui/dom.js"></script>
   <script src="../assets/js/ui/auth-form.js"></script>
   <script src="../assets/js/pages/register.js"></script>

@@ -1,17 +1,16 @@
 /* ==========================================================================
-   设置登录保护
+   注册 / 设置登录保护
    --------------------------------------------------------------------------
-   「注册」在本产品里不是创建账号，而是**给这台设备设置一个密码锁**：
-   - 没有服务器，所以没有账号、没有手机号、没有邮箱
-   - 「本机用户名」只用于展示，不参与登录校验
-   - 恢复码取代「短信验证码」，是找回密码的唯一途径，注册时展示一次
-
-   PRD §4.2 明确不做账号体系；本页面对应的是 PRD §12 Q4 的「应用锁」（P1）。
+   两种模式共用一套界面：
+   - 本地模式：不是创建账号，而是给这台设备设一个密码锁。用户名只用于展示，
+     恢复码取代短信验证码，是找回密码的唯一途径（PRD §4.1 应用锁，P1）。
+   - 服务端模式：创建真实账号。用户名唯一，密码交给服务端做 bcrypt 哈希，
+     恢复码仍然保留，作为忘记密码时唯一的找回途径。
    ========================================================================== */
 (function (JZ) {
   'use strict';
 
-  var auth = JZ.auth;
+  var auth = JZ.authGateway;
   var form = JZ.authForm;
   var dom = JZ.dom;
 
@@ -22,18 +21,34 @@
     var el = {
       form: document.querySelector('[data-register-form]'),
       account: document.querySelector('[data-account]'),
+      accountLabel: document.querySelector('[data-account-label]'),
       password: document.querySelector('[data-password]'),
       confirm: document.querySelector('[data-confirm]'),
       error: document.querySelector('[data-error]'),
       submit: document.querySelector('[data-submit]'),
       panel: document.querySelector('[data-recovery-panel]'),
-      divider: document.querySelector('[data-divider]')
+      divider: document.querySelector('[data-divider]'),
+      title: document.querySelector('[data-page-title]'),
+      subtitle: document.querySelector('[data-page-subtitle]'),
+      notice: document.querySelector('[data-mode-notice]')
     };
 
     form.bindPasswordToggles(document);
 
-    /* 已经设置过：不重复创建，引导去登录或先去关闭 */
-    if (auth.hasAccount()) {
+    if (auth.isServer()) {
+      applyServerCopy(el);
+
+      // 已经登录了就别重复创建
+      auth.me().then(function (result) {
+        if (result.ok) {
+          form.setError(el.error, '你已经登录了，直接进入就好');
+          el.submit.disabled = true;
+          [el.account, el.password, el.confirm].forEach(function (input) { input.disabled = true; });
+          el.divider.innerHTML = '已经登录？<a class="auth__link" href="home.html">进入简账</a>';
+        }
+      });
+    } else if (auth.hasAccount()) {
+      /* 本地模式：已经设置过，不重复创建，引导去登录或先去关闭 */
       form.setError(el.error, '这台设备已经设置过登录保护');
       el.submit.disabled = true;
       [el.account, el.password, el.confirm].forEach(function (input) { input.disabled = true; });
@@ -66,7 +81,7 @@
         return;
       }
 
-      form.setBusy(el.submit, true, '设置中…');
+      form.setBusy(el.submit, true, auth.isServer() ? '创建中…' : '设置中…');
 
       auth.register({
         username: el.account.value,
@@ -95,7 +110,9 @@
         el.panel,
         '<div class="notice notice--warning">' +
           dom.icon('check_circle', { size: 20, className: 'notice__icon' }) +
-          '<div class="notice__body">登录保护已开启。下面这串恢复码请务必保存好。</div>' +
+          '<div class="notice__body">' +
+            (auth.isServer() ? '账号已创建。下面这串恢复码请务必保存好。' : '登录保护已开启。下面这串恢复码请务必保存好。') +
+          '</div>' +
         '</div>' +
         form.recoveryPanelHtml(code) +
         '<label class="auth__checkbox">' +
@@ -112,6 +129,20 @@
         if (!saved.checked) return;
         window.location.replace(target);
       });
+    }
+  }
+
+  /** 服务端模式下的文案 */
+  function applyServerCopy(el) {
+    if (el.title) el.title.textContent = '创建账号';
+    if (el.subtitle) el.subtitle.textContent = '用用户名和密码创建你的简账账号';
+    if (el.accountLabel) el.accountLabel.textContent = '用户名';
+    if (el.account) el.account.placeholder = '例如「我的账本」';
+    if (el.submit) el.submit.textContent = '创建账号';
+    if (el.notice) {
+      el.notice.innerHTML =
+        '密码会经加密后存到服务器，浏览器里不留明文。' +
+        '下面这串<strong>恢复码</strong>是忘记密码时唯一的找回途径，务必保存好。';
     }
   }
 

@@ -55,7 +55,10 @@ frontend/
 │       │   ├── money.js          金额：元↔分、格式化、算式求值（32+18 → 50）
 │       │   ├── date.js           本地日期口径：剩余天数、已过天数、上月同期
 │       │   ├── stats.js          聚合：月度概览、分类占比、每日趋势、TOP N、预算进度
-│       │   ├── auth.js           登录保护：密码哈希、恢复码、页面守卫
+│       │   ├── auth.js           本机应用锁：密码哈希、恢复码、页面守卫
+│       │   ├── auth-gateway.js   认证网关：判定走服务端账号还是本机应用锁
+│       │   ├── auth-server.js    服务端认证：调 /api/auth/*
+│       │   ├── api.js            fetch 封装：统一返回形态与超时
 │       │   └── routes.js         路由表 —— 导航的唯一真源
 │       ├── data/
 │       │   ├── mock.js           唯一数据源（分类 / 支付方式 / 账单 / 预算 / 设置）
@@ -110,7 +113,26 @@ frontend/
       点击账单 → 编辑抽屉（可改可删，删除走撤销）
 ```
 
-### 登录保护（本地应用锁）
+### 登录保护：本地应用锁 ↔ 服务端账号
+
+有两套实现，由 `core/auth-gateway.js`（`JZ.authGateway`）分流，页面只跟网关打交道：
+
+| 模式 | 判定条件（**全部同步，不发网络请求**） | 实现 | 账号在哪 |
+| --- | --- | --- | --- |
+| 服务端 | `localStorage['jz.api.base']` 有值，或 Cookie `jz_backend=1` | `core/auth-server.js` → 后端 | MySQL `users` 表 |
+| 本地 | 上面两条都不满足 | `core/auth.js` | `localStorage` 的 `jz.auth.*` |
+
+后端同时托管前端页面时（`http://127.0.0.1:3000/`）会种下 `jz_backend=1`；
+前端用独立静态服务器跑（`python3 -m http.server 4173`）时没有这个 Cookie → 自动回落本地模式，
+**行为与接入后端之前完全一样**。
+
+判定必须同步：页面守卫在 `<head>` 里执行，若要先「请求一下再判断」，
+每开一页都多一次网络往返，守卫就没法同步决定跳不跳转，内容会白闪一次。
+
+服务端模式只把**身份认证**搬到了服务端，**账本数据仍留在本机**（`data/mock.js` / `data/store.js`）。
+详见 `../backend/README.md`。
+
+#### 本地模式（`core/auth.js`）
 
 ```
               登录保护未开启（默认）
@@ -135,8 +157,10 @@ frontend/
               │  forgot-password.html   │  恢复码 + 新密码
               └───────────────────────┘  → 展示新恢复码
 
-     四个主页面在 <head> 里同步执行 JZ.auth.requireUnlock('login.html')
-     已开启且未解锁 → 跳 login.html?redirect=<原页面>
+     四个主页面在 <head> 里同步执行守卫：
+       本地模式   JZ.auth.requireUnlock('login.html')
+       服务端模式 JZ.authGateway.guard('login.html')
+     未解锁 → 跳 login.html?redirect=<原页面>
 ```
 
 **它是访问锁，不是账号体系**：
@@ -186,7 +210,9 @@ pages/*.html          骨架 + 页面身份（data-page）
    └── assets/js/core/*.js      领域层：money / date / stats / routes / auth
 ```
 
-> `core/auth.js` 是「纯函数领域层」的例外：它要读写 `localStorage` / `sessionStorage`，页面守卫还要改 `documentElement.style.visibility` 并跳转。新增模块不要拿它当先例。
+> `core/auth.js` 是「纯函数领域层」的例外：它要读写 `localStorage` / `sessionStorage`，页面守卫还要改 `documentElement.style.visibility` 并跳转。
+> `core/auth-gateway.js` 是第二个例外（还要读 Cookie、读 localStorage 里的 API 地址）。
+> 新增模块不要拿它们当先例。
 
 **为什么不用 ES Modules**：无构建的静态站点如果用 `<script type="module">`，在 `file://` 下会被 Chrome 的 CORS 策略拦掉，双击打开就白屏。因此全部使用经典脚本 + `window.JZ` 命名空间，依赖顺序即 `<script>` 顺序——牺牲一点模块语法，换来「双击就能看」。
 

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用户管理 · 简账后台管理系统</title>
+  <meta name="theme-color" content="#f8f9ff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <script src="assets/js/core/routes.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/core/format.js"></script>
+  <script src="assets/js/core/session.js"></script>
+  <script>JZA.session.guard();</script>
+</head>
+
+<body data-page="users" data-title="用户管理">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="admin-main">
+    <header class="topbar" id="app-topbar"></header>
+
+    <main class="content" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">用户管理</h1>
+          <p class="page-subtitle">仅展示服务端注册用户（不含浏览器本地应用锁账号）；凭证字段永不返回。</p>
+        </div>
+        <div class="page-header__actions">
+          <button class="btn btn--secondary" type="button" data-export hidden>
+            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+            <span>导出 CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <form class="filter-card" data-filter-form>
+        <div class="filter-grid">
+          <div class="filter-field">
+            <label for="u-q">用户名 / 用户 ID</label>
+            <input class="input" id="u-q" name="q" type="text" placeholder="输入用户名或完整用户 ID" autocomplete="off">
+          </div>
+          <div class="filter-field">
+            <label for="u-reg-from">注册开始日期</label>
+            <input class="input" id="u-reg-from" name="registeredFrom" type="date">
+          </div>
+          <div class="filter-field">
+            <label for="u-reg-to">注册结束日期</label>
+            <input class="input" id="u-reg-to" name="registeredTo" type="date">
+          </div>
+          <div class="filter-field">
+            <label for="u-login-from">最后登录起</label>
+            <input class="input" id="u-login-from" name="lastLoginFrom" type="date">
+          </div>
+          <div class="filter-field">
+            <label for="u-login-to">最后登录止</label>
+            <input class="input" id="u-login-to" name="lastLoginTo" type="date">
+          </div>
+          <div class="filter-field">
+            <label for="u-lock">登录保护</label>
+            <select class="select" id="u-lock" name="lockEnabled">
+              <option value="">全部</option>
+              <option value="1">已开启</option>
+              <option value="0">未开启</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="u-has-tx">是否有交易记录</label>
+            <select class="select" id="u-has-tx" name="hasTransactions">
+              <option value="">全部</option>
+              <option value="1">有交易</option>
+              <option value="0">无交易</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="u-sort">排序</label>
+            <select class="select" id="u-sort" name="sortBy">
+              <option value="createdAt">注册时间</option>
+              <option value="lastLoginAt">最后登录时间</option>
+              <option value="expense">累计支出</option>
+              <option value="income">累计收入</option>
+              <option value="txCount">交易笔数</option>
+              <option value="username">用户名</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="u-sort-dir">排序方向</label>
+            <select class="select" id="u-sort-dir" name="sortDir">
+              <option value="desc">降序</option>
+              <option value="asc">升序</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn--primary" type="submit">查询</button>
+            <button class="btn btn--ghost" type="button" data-reset>重置</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="users-summary" class="metrics-grid"></div>
+
+      <div id="users-table"></div>
+      <div id="users-pagination" class="pagination"></div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="assets/js/ui/dom.js"></script>
+  <script src="assets/js/ui/components.js"></script>
+  <script src="assets/js/ui/chart.js"></script>
+  <script src="assets/js/ui/shell.js"></script>
+  <script src="assets/js/pages/users.js"></script>
+</body>
+</html>

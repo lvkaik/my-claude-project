@@ -1,0 +1,21 @@
+{
+  "name": "jz-admin-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "简账后台管理系统：只读运营后台。Express 5 + MySQL 8+，纯 JavaScript，无构建步骤。",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "hash-password": "node scripts/hash-password.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.0"
+  }
+}

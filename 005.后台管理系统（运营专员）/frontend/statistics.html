@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>收支统计 · 简账后台管理系统</title>
+  <meta name="theme-color" content="#f8f9ff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <script src="assets/js/core/routes.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/core/format.js"></script>
+  <script src="assets/js/core/session.js"></script>
+  <script>JZA.session.guard();</script>
+</head>
+
+<body data-page="statistics" data-title="收支统计">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="admin-main">
+    <header class="topbar" id="app-topbar"></header>
+
+    <main class="content" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">收支统计</h1>
+          <p class="page-subtitle">全平台或指定用户的收支结构、月度趋势与环比。占比与环比均由金额重新计算，不汇总各用户百分比。</p>
+        </div>
+      </div>
+
+      <form class="filter-card" data-filter-form>
+        <div class="filter-grid">
+          <div class="filter-field">
+            <label for="st-user">统计范围</label>
+            <input class="input" id="st-user" name="user" type="text" placeholder="用户名或用户 ID，留空为全平台" autocomplete="off">
+          </div>
+          <div class="filter-field">
+            <label for="st-month">月份</label>
+            <input class="input" id="st-month" name="month" type="month">
+          </div>
+          <div class="filter-field">
+            <label>占比类型</label>
+            <div class="segmented" data-type-tabs>
+              <button class="segmented__item is-active" type="button" data-type="expense">支出</button>
+              <button class="segmented__item" type="button" data-type="income">收入</button>
+            </div>
+          </div>
+          <div class="filter-field">
+            <label for="st-trend">趋势月数</label>
+            <select class="select" id="st-trend" name="trendMonths">
+              <option value="12">近 12 个月</option>
+              <option value="24">近 24 个月</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="st-range-mode">日期口径</label>
+            <select class="select" id="st-range-mode" name="rangeMode">
+              <option value="trans">按记账日期</option>
+              <option value="created">按创建日期</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn--primary" type="submit">查询</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="st-scope"></div>
+      <div id="st-overview" class="metrics-grid"></div>
+
+      <section class="card">
+        <div class="card__header">
+          <div>
+            <div class="card__title">月度收支趋势</div>
+            <div class="card__desc" data-trend-desc>按月展示支出、收入与结余</div>
+          </div>
+        </div>
+        <div id="st-monthly-chart"></div>
+      </section>
+
+      <section class="card">
+        <div class="card__header">
+          <div>
+            <div class="card__title" data-category-title>分类占比</div>
+            <div class="card__desc">饼图展示金额前 8 的分类，其余合并为「其他」；占比以金额重新计算</div>
+          </div>
+          <button class="btn btn--secondary btn--sm" type="button" data-export-categories hidden>
+            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+            <span>导出分类占比</span>
+          </button>
+        </div>
+        <div id="st-category-donut"></div>
+        <div id="st-category-table" style="margin-top:14px"></div>
+      </section>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="card__header">
+            <div>
+              <div class="card__title">每日趋势</div>
+              <div class="card__desc" data-daily-desc>所选月份每日支出与收入，未记账日期补 0</div>
+            </div>
+          </div>
+          <div id="st-daily-chart"></div>
+        </section>
+
+        <section class="card">
+          <div class="card__header">
+            <div>
+              <div class="card__title" data-payment-title>支付方式分布</div>
+              <div class="card__desc">按所选月份与类型统计，未指定支付方式单独归类</div>
+            </div>
+          </div>
+          <div id="st-payment-share"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card__header">
+          <div>
+            <div class="card__title">分类与支付方式概览（全平台）</div>
+            <div class="card__desc">只读展示平台内全部用户创建的分类与支付方式及其使用情况</div>
+          </div>
+          <div class="segmented" data-dict-tabs>
+            <button class="segmented__item is-active" type="button" data-dict="categories">分类概览</button>
+            <button class="segmented__item" type="button" data-dict="payments">支付方式概览</button>
+          </div>
+        </div>
+        <div id="st-dictionary"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="assets/js/ui/dom.js"></script>
+  <script src="assets/js/ui/components.js"></script>
+  <script src="assets/js/ui/chart.js"></script>
+  <script src="assets/js/ui/shell.js"></script>
+  <script src="assets/js/pages/statistics.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据运营 · 简账后台管理系统</title>
+  <meta name="theme-color" content="#f8f9ff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <script src="assets/js/core/routes.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/core/format.js"></script>
+  <script src="assets/js/core/session.js"></script>
+  <script>JZA.session.guard();</script>
+</head>
+
+<body data-page="data" data-title="数据运营">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="admin-main">
+    <header class="topbar" id="app-topbar"></header>
+
+    <main class="content" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">数据运营</h1>
+          <p class="page-subtitle">查看用户备份记录与匿名埋点事件，只读展示，不新增采集。</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" data-main-tabs>
+        <button class="tab is-active" type="button" role="tab" data-tab="backups">备份记录</button>
+        <button class="tab" type="button" role="tab" data-tab="events">匿名埋点</button>
+      </div>
+
+      <!-- 备份记录 -->
+      <div class="tab-panel" data-panel="backups">
+        <form class="filter-card" data-backup-form>
+          <div class="filter-grid">
+            <div class="filter-field">
+              <label for="bk-q">用户</label>
+              <input class="input" id="bk-q" name="q" type="text" placeholder="用户名或用户 ID" autocomplete="off">
+            </div>
+            <div class="filter-field">
+              <label for="bk-format">备份格式</label>
+              <select class="select" id="bk-format" name="format">
+                <option value="">全部</option>
+                <option value="json">JSON</option>
+                <option value="csv">CSV</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="bk-from">导出开始日期</label>
+              <input class="input" id="bk-from" name="from" type="date">
+            </div>
+            <div class="filter-field">
+              <label for="bk-to">导出结束日期</label>
+              <input class="input" id="bk-to" name="to" type="date">
+            </div>
+            <div class="filter-actions">
+              <button class="btn btn--primary" type="submit">查询</button>
+              <button class="btn btn--ghost" type="button" data-backup-reset>重置</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="bk-summary" class="metrics-grid"></div>
+        <div id="bk-table"></div>
+        <div id="bk-pagination" class="pagination"></div>
+      </div>
+
+      <!-- 匿名埋点 -->
+      <div class="tab-panel" data-panel="events" hidden>
+        <div id="ev-notice"></div>
+
+        <form class="filter-card" data-event-form>
+          <div class="filter-grid">
+            <div class="filter-field">
+              <label for="ev-q">用户</label>
+              <input class="input" id="ev-q" name="q" type="text" placeholder="用户名或用户 ID" autocomplete="off">
+            </div>
+            <div class="filter-field">
+              <label for="ev-event">事件</label>
+              <select class="select" id="ev-event" name="eventName">
+                <option value="">全部事件</option>
+                <option value="app_launch">app_launch 启动应用</option>
+                <option value="record_open">record_open 打开记账</option>
+                <option value="record_saved">record_saved 保存账单</option>
+                <option value="record_edited">record_edited 编辑账单</option>
+                <option value="record_deleted">record_deleted 删除账单</option>
+                <option value="budget_set">budget_set 设置预算</option>
+                <option value="report_viewed">report_viewed 查看报表</option>
+                <option value="backup_exported">backup_exported 导出备份</option>
+                <option value="error">error 异常错误</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="ev-platform">平台</label>
+              <input class="input" id="ev-platform" name="platform" type="text" placeholder="如 web / ios / android" autocomplete="off">
+            </div>
+            <div class="filter-field">
+              <label for="ev-version">版本</label>
+              <input class="input" id="ev-version" name="appVersion" type="text" placeholder="如 1.0.0" autocomplete="off">
+            </div>
+            <div class="filter-field">
+              <label for="ev-from">开始日期</label>
+              <input class="input" id="ev-from" name="from" type="date">
+            </div>
+            <div class="filter-field">
+              <label for="ev-to">结束日期</label>
+              <input class="input" id="ev-to" name="to" type="date">
+            </div>
+            <div class="filter-actions">
+              <button class="btn btn--primary" type="submit">查询</button>
+              <button class="btn btn--ghost" type="button" data-event-reset>重置</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="ev-quality" class="metrics-grid"></div>
+
+        <div class="grid-2">
+          <section class="card">
+            <div class="card__header">
+              <div>
+                <div class="card__title">事件分布</div>
+                <div class="card__desc">按事件名统计次数，仅匿名事件字段</div>
+              </div>
+            </div>
+            <div id="ev-distribution"></div>
+          </section>
+          <section class="card">
+            <div class="card__header">
+              <div>
+                <div class="card__title">事件趋势</div>
+                <div class="card__desc">按天统计事件次数（Asia/Shanghai）</div>
+              </div>
+            </div>
+            <div id="ev-trend"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="card__header">
+            <div>
+              <div class="card__title">错误分布</div>
+              <div class="card__desc">error 事件按错误类型与错误码分组</div>
+            </div>
+          </div>
+          <div id="ev-errors"></div>
+        </section>
+
+        <div id="ev-table"></div>
+        <div id="ev-pagination" class="pagination"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="assets/js/ui/dom.js"></script>
+  <script src="assets/js/ui/components.js"></script>
+  <script src="assets/js/ui/chart.js"></script>
+  <script src="assets/js/ui/shell.js"></script>
+  <script src="assets/js/pages/data.js"></script>
+</body>
+</html>

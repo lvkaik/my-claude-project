@@ -51,7 +51,7 @@
           '<span>数据仅存于本机</span>' +
         '</div>' +
         // 登录保护开启且当前已解锁时，任何页面都能一键锁上
-        (JZ.auth && JZ.auth.isEnabled() && JZ.auth.isUnlocked()
+        (JZ.authGateway && JZ.authGateway.isEnabled() && JZ.authGateway.isUnlocked()
           ? '<button class="sidebar__lock" type="button" data-action="lock-now">' +
               dom.icon('lock', { size: 18 }) + '<span>锁定账本</span>' +
             '</button>'
@@ -103,8 +103,10 @@
 
     dom.on(document, 'click', '[data-action="lock-now"]', function (event) {
       event.preventDefault();
-      JZ.auth.signOut();
-      window.location.replace('login.html');
+      // 等服务端把会话 Cookie 清掉再跳，否则跳转可能比请求先到，会话还在
+      JZ.authGateway.signOut().then(function () {
+        window.location.replace('login.html');
+      });
     });
   }
 

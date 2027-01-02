@@ -39,7 +39,7 @@
 
       <form class="auth__form" data-login-form novalidate>
         <div>
-          <label class="auth__label" for="account">本机用户名</label>
+          <label class="auth__label" for="account" data-account-label>本机用户名</label>
           <div class="field">
             <input id="account" name="account" type="text" autocomplete="username"
                    placeholder="请输入本机用户名" data-account>
@@ -85,6 +85,9 @@
   </footer>
 
   <script src="../assets/js/core/routes.js"></script>
+  <script src="../assets/js/core/api.js"></script>
+  <script src="../assets/js/core/auth-server.js"></script>
+  <script src="../assets/js/core/auth-gateway.js"></script>
   <script src="../assets/js/ui/dom.js"></script>
   <script src="../assets/js/ui/auth-form.js"></script>
   <script src="../assets/js/pages/login.js"></script>

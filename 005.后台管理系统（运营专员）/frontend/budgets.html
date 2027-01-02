@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>预算执行 · 简账后台管理系统</title>
+  <meta name="theme-color" content="#f8f9ff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <script src="assets/js/core/routes.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/core/format.js"></script>
+  <script src="assets/js/core/session.js"></script>
+  <script>JZA.session.guard();</script>
+</head>
+
+<body data-page="budgets" data-title="预算执行">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="admin-main">
+    <header class="topbar" id="app-topbar"></header>
+
+    <main class="content" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">预算执行</h1>
+          <p class="page-subtitle">按月份查看用户预算设置与超支情况。状态口径：低于 80% 正常，80%–100% 接近超支，超过 100% 已超支。</p>
+        </div>
+        <div class="page-header__actions">
+          <button class="btn btn--secondary" type="button" data-export hidden>
+            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+            <span>导出 CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <form class="filter-card" data-filter-form>
+        <div class="filter-grid">
+          <div class="filter-field">
+            <label for="bd-period">月份</label>
+            <input class="input" id="bd-period" name="period" type="month">
+          </div>
+          <div class="filter-field">
+            <label for="bd-q">用户</label>
+            <input class="input" id="bd-q" name="q" type="text" placeholder="用户名或用户 ID" autocomplete="off">
+          </div>
+          <div class="filter-field">
+            <label for="bd-type">预算类型</label>
+            <select class="select" id="bd-type" name="budgetType">
+              <option value="">全部</option>
+              <option value="total">月度总预算</option>
+              <option value="category">分类预算</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="bd-state">状态</label>
+            <select class="select" id="bd-state" name="state">
+              <option value="">全部</option>
+              <option value="normal">进度正常</option>
+              <option value="warning">接近超支</option>
+              <option value="over">已超支</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn--primary" type="submit">查询</button>
+            <button class="btn btn--ghost" type="button" data-reset>重置</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="bd-summary" class="metrics-grid"></div>
+      <div id="bd-table"></div>
+      <div id="bd-pagination" class="pagination"></div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="assets/js/ui/dom.js"></script>
+  <script src="assets/js/ui/components.js"></script>
+  <script src="assets/js/ui/chart.js"></script>
+  <script src="assets/js/ui/shell.js"></script>
+  <script src="assets/js/pages/budgets.js"></script>
+</body>
+</html>

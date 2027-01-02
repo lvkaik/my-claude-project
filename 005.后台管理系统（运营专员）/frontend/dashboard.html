@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据总览 · 简账后台管理系统</title>
+  <meta name="theme-color" content="#f8f9ff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <script src="assets/js/core/routes.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/core/format.js"></script>
+  <script src="assets/js/core/session.js"></script>
+  <script>JZA.session.guard();</script>
+</head>
+
+<body data-page="dashboard" data-title="数据总览">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="admin-main">
+    <header class="topbar" id="app-topbar"></header>
+
+    <main class="content" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">数据总览</h1>
+          <p class="page-subtitle">平台注册用户、账单收支与分类概况。仅统计服务端注册用户与已入库数据。</p>
+        </div>
+      </div>
+
+      <div id="dash-notice"></div>
+
+      <section class="filter-card" aria-label="时间范围筛选">
+        <div class="filter-grid">
+          <div class="filter-field">
+            <label>快捷范围</label>
+            <div class="segmented" data-presets>
+              <button class="segmented__item" type="button" data-preset="today">今日</button>
+              <button class="segmented__item" type="button" data-preset="7d">近 7 天</button>
+              <button class="segmented__item" type="button" data-preset="month">本月</button>
+              <button class="segmented__item" type="button" data-preset="lastMonth">上月</button>
+              <button class="segmented__item" type="button" data-preset="custom">自定义</button>
+            </div>
+          </div>
+          <div class="filter-field">
+            <label for="dash-from">开始日期</label>
+            <input class="input" id="dash-from" type="date" data-from>
+          </div>
+          <div class="filter-field">
+            <label for="dash-to">结束日期</label>
+            <input class="input" id="dash-to" type="date" data-to>
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn--primary" type="button" data-apply>查询</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="dash-metrics" class="metrics-grid"></div>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="card__header">
+            <div>
+              <div class="card__title">近 12 个月收支趋势</div>
+              <div class="card__desc">全平台月度支出与收入，按记账日期口径</div>
+            </div>
+          </div>
+          <div id="dash-monthly-chart"></div>
+        </section>
+
+        <section class="card">
+          <div class="card__header">
+            <div>
+              <div class="card__title">新增注册趋势</div>
+              <div class="card__desc" data-reg-desc>所选区间内每日新增注册用户</div>
+            </div>
+          </div>
+          <div id="dash-reg-chart"></div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="card__header">
+            <div>
+              <div class="card__title">区间分类支出 TOP5</div>
+              <div class="card__desc" data-top-desc>按支出金额降序，占比基数为区间内全部支出</div>
+            </div>
+          </div>
+          <div id="dash-top-categories"></div>
+        </section>
+
+        <section class="card">
+          <div class="card__header">
+            <div>
+              <div class="card__title">最近注册用户</div>
+              <div class="card__desc">最新 10 位服务端注册用户</div>
+            </div>
+            <a class="link" href="users.html">全部用户</a>
+          </div>
+          <div id="dash-recent-users"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="assets/js/ui/dom.js"></script>
+  <script src="assets/js/ui/components.js"></script>
+  <script src="assets/js/ui/chart.js"></script>
+  <script src="assets/js/ui/shell.js"></script>
+  <script src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>

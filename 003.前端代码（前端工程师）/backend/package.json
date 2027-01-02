@@ -1,0 +1,22 @@
+{
+  "name": "jz-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "简账后端：注册 / 登录 / 会话。Express 5 + MySQL 8+，纯 JavaScript，无构建步骤。",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "test": "node --test --env-file-if-exists=.env test/*.test.js",
+    "db:install": "node --env-file-if-exists=.env scripts/install-db.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.0"
+  }
+}

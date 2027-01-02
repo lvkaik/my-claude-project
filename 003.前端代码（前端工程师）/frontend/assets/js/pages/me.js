@@ -372,7 +372,7 @@
           function submit() {
             JZ.authForm.setError(error, null);
             ok.disabled = true;
-            JZ.auth.verifyPassword(input.value).then(function (passed) {
+            JZ.authGateway.verifyPassword(input.value).then(function (passed) {
               ok.disabled = false;
               if (!passed) {
                 JZ.authForm.setError(error, '密码不正确');
@@ -477,7 +477,7 @@
         save.addEventListener('click', function () {
           JZ.authForm.setError(error, null);
 
-          var pwdError = JZ.auth.validatePassword(next.value);
+          var pwdError = JZ.authGateway.validatePassword(next.value);
           if (pwdError) {
             JZ.authForm.setError(error, pwdError);
             next.focus();
@@ -490,8 +490,8 @@
           }
 
           save.disabled = true;
-          JZ.auth.changePassword({
-            current: current.value,
+          JZ.authGateway.changePassword({
+            currentPassword: current.value,
             password: next.value,
             confirm: confirm.value
           }).then(function (result) {
@@ -510,7 +510,9 @@
   }
 
   function renderLock() {
-    var auth = JZ.auth;
+    var auth = JZ.authGateway;
+    // 服务端模式：账号本来就必须密码登录，没有「开启/关闭保护」这回事
+    var serverMode = auth.isServer();
 
     var head =
       '<div class="lock__head">' +
@@ -520,7 +522,9 @@
         '<div class="lock__intro">' +
           '<h2 class="card__heading">登录保护</h2>' +
           '<p class="stat__hint">' +
-            '给这台设备上的账本加一道密码锁。默认关闭，开启后每次打开需要输入密码。' +
+            (serverMode
+              ? '你的账号需要密码才能登录，密码经加密后存在服务端，浏览器里不留明文。'
+              : '给这台设备上的账本加一道密码锁。默认关闭，开启后每次打开需要输入密码。') +
           '</p>' +
         '</div>' +
         '<span class="badge ' + (auth.isEnabled() ? 'badge--normal' : '') + '">' +
@@ -537,7 +541,7 @@
     } else if (auth.isEnabled()) {
       body =
         '<div class="lock__meta">' +
-          '<span class="stat__label">本机用户名</span>' +
+          '<span class="stat__label">' + (serverMode ? '用户名' : '本机用户名') + '</span>' +
           '<span class="lock__username">' + dom.escape(auth.username()) + '</span>' +
         '</div>' +
         '<div class="lock__actions">' +
@@ -545,7 +549,8 @@
             dom.icon('lock', { size: 18 }) + '<span>立即锁定</span>' +
           '</button>' +
           '<button class="btn btn--secondary" type="button" data-lock-change>修改密码</button>' +
-          '<button class="btn btn--ghost" type="button" data-lock-disable>关闭登录保护</button>' +
+          (serverMode ? '' :
+            '<button class="btn btn--ghost" type="button" data-lock-disable>关闭登录保护</button>') +
         '</div>';
     } else {
       body =
@@ -564,8 +569,10 @@
       '<div class="card">' + head + body +
         '<p class="lock__note">' +
           dom.icon('info', { size: 16 }) +
-          '<span>这是访问锁，不是加密：密码只挡住直接拿到这台设备的人，账本数据仍以明文存在浏览器里。' +
-          (auth.isSecure() ? '' : '当前环境不支持 Web Crypto，密码以弱哈希保存。') +
+          '<span>' + (serverMode
+            ? '密码用 bcrypt 加盐哈希后存在服务端，浏览器里不留明文。恢复码是忘记密码时唯一的找回途径。'
+            : '这是访问锁，不是加密：密码只挡住直接拿到这台设备的人，账本数据仍以明文存在浏览器里。' +
+              (auth.isSecure() ? '' : '当前环境不支持 Web Crypto，密码以弱哈希保存。')) +
           '</span>' +
         '</p>' +
       '</div>'
@@ -613,8 +620,10 @@
       }
 
       if (event.target.closest('[data-lock-now]')) {
-        JZ.auth.signOut();
-        window.location.replace('login.html');
+        // 等服务端清掉会话 Cookie 再跳
+        JZ.authGateway.signOut().then(function () {
+          window.location.replace('login.html');
+        });
         return;
       }
 
@@ -631,7 +640,7 @@
           confirmLabel: '开启'
         }).then(function (passed) {
           if (!passed) return;
-          JZ.auth.enable();
+          JZ.authGateway.enable();
           render();
           JZ.shell.init();
           JZ.toast.show({ message: '登录保护已开启', duration: 3000 });
@@ -648,7 +657,7 @@
           danger: true
         }).then(function (passed) {
           if (!passed) return;
-          JZ.auth.disable();
+          JZ.authGateway.disable();
           render();
           JZ.shell.init();
           JZ.toast.show({ message: '登录保护已关闭', duration: 3000 });
